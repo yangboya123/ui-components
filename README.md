@@ -1,396 +1,133 @@
-# Boya UI
+# UI Components | UI 组件
 
-[**Live gallery →**](https://yangboya123.github.io/boya-ui/)
+[Live gallery](https://yangboya123.github.io/ui-components/) · MIT License
 
-300 copy-and-paste UI examples across 23 categories, including 16 everyday component families offered in eight design themes, advanced functional patterns, and signature interactive CSS effects.
+98 component families, organized by behavior and purpose. Alternative designs and colors are options inside each component, not separate catalog entries.
 
-## Features
+Choose a component, pick a design and color, then copy the complete HTML/CSS/JS snippet. No dependencies or build step. Front-end demos require integration for authentication, payment, uploads and other backend services.
 
-- Accessible native HTML controls and interactive previews
-- Search, visual style filters, categorized catalog, pagination and favorites
-- Expanded preview and source-code dialog, one-click copy
-- English / Chinese gallery interface and light / dark themes
-- No build step or external dependencies
+## Buttons & actions (3)
 
-## Quick start
+- Button
+- Split button
+- Magnetic button
 
-Open the live gallery, choose an example, and click Copy code. Paste the self-contained snippet into your own project, customize content and styles, and wire up any necessary backend services.
-
-## Catalog
-
-### Actions (2)
-
-- Action buttons
-- Segmented control
-
-### Forms (7)
+## Inputs & forms (21)
 
 - Text field
-- Select field
-- Toggle switch
+- Select
+- Switch
 - Checkbox group
-- Range slider
-- Search input
+- Slider
+- Search field
 - Textarea
+- OTP input
+- Password input
+- Color picker
+- File drop zone
+- Rating
+- Quantity stepper
+- Radio cards
+- Multi-select tags
+- Date range
+- Calendar
+- Autocomplete
+- Currency input
+- Duration picker
+- Settings form
 
-### Data display (4)
+## Navigation (11)
 
-- Status badges
-- Avatar stack
-- Metric card
-- Data table
-
-### Feedback (4)
-
-- Progress bar
-- Success alert
-- Loading spinner
-- Skeleton card
-
-### Navigation (4)
-
+- Segmented control
 - Accordion
 - Breadcrumbs
 - Tabs
 - Pagination
+- Dock
+- Sidebar rail
+- Bottom navigation
+- Dropdown menu
+- Stepper navigation
+- Command palette
 
-### Cards (3)
+## Overlays & feedback (12)
+
+- Alert banner
+- Progress
+- Loader
+- Skeleton
+- Empty state
+- Toast
+- Tooltip
+- Modal dialog
+- Drawer
+- Popover
+- Notifications
+- Badge
+
+## Data display (10)
+
+- Avatar group
+- Metric card
+- Data table
+- Donut chart
+- Timeline
+- File list
+- Task list
+- Chat bubbles
+- Kanban
+- Status panel
+
+## Cards & media (16)
 
 - Pricing card
-- Empty state
 - Profile card
-
-### Creative buttons (12)
-
-- Aurora CTA
-- Brutalist button
-- Glass pill
-- Neon outline
-- Soft press
-- Shimmer button
-- Editorial arrow
-- Split action
-- Pixel game button
-- Liquid fill
-- Floating icon
-- Chrome gradient
-
-### Motion & loaders (12)
-
-- Orbit rings
-- Typing dots
-- Liquid blob
-- Wave bars
-- Radar pulse
-- Flip tile
-- Progress shimmer
-- Bouncing ball
-- Pixel scan
-- Infinity motion
-- Chasing tiles
-- Loading heartbeat
-
-### Creative cards (16)
-
-- Glass event ticket
+- Product card
+- Event ticket
 - Editorial story
-- Brutalist product
 - Music player
-- Neon membership
+- Membership card
 - Travel ticket
-- Soft weather
-- Team invitation
-- Statistic donut
+- Weather card
+- Invitation card
 - Terminal card
-- Luxury membership
 - Food menu
-- Stacked notification
 - Course progress
-- Bento feature
-- Receipt card
+- Bento grid
+- Receipt
+- Carousel
 
-### Enhanced forms (12)
+## Page sections (10)
 
-- Floating label
-- Glass search
-- OTP entry
-- Password reveal
-- Color choice
-- File drop area
-- Rating stars
-- Dark command field
-- Stepper quantity
-- Theme switch
-- Search with keyboard hint
-- Radio pricing
-
-### Page blocks (14)
-
-- Minimal sign-in
-- Glass newsletter
-- Hero block
-- Brutalist CTA
+- Sign-in
+- Newsletter
+- Hero section
 - Cookie preferences
 - Product feature
-- Testimonial block
-- Plan comparison
-- Settings panel
-- Activity feed
-- Dashboard snapshot
+- Testimonial
+- Dashboard
 - Support contact
-- Checkout summary
-- Kanban preview
+- Checkout
+- Team workspace
 
-### Navigation patterns (8)
+## Visual effects (15)
 
-- Floating dock
-- Vertical icon rail
-- Minimal breadcrumb
-- Pill navigation
-- Bottom app navigation
-- Dropdown menu
-- Step navigation
-- Retro tab bar
-
-### Visual effects (12)
-
-- Gradient border
-- Holographic card
-- CSS 3D flip
+- Animated border
+- Holographic surface
+- 3D flip
 - Animated underline
-- Particle shimmer
-- Soft glass orb
+- Particles
+- Glass orb
 - Spotlight text
-- Pixel noise panel
-- Geometric art tile
-- Animated micro badge
+- Noise texture
+- Geometric art
 - Hover reveal
-- Ribbon label
-
-### Feedback patterns (14)
-
-- Warning banner
-- Dark toast
-- Inline error
-- Chat bubbles
-- Notification bell
-- Offline label
-- Dialog prompt
-- Tooltip
-- Success stamp
-- Error state
-- Timeline status
-- Circular meter
-- Glass success pill
-- Task list
-
-### Buttons & actions (8)
-
-- Studio button set
-- Midnight button set
-- Aura button set
-- Editorial button set
-- Graphite button set
-- Neo button set
-- Frost button set
-- Signal button set
-
-### Inputs & selection (50)
-
-- Studio search field
-- Midnight search field
-- Aura search field
-- Editorial search field
-- Graphite search field
-- Neo search field
-- Frost search field
-- Signal search field
-- Studio switch list
-- Midnight switch list
-- Aura switch list
-- Editorial switch list
-- Graphite switch list
-- Neo switch list
-- Frost switch list
-- Signal switch list
-- Studio choice cards
-- Midnight choice cards
-- Aura choice cards
-- Editorial choice cards
-- Graphite choice cards
-- Neo choice cards
-- Frost choice cards
-- Signal choice cards
-- Studio slider control
-- Midnight slider control
-- Aura slider control
-- Editorial slider control
-- Graphite slider control
-- Neo slider control
-- Frost slider control
-- Signal slider control
-- Studio settings form
-- Midnight settings form
-- Aura settings form
-- Editorial settings form
-- Graphite settings form
-- Neo settings form
-- Frost settings form
-- Signal settings form
-- Multi-select tags
-- Date range selector
-- Mini month calendar
-- Combobox autocomplete
-- Password strength meter
-- Character count field
-- Currency entry
-- Duration picker
-- Image upload preview
-- Starred rating form
-
-### Navigation & menus (28)
-
-- Studio filter tabs
-- Midnight filter tabs
-- Aura filter tabs
-- Editorial filter tabs
-- Graphite filter tabs
-- Neo filter tabs
-- Frost filter tabs
-- Signal filter tabs
-- Studio menu panel
-- Midnight menu panel
-- Aura menu panel
-- Editorial menu panel
-- Graphite menu panel
-- Neo menu panel
-- Frost menu panel
-- Signal menu panel
-- Studio faq accordion
-- Midnight faq accordion
-- Aura faq accordion
-- Editorial faq accordion
-- Graphite faq accordion
-- Neo faq accordion
-- Frost faq accordion
-- Signal faq accordion
-- Command palette
-- Pagination with content
-- Context action menu
-- Avatar menu
-
-### Notifications & states (24)
-
-- Studio alert banner
-- Midnight alert banner
-- Aura alert banner
-- Editorial alert banner
-- Graphite alert banner
-- Neo alert banner
-- Frost alert banner
-- Signal alert banner
-- Studio progress indicator
-- Midnight progress indicator
-- Aura progress indicator
-- Editorial progress indicator
-- Graphite progress indicator
-- Neo progress indicator
-- Frost progress indicator
-- Signal progress indicator
-- Studio empty-state panel
-- Midnight empty-state panel
-- Aura empty-state panel
-- Editorial empty-state panel
-- Graphite empty-state panel
-- Neo empty-state panel
-- Frost empty-state panel
-- Signal empty-state panel
-
-### Dashboard & data (21)
-
-- Studio metric panel
-- Midnight metric panel
-- Aura metric panel
-- Editorial metric panel
-- Graphite metric panel
-- Neo metric panel
-- Frost metric panel
-- Signal metric panel
-- Studio data rows
-- Midnight data rows
-- Aura data rows
-- Editorial data rows
-- Graphite data rows
-- Neo data rows
-- Frost data rows
-- Signal data rows
-- Filterable data table
-- Sortable table
-- Batch selection table
-- File list with removal
-- Timeline events
-
-### Practical cards (17)
-
-- Studio profile module
-- Midnight profile module
-- Aura profile module
-- Editorial profile module
-- Graphite profile module
-- Neo profile module
-- Frost profile module
-- Signal profile module
-- Studio product tile
-- Midnight product tile
-- Aura product tile
-- Editorial product tile
-- Graphite product tile
-- Neo product tile
-- Frost product tile
-- Signal product tile
-- Shopping cart quantity
-
-### Overlays & dialogs (3)
-
-- Modal form
-- Sliding drawer
-- Inline popover
-
-### Page sections (13)
-
-- Slide carousel
-- Project overview bento
-- Analytics dashboard
-- Pricing comparison block
-- Responsive login block
-- Checkout step panel
-- Collaboration workspace
-- Content settings block
-- Notification center
-- Status deployment panel
-- Help center search
-- Invoice summary block
-- Feature grid section
-
-### Signature effects (12)
-
-- Pointer spotlight card
-- Magnetic action
-- 3D tilt panel
-- Orbiting icon cluster
-- Infinite logo ticker
-- Kinetic gradient title
-- Animated mesh atmosphere
-- Glass morph hover
-- Interactive segmented beam
-- Glow ring action
-- Liquid morph toggle
-- 3D isometric status
-
-## Development
-
-Clone the repository and open index.html. Components are registered in components.js, collection.js and pro.js. Preview frames are sandboxed; create unique IDs and radio names when duplicating examples. UI text is bilingual; component names/descriptions and demo content remain English. Examples represent front-end behavior only: authentication, checkout, file uploads and other services need their own integration. The catalog counts visual variants as separate examples.
+- Pointer spotlight
+- 3D tilt
+- Orbiting icons
+- Infinite ticker
+- Animated mesh
 
 ## License
 
-MIT. Contributions welcome.
+MIT.
