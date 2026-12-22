@@ -8,3 +8,5 @@ for(let i=comps.length-1;i>=0;i--){if(names.has(comps[i].name))comps.splice(i,1)
 for(const c of add)comps.push(c);
 fs.writeFileSync(file,'const components = '+JSON.stringify(comps,null,2)+';'+String.fromCharCode(10));
 console.log('now '+comps.length+' components');
+
+// retry 2125434055
