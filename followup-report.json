@@ -2,7 +2,7 @@
   "scope": "Follow-up browser review for eight new component families",
   "componentFamilies": 8,
   "designsChecked": 24,
-  "environment": "Chromium-based Microsoft Edge, 360 �� 240 gallery preview",
+  "environment": "Chromium-based Microsoft Edge, 360 × 240 gallery preview",
   "checks": {
     "blankPreviews": 0,
     "runtimeErrors": 0,
@@ -13,7 +13,7 @@
         "component": "Ticket checkout",
         "design": "Split checkout",
         "controls": [
-          "General admissionSessions + community night��8,800"
+          "General admissionSessions + community night¥8,800"
         ]
       }
     ]
@@ -210,7 +210,7 @@
       "scale": 0.72,
       "clip": [],
       "inert": [
-        "General admissionSessions + community night��8,800"
+        "General admissionSessions + community night¥8,800"
       ],
       "active": 3,
       "controls": 4,
@@ -455,4 +455,3 @@
     }
   ]
 }
-
