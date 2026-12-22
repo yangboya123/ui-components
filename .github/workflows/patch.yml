@@ -1,1 +1,0 @@
-{"name":"patch","on":{"push":{"paths":["patch.js"]}},"permissions":{"contents":"write"},"jobs":{"p":{"runs-on":"ubuntu-latest","steps":[{"uses":"actions/checkout@v4"},{"run":"node patch.js"},{"run":"git config user.email bot@example.com\ngit config user.name bot\ngit add components.js\ngit commit -m \"Add premium effects\"\ngit push"}]}}}
