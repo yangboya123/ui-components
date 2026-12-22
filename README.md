@@ -10,4 +10,6 @@
 
 Open `index.html` or the live gallery. Choose Preview & code, pick a design or color, then copy the HTML snippet or full document. No build step required.
 
+Quality review: [Full catalog audit](AUDIT.md) · [Per-design records](audit-report.json).
+
 MIT.
