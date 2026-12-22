@@ -2,13 +2,12 @@
 
 [Live gallery](https://yangboya123.github.io/ui-components/) · MIT License
 
-- Original Studio implementations and a hand-selected gallery of common component types.
-- Complete catalog retained under All, including 1,007 existing component entries.
+- 1,007 component types, 2,718 designs. All components shown by default; selected designs remain available as a filter.
+- 33 original Studio implementations, including 25 new interactive and advanced visual designs.
+- Real local interactions for tabs, accordions, dual ranges, calendars, dialogs, tables, sorting, selection, OTP, file drop, and more.
 - Interactive previews, selectable designs, custom colors, formatted HTML/CSS/JS exports.
-- Studio examples have explicit local interactions; existing examples are illustrative and may require application logic.
+- Original examples are preserved and labeled; some need application-specific behavior. Related upgraded implementations are linked where available.
 
-## Usage
-
-Open `index.html` or the live gallery. Open Preview & code to choose a design and color, then copy a snippet or complete HTML document.
+Open `index.html` or the live gallery. Choose Preview & code, pick a design or color, then copy the HTML snippet or full document. No build step required.
 
 MIT.
