@@ -2,20 +2,122 @@
 
 [Live gallery](https://yangboya123.github.io/ui-components/) · MIT License
 
-140 distinct component types. Designs and colors are options within a component.
+523 distinct component types with 1,092 design variants. Designs and colors are options within a component.
 
 Preview the selected design and copy a formatted, self-contained HTML/CSS/JS snippet or complete standalone HTML document. No dependencies. Demo data and simulated actions require real backend integration.
 
-## Buttons & actions (5)
+## Buttons & actions (41)
 
+- Gradient CTA
+- Button group
+- Split actions
+- Icon toolbar
+- Floating actions
+- Loading button
+- Reaction bar
+- Copy button
+- Segmented toggle
+- Danger zone
+- Add to cart
+- Shortcut buttons
+- Social login
+- Quantity control
+- Vote buttons
+- Follow button
+- Media controls
+- Action tiles
+- Floating stack
+- Gradient border
+- Shine button
+- Button sizes
+- Sticky CTA bar
+- Upload actions
+- Share row
+- Bulk actions
+- Save bar
+- Theme toggle
+- Speed dial
+- Icon button grid
+- Progress button
+- Swipe actions
+- Stateful button
+- Pill filters
+- Prev next buttons
+- Inline toolbar
 - Button
 - Split button
 - Magnetic button
 - Hold to confirm
 - Undo action
 
-## Inputs & forms (28)
+## Inputs & forms (94)
 
+- Labelled field
+- Floating label
+- Input with icon
+- Password strength
+- Validation error
+- Textarea with counter
+- Search bar
+- Search suggestions
+- Token field
+- Combobox
+- Multi select
+- Select menu
+- Checkbox list
+- Checkbox cards
+- Radio plan cards
+- Switch settings
+- Single slider
+- Range slider
+- Rating stars
+- Emoji feedback
+- Phone input
+- Amount input
+- Card input
+- Date picker
+- Range calendar
+- Hour minute picker
+- Swatch picker
+- Number stepper
+- Inline edit
+- Quiz options
+- NPS scale
+- Comment composer
+- Login form
+- Sign up form
+- Payment form
+- Address form
+- Coupon input
+- Invite form
+- Prompt input
+- Code input
+- Markdown editor
+- Filters panel
+- Autosave
+- Form section
+- Two column form
+- Validation summary
+- Captcha
+- Two-factor
+- Newsletter inline
+- Contact form
+- Booking form
+- Survey form
+- Job application
+- Upload list
+- Image picker
+- Preference panel
+- Toggle group
+- Segmented options
+- Query filter bar
+- Wizard step
+- Timezone select
+- Stacked form fields
+- AI composer
+- Signature pad
+- Theme picker
+- Avatar uploader
 - Text field
 - Select
 - Switch
@@ -45,8 +147,43 @@ Preview the selected design and copy a formatted, self-contained HTML/CSS/JS sni
 - Form validation
 - Mention input
 
-## Navigation (14)
+## Navigation (49)
 
+- Breadcrumb path
+- Collapsed breadcrumb
+- Underline tabs
+- Pill tabs
+- Icon tabs
+- Vertical tabs
+- Sidebar nav
+- Collapsed rail
+- Mega panel
+- Navbar
+- Navbar search
+- Mobile tab bar
+- Horizontal stepper
+- Vertical stepper
+- Page numbers
+- Compact pagination
+- Table of contents
+- Menu with sections
+- App switcher
+- Workspace switcher
+- User menu
+- Notification bell
+- Back to top
+- Wizard header
+- Sort menu
+- View switcher
+- Quick nav grid
+- Anchor nav
+- Footer nav
+- Filter tabs
+- Quick switcher
+- Floating dock
+- Nav progress
+- Sub nav pills
+- Tab strip
 - Segmented control
 - Accordion
 - Breadcrumbs
@@ -62,8 +199,60 @@ Preview the selected design and copy a formatted, self-contained HTML/CSS/JS sni
 - Tree navigation
 - Scroll spy
 
-## Overlays & feedback (16)
+## Overlays & feedback (68)
 
+- Modal
+- Form modal
+- Confirm dialog
+- Destructive dialog
+- Success modal
+- Side drawer
+- Filter drawer
+- Action sheet
+- Popover menu
+- Profile popover
+- Hint tooltip
+- Rich tooltip
+- Context menu
+- Menu dropdown
+- Checkbox dropdown
+- Success toast
+- Error toast
+- Undo toast
+- Toast stack
+- Info banner
+- Promo banner
+- Success alert
+- Error alert
+- No results
+- Empty inbox
+- Server error
+- 404 page
+- Offline state
+- Session expired
+- Cookie consent
+- Consent preferences
+- Permission prompt
+- Rate limit
+- Lightbox
+- Feedback widget
+- Rating prompt
+- Progress modal
+- Loading overlay
+- Skeleton card
+- Spinner set
+- Success check
+- Retry card
+- AI thinking
+- Streaming reply
+- Cooldown timer
+- Upload modal
+- Notice stack
+- Product tour
+- Notification center
+- Shortcut sheet
+- Share sheet
+- Bottom sheet
 - Alert banner
 - Progress
 - Loader
@@ -81,8 +270,81 @@ Preview the selected design and copy a formatted, self-contained HTML/CSS/JS sni
 - Connection status
 - Upload progress
 
-## Data display (17)
+## Data display (90)
 
+- Dataset table
+- Selectable table
+- Expandable rows
+- Sortable table
+- Table loading
+- Table empty
+- Table with summary
+- Grid toolbar
+- Grid footer
+- Column settings
+- Saved views
+- Filter chips
+- Property panel
+- Key value list
+- Spec table
+- Comparison matrix
+- Pricing table
+- Cohort grid
+- Retention table
+- Usage bars
+- Quota cards
+- Grouped bars
+- Stacked bars
+- Area chart
+- Multi line chart
+- Pie with legend
+- Radar chart
+- Scatter plot
+- Sparkline grid
+- Heat matrix
+- Calendar heatmap
+- Treemap
+- Arc gauge
+- Progress ring
+- Bullet chart
+- Histogram
+- Box plot
+- Lollipop chart
+- Dumbbell chart
+- Flow diagram
+- Stream graph
+- Waterfall bridge
+- Metric trend
+- Activity feed
+- Audit timeline
+- Milestone timeline
+- Release notes
+- Tree view
+- File explorer
+- Kanban column
+- Month calendar
+- Week view
+- Agenda list
+- Schedule grid
+- Log viewer
+- Terminal
+- JSON viewer
+- Diff viewer
+- Leaderboard
+- Ranked list
+- Tag cloud
+- Presence list
+- Device list
+- Circular gauge
+- Funnel
+- Gantt
+- Waterfall
+- Org chart
+- Code diff
+- Line chart
+- Filter bar
+- Usage meter
+- Comment thread
 - Avatar group
 - Metric card
 - Data table
@@ -101,8 +363,62 @@ Preview the selected design and copy a formatted, self-contained HTML/CSS/JS sni
 - Audit log
 - Calendar heat schedule
 
-## Cards & media (22)
+## Cards & media (76)
 
+- Commerce card
+- Product row
+- Blog card
+- Video card
+- Podcast card
+- Gallery wall
+- Before / after
+- Story rings
+- Member card
+- Team card
+- Testimonial card
+- Rating summary
+- Quote card
+- Integration card
+- File card
+- Invoice card
+- Paper receipt
+- Order summary
+- Shipment tracking
+- Admission ticket
+- Course card
+- Recipe card
+- Property listing
+- Job card
+- Link preview
+- Feed post
+- Attachment
+- Download card
+- Media object
+- Stat with chart
+- Masonry grid
+- Cover card
+- Featured plan
+- Plan compare
+- Testimonial grid
+- Logo strip
+- Coupon
+- Gift card
+- Wallet balance
+- Payment card
+- Booking
+- Seat picker
+- Forecast card
+- Playlist card
+- Sticky note
+- Task card
+- Countdown timer
+- Audio player
+- Compare slider
+- Video player
+- Waveform player
+- Countdown
+- Testimonial wall
+- Product gallery
 - Pricing card
 - Profile card
 - Product card
@@ -126,8 +442,39 @@ Preview the selected design and copy a formatted, self-contained HTML/CSS/JS sni
 - Review card
 - Social post
 
-## Page sections (15)
+## Page sections (46)
 
+- Centered hero
+- Split hero
+- Hero with app
+- Logo band
+- Feature grid
+- Bento collage
+- Pricing section
+- FAQ accordion
+- CTA band
+- Footer
+- Stats band
+- Team section
+- Testimonial section
+- Subscribe band
+- Contact section
+- Integrations grid
+- Comparison
+- Waitlist hero
+- Auth split panel
+- Dashboard shell
+- Settings page
+- Billing page
+- Profile page
+- Empty dashboard
+- Results page
+- Article page
+- Checkout page
+- Onboarding steps
+- Not-found page
+- Docs shell
+- App shell
 - Sign-in
 - Newsletter
 - Hero section
@@ -144,8 +491,44 @@ Preview the selected design and copy a formatted, self-contained HTML/CSS/JS sni
 - Search results
 - Maintenance page
 
-## Visual effects (23)
+## Visual effects (59)
 
+- Gradient mesh
+- Aurora
+- Spotlight card
+- Beam border
+- Grid glow
+- Dot pattern
+- Grain panel
+- Marquee
+- Typewriter
+- Word rotator
+- Count up
+- Tilt card
+- Pull button
+- Ripple button
+- Cursor spotlight
+- Starfield
+- Sparkle text
+- Confetti burst
+- Shine sweep
+- Gradient text
+- Text reveal
+- Scroll progress
+- Orbit loader
+- Pulse rings
+- Liquid blob
+- Wave divider
+- Holographic card
+- Glass card
+- Neumorphic panel
+- Flip card
+- Hover lift
+- Skeleton shimmer
+- Checkmark draw
+- Radar sweep
+- Text scramble
+- Confetti
 - Animated border
 - Holographic surface
 - 3D flip
