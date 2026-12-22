@@ -2,17 +2,19 @@
 
 [Live gallery](https://yangboya123.github.io/ui-components/) · MIT License
 
-98 component families, organized by behavior and purpose. Alternative designs and colors are options inside each component, not separate catalog entries.
+140 distinct component types. Designs and colors are options within a component.
 
-Choose a component, pick a design and color, then copy the complete HTML/CSS/JS snippet. No dependencies or build step. Front-end demos require integration for authentication, payment, uploads and other backend services.
+Preview the selected design and copy a formatted, self-contained HTML/CSS/JS snippet or complete standalone HTML document. No dependencies. Demo data and simulated actions require real backend integration.
 
-## Buttons & actions (3)
+## Buttons & actions (5)
 
 - Button
 - Split button
 - Magnetic button
+- Hold to confirm
+- Undo action
 
-## Inputs & forms (21)
+## Inputs & forms (28)
 
 - Text field
 - Select
@@ -35,8 +37,15 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Currency input
 - Duration picker
 - Settings form
+- Transfer list
+- Address editor
+- Time picker
+- Editable text
+- Tag input
+- Form validation
+- Mention input
 
-## Navigation (11)
+## Navigation (14)
 
 - Segmented control
 - Accordion
@@ -49,8 +58,11 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Dropdown menu
 - Stepper navigation
 - Command palette
+- Mega menu
+- Tree navigation
+- Scroll spy
 
-## Overlays & feedback (12)
+## Overlays & feedback (16)
 
 - Alert banner
 - Progress
@@ -64,8 +76,12 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Popover
 - Notifications
 - Badge
+- Inline confirmation
+- Announcement bar
+- Connection status
+- Upload progress
 
-## Data display (10)
+## Data display (17)
 
 - Avatar group
 - Metric card
@@ -77,8 +93,15 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Chat bubbles
 - Kanban
 - Status panel
+- Bar chart
+- Heatmap
+- Sparkline
+- Comparison table
+- Sortable list
+- Audit log
+- Calendar heat schedule
 
-## Cards & media (16)
+## Cards & media (22)
 
 - Pricing card
 - Profile card
@@ -96,8 +119,14 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Bento grid
 - Receipt
 - Carousel
+- Podcast episode
+- Feature comparison
+- Achievement card
+- Document preview
+- Review card
+- Social post
 
-## Page sections (10)
+## Page sections (15)
 
 - Sign-in
 - Newsletter
@@ -109,8 +138,13 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Support contact
 - Checkout
 - Team workspace
+- Onboarding checklist
+- Changelog
+- Roadmap
+- Search results
+- Maintenance page
 
-## Visual effects (15)
+## Visual effects (23)
 
 - Animated border
 - Holographic surface
@@ -127,6 +161,14 @@ Choose a component, pick a design and color, then copy the complete HTML/CSS/JS 
 - Orbiting icons
 - Infinite ticker
 - Animated mesh
+- Marquee reveal
+- Aurora ribbon
+- Pixel dissolve
+- Parallax layers
+- Ripple field
+- Conic clockwork
+- Scanline terminal
+- Elastic panel
 
 ## License
 
