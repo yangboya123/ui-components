@@ -87,7 +87,7 @@ try {
       })));
 
       await new Promise((resolve) => setTimeout(resolve, 260));
-      const results = loaded.map(({ design, frame, timedOut }) => {
+      const results = await Promise.all(loaded.map(async ({ design, frame, timedOut }) => {
         const doc = frame.contentDocument;
         if (!doc || timedOut) return { ...design, issue: "preview did not finish loading" };
         const body = doc.body;
@@ -105,6 +105,7 @@ try {
           };
           const before = snapshot();
           button.dispatchEvent(new doc.defaultView.MouseEvent('click', { bubbles: true, cancelable: true, view: doc.defaultView }));
+          await new Promise((resolve) => setTimeout(resolve, 260));
           const after = snapshot();
           const feedback = body.querySelector("[data-ui-demo-feedback]");
           click = after !== before || (feedback && !feedback.hidden && feedback.textContent.trim())
@@ -113,7 +114,7 @@ try {
         }
         frame.remove();
         return { ...design, click };
-      });
+      }));
       const flagged = results
         .filter((item) => item.issue || item.click === "no state change or demo feedback")
         .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || item.click }));
