@@ -23,9 +23,9 @@
 使用 shadcn CLI 安装：
 
 ```bash
-npx shadcn@latest add yangboya123/ui-components/command-palette
-npx shadcn@latest add yangboya123/ui-components/ai-prompt-composer
-npx shadcn@latest add yangboya123/ui-components/workflow-run-monitor
+npx shadcn@latest add https://raw.githubusercontent.com/yangboya123/ui-components/main/r/command-palette.json
+npx shadcn@latest add https://raw.githubusercontent.com/yangboya123/ui-components/main/r/ai-prompt-composer.json
+npx shadcn@latest add https://raw.githubusercontent.com/yangboya123/ui-components/main/r/workflow-run-monitor.json
 ```
 
 ## 设计参考与边界
