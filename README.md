@@ -2,7 +2,7 @@
 
 [![Validate component registry](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml/badge.svg)](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml)
 
-**1,045 个组件系列 · 2,835 套设计**。浏览在线目录、预览独立方案，并复制 HTML/CSS/JavaScript 或安装 React 组件。
+**1,047 个组件系列 · 2,835 套设计**。浏览在线目录、预览独立方案，并复制 HTML/CSS/JavaScript 或安装 React 组件。
 
 [打开在线组件库](https://yangboya123.github.io/ui-components/) · [查看源码](https://github.com/yangboya123/ui-components) · MIT License
 
