@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import process from "node:process";
 
-const root = process.cwd();
+const root = process.env.GITHUB_WORKSPACE || process.cwd();
 const nodeModules = process.env.PLAYWRIGHT_NODE_PATH;
 if (!nodeModules) throw new Error("Set PLAYWRIGHT_NODE_PATH to the directory containing Playwright");
 const require = createRequire(path.join(nodeModules, "package.json"));
