@@ -916,3 +916,14 @@ const studio = {
     "Pixel dissolve"
   ]
 };
+
+// Keep information-dense layouts readable in the small gallery preview.
+for (const [component, variantName, css] of [
+  ['Plan comparison', 'Editorial plans', '.studio-plans{padding:12px}.plans-editorial h2{font-size:24px}.plan-billing{margin:10px 0 8px}.plan-grid article{padding:9px}.plan-grid article p{min-height:18px}.plan-grid article>strong{margin:6px 0}.plans-editorial ul{margin:7px 0 0;line-height:1.45}.plans-editorial footer{margin:7px 0 0}'],
+  ['Plan comparison', 'Feature matrix', '.studio-plans.plans-matrix{padding:12px}.matrix-label{margin:10px 0 6px}.matrix-row,.matrix-price{padding:6px 8px}.matrix-row small{margin-top:1px}.matrix-head h2{font-size:20px}'],
+  ['Ticket checkout', 'Tear-off tickets', '.studio-ticket.ticket-stack{padding:11px}.ticket-stack>header{padding-bottom:6px}.stack-art{height:100px;padding:11px}.stack-info{padding:7px}.stack-serial{padding:5px 9px}.stack-bottom{padding-top:7px}.ticket-stack .ticket-qty{padding:5px 0}.ticket-stack>small{margin-top:3px}']
+]) {
+  const recipe = studio.recipes.find(item => item.name === component);
+  const design = recipe?.variants.find(item => item.name === variantName);
+  if (design && !design.code.includes(css)) design.code += '\n<style>' + css + '</style>';
+}
