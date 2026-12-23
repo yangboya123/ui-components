@@ -78,8 +78,8 @@ try {
           clearTimeout(timeout);
           resolve({ design, frame, timedOut: false });
         }, { once: true });
-        document.body.append(frame);
         frame.srcdoc = html;
+        document.body.append(frame);
       })));
 
       await new Promise((resolve) => setTimeout(resolve, 260));
@@ -110,13 +110,13 @@ try {
         frame.remove();
         return { ...design, click };
       });
-      for (const result of results) {
-        const issue = result.issue || (result.click === "no state change or demo feedback" ? result.click : null);
-        if (issue) findings.push({ name: result.name, variant: result.variant, issue });
-      }
-      return { checked: batch.length, findings: results.filter((item) => item.issue || item.click === "no state change or demo feedback").length };
+      const flagged = results
+        .filter((item) => item.issue || item.click === "no state change or demo feedback")
+        .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || item.click }));
+      return { checked: batch.length, flagged };
     }, { offset, batchSize });
-    console.log(`Checked ${Math.min(offset + batchSize, total)}/${total} designs; ${batchFindings.findings} flagged in this batch.`);
+    findings.push(...batchFindings.flagged);
+    console.log(`Checked ${Math.min(offset + batchSize, total)}/${total} designs; ${batchFindings.flagged.length} flagged in this batch.`);
   }
 } finally {
   if (browser) await browser.close();
