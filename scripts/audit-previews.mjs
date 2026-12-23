@@ -104,7 +104,7 @@ try {
             return copy.innerHTML + Array.from(body.querySelectorAll("input,select,textarea")).map((item) => item.value + "|" + item.checked).join(";");
           };
           const before = snapshot();
-          button.click();
+          button.dispatchEvent(new doc.defaultView.MouseEvent('click', { bubbles: true, cancelable: true, view: doc.defaultView }));
           const after = snapshot();
           const feedback = body.querySelector("[data-ui-demo-feedback]");
           click = after !== before || (feedback && !feedback.hidden && feedback.textContent.trim())
