@@ -92,7 +92,12 @@ try {
         if (!doc || timedOut) return { ...design, issue: "preview did not finish loading" };
         const body = doc.body;
         const elements = body.querySelectorAll("button,input,select,textarea,[role=button],[role=tab],svg,canvas,img");
-        if (!body.innerText.trim() && !elements.length) return { ...design, issue: "blank preview" };
+        const visibleBox = [...body.querySelectorAll("*")].some((element) => {
+          const rect = element.getBoundingClientRect();
+          const style = doc.defaultView.getComputedStyle(element);
+          return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0;
+        });
+        if (!body.innerText.trim() && !elements.length && !visibleBox) return { ...design, issue: "blank preview" };
         const errors = doc.defaultView.__previewErrors || [];
         if (errors.length) return { ...design, issue: "runtime error: " + errors.join("; ") };
         const button = body.querySelector("button:not(:disabled),[role=button]:not([aria-disabled=true])");
