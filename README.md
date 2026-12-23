@@ -1,28 +1,33 @@
 # UI Components
 
-[打开在线组件库](https://yangboya123.github.io/ui-components/) · [查看源代码](https://github.com/yangboya123/ui-components) · MIT License
+[�����������](https://yangboya123.github.io/ui-components/) �� [�鿴Դ����](https://github.com/yangboya123/ui-components) �� MIT License
 
-![组件库使用流程：挑选组件、调整设计和颜色、复制代码](docs/usage-guide.svg)
+![�����ʹ�����̣���ѡ�����������ƺ���ɫ�����ƴ���](docs/usage-guide.svg)
 
-## 三步上手
+## ��������
 
-1. 按常用场景浏览组件，点击 **Preview & code** 打开预览。
-2. 选择不同结构的设计方案和颜色，先看效果再决定。
-3. 复制 HTML 片段，或切换到完整 HTML 文档直接使用。
+1. �����ó�������������� **Preview & code** ��Ԥ����
+2. ѡ��ͬ�ṹ����Ʒ�������ɫ���ȿ�Ч���پ�����
+3. ���� HTML Ƭ�Σ����л������� HTML �ĵ�ֱ��ʹ�á�
 
-组件包含可直接预览的 HTML、CSS 和 JavaScript。部分示例是交互原型；接入业务数据、登录或支付时，需要连接你自己的应用逻辑。
+���������ֱ��Ԥ���� HTML��CSS �� JavaScript������ʾ���ǽ���ԭ�ͣ�����ҵ�����ݡ���¼��֧��ʱ����Ҫ�������Լ���Ӧ���߼���
 
-## 本地打开
+## ���ش�
 
-直接打开 `index.html` 即可使用，无需构建。组件目录和实现分别位于 `components.js` 与 `studio.js`。
+ֱ�Ӵ� `index.html` ����ʹ�ã����蹹�������Ŀ¼��ʵ�ֱַ�λ�� `components.js` �� `studio.js`��
 
-## 设计参考
+## ��Ʋο�
 
-[Magic UI](https://magicui.design)、[Aceternity UI](https://ui.aceternity.com) 和 [shadcn/ui](https://ui.shadcn.com) 用作布局与交互参考；本项目组件为独立实现。
+[Magic UI](https://magicui.design)��[Aceternity UI](https://ui.aceternity.com) �� [shadcn/ui](https://ui.shadcn.com) ���������뽻���ο�������Ŀ���Ϊ����ʵ�֡�
 
-## 质量记录
+## ������¼
 
-- [全量目录审查](AUDIT.md)
-- [组件逐项记录](audit-report.json)
-- [高级组件设计记录](ADVANCED.md)
-- [后续浏览器检查](followup-report.json)
+- [ȫ��Ŀ¼���](AUDIT.md)
+- [��������¼](audit-report.json)
+- [�߼������Ƽ�¼](ADVANCED.md)
+- [������������](followup-report.json)
+
+## �߽��Ӿ�����
+
+���� 3 �ࡢ9 �׽ṹ��ͬ��ԭ����ƣ��ռ�������̨�����������̨����������������ȫ�� 9 ���ѵ������С��ƬԤ���ͽ�������ʾ������
+
