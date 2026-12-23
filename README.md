@@ -12,6 +12,28 @@
 
 在线预览用于展示组件外观和交互原型。接入真实业务时，请按项目需要连接数据、登录和服务端逻辑。
 
+## 安装组件
+
+组件可复制到自己的 React + Tailwind 项目中，通过 shadcn CLI 添加：
+
+```bash
+npx shadcn@latest add yangboya123/ui-components/command-palette
+npx shadcn@latest add yangboya123/ui-components/ai-prompt-composer
+npx shadcn@latest add yangboya123/ui-components/workflow-run-monitor
+```
+
+添加后从项目配置的组件目录导入，例如：
+
+```tsx
+import { CommandPalette } from "@/components/ui/command-palette";
+
+export default function Page() {
+  return <CommandPalette />;
+}
+```
+
+组件使用 Tailwind CSS 工具类，不依赖额外图标包。动态交互组件包含 `use client` 指令，适用于 Next.js App Router。
+
 ## 本地使用
 
 直接打开 `index.html` 即可浏览。页面会从同目录加载 `components.js` 和 `studio.js`。
