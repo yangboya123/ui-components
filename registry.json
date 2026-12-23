@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ui-components",
+  "homepage": "https://yangboya123.github.io/ui-components/",
+  "items": [
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Searchable command palette with keyboard navigation and action feedback.",
+      "files": [
+        {
+          "path": "registry/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt-composer",
+      "type": "registry:ui",
+      "title": "AI Prompt Composer",
+      "description": "Prompt composer with model selection, project context, reasoning, and web search controls.",
+      "files": [
+        {
+          "path": "registry/ui/ai-prompt-composer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workflow-run-monitor",
+      "type": "registry:ui",
+      "title": "Workflow Run Monitor",
+      "description": "AI workflow status timeline with pause, resume, and retry actions.",
+      "files": [
+        {
+          "path": "registry/ui/workflow-run-monitor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
