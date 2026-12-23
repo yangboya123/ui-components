@@ -5,6 +5,7 @@ on:
     paths:
       - "registry.json"
       - "registry/**"
+      - "r/**"
       - ".github/workflows/registry.yml"
   push:
     branches:
@@ -30,4 +31,8 @@ jobs:
         with:
           node-version: 22
       - name: Validate registry metadata and source files
-        run: npx --yes shadcn@latest registry validate ./registry.json
+        run: |
+          npx --yes shadcn@latest registry validate ./registry.json
+          for item in ./r/*.json; do
+            npx --yes shadcn@latest registry validate "$item"
+          done
