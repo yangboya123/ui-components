@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 
-const actions = [
+type PaletteAction = { icon: string; title: string; detail: string; key: string; group: string };
+
+const actions: PaletteAction[] = [
   { icon: "+", title: "Start a new project", detail: "Create a workspace from a prompt", key: "⌘ N", group: "Workspace" },
   { icon: "⌕", title: "Search the knowledge base", detail: "Find docs, notes, and decisions", key: "⌘ /", group: "Workspace" },
   { icon: "✳", title: "Change model", detail: "Choose speed, quality, or cost", key: "⌘ M", group: "Assistant" },
@@ -19,12 +21,12 @@ export function CommandPalette() {
 
   useEffect(() => setActiveIndex(0), [query]);
 
-  function run(action) {
+  function run(action: PaletteAction | undefined) {
     if (!action) return;
     setStatus(action.title + " opened");
   }
 
-  function handleKeyDown(event) {
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowDown" && visible.length) {
       event.preventDefault();
       setActiveIndex((index) => (index + 1) % visible.length);
@@ -48,6 +50,7 @@ export function CommandPalette() {
           autoFocus
           aria-label="Search commands"
           aria-controls="command-palette-actions"
+          aria-activedescendant={visible.length ? `command-action-${activeIndex}` : undefined}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
@@ -59,11 +62,13 @@ export function CommandPalette() {
       <div className="my-4 flex justify-between text-[10px] uppercase tracking-widest text-slate-500">
         <span>Quick actions</span><span>↑ ↓ navigate · ↵ run · esc clear</span>
       </div>
-      <div id="command-palette-actions" className="space-y-1">
+      <div id="command-palette-actions" role="listbox" aria-label="Quick actions" className="space-y-1">
         {visible.length ? visible.map((action, index) => (
           <button
+            id={`command-action-${index}`}
             key={action.title}
             type="button"
+            role="option"
             aria-selected={activeIndex === index}
             onMouseEnter={() => setActiveIndex(index)}
             onClick={() => run(action)}
