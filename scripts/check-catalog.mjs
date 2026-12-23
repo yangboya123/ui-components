@@ -107,7 +107,7 @@ if (allNames.size !== 1047 || variants !== 2835) {
   throw new Error(`Catalog count drift: expected 1047 families / 2835 designs, found ${allNames.size} / ${variants}`);
 }
 for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
-  if (!read(path).includes("1,045") || !read(path).includes("2,835")) {
+  if (!read(path).includes("1,047") || !read(path).includes("2,835")) {
     throw new Error(`${path} does not show the current merged catalog counts`);
   }
 }
