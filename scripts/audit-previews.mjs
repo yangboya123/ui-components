@@ -41,14 +41,18 @@ const findings = [];
 try {
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   const page = await browser.newPage({ viewport: { width: 720, height: 520 } });
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
   page.setDefaultTimeout(30_000);
   await page.goto(origin, { waitUntil: "load" });
   const totals = await page.evaluate(() => ({
     families: components.length,
     variants: components.reduce((sum, item) => sum + item.variants.length, 0),
+    studioLoaded: typeof studio !== "undefined",
+    studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
   if (totals.families !== 1047 || totals.variants !== 2835) {
-    throw new Error(`Browser loaded ${totals.families} families / ${totals.variants} designs; expected 1047 / 2835`);
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1047 / 2835. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const batchSize = 24;
