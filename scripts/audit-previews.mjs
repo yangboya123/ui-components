@@ -71,7 +71,7 @@ try {
     search.dispatchEvent(new Event("input", { bubbles: true }));
     const favorite = document.querySelector("#grid .favorite");
     favorite.click();
-    must(favorite.getAttribute("aria-pressed") === "true", "Favorite button did not update aria-pressed");
+    must(document.querySelector("#grid .favorite")?.getAttribute("aria-pressed") === "true", "Favorite button did not update aria-pressed");
     document.querySelector("#favorites").click();
     must(document.querySelectorAll("#grid .card").length > 0, "Favorites view hides the saved component");
     document.querySelector("#favorites").click();
