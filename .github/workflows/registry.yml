@@ -18,6 +18,12 @@ on:
     paths:
       - "registry.json"
       - "registry/**"
+      - "components.js"
+      - "studio.js"
+      - "scripts/check-catalog.mjs"
+      - "README.md"
+      - "AUDIT.md"
+      - "ADVANCED.md"
       - ".github/workflows/registry.yml"
   workflow_dispatch:
 
@@ -37,6 +43,7 @@ jobs:
           node-version: 22
       - name: Validate registry metadata and source files
         run: |
+          node scripts/check-catalog.mjs
           npx --yes shadcn@latest registry validate ./registry.json
 
       - name: Install registry items in a clean React project
