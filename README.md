@@ -8,7 +8,7 @@
 
 1. 在组件库中搜索或浏览组件，打开 **Preview & code** 查看预览。
 2. 切换结构、颜色和尺寸，先确认实际效果。
-3. 复制 HTML/CSS/JavaScript 代码，或选择 React + Tailwind 版本。
+3. 复制 HTML/CSS/JavaScript 代码，或选择 React + Tailwind 版本。React 版本需要目标项目已安装 React，并配置 Tailwind CSS。
 
 在线预览用于展示组件外观和交互原型。接入真实业务时，请按项目需要连接数据、登录和服务端逻辑。
 
@@ -27,6 +27,6 @@
 - [进阶组件记录](ADVANCED.md)
 - [后续复核记录](followup-report.json)
 
-## 进阶视觉组件
+## 进阶组件
 
-包含 3 组、9 套结构不同的原创组件设计，覆盖 AI 工作流、应用控制台和信息展示。每组提供独立预览，并可复制对应代码。
+仓库收录多类原创进阶设计，包含 AI 工作流、应用控制台、数据展示和常见产品交互。组件目录与复核范围见 [ADVANCED.md](ADVANCED.md) 和 [AUDIT.md](AUDIT.md)。
