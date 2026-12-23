@@ -1,33 +1,32 @@
 # UI Components
 
-[�����������](https://yangboya123.github.io/ui-components/) �� [�鿴Դ����](https://github.com/yangboya123/ui-components) �� MIT License
+[打开在线组件库](https://yangboya123.github.io/ui-components/) · [查看源码](https://github.com/yangboya123/ui-components) · MIT License
 
-![�����ʹ�����̣���ѡ�����������ƺ���ɫ�����ƴ���](docs/usage-guide.svg)
+![组件库使用流程：选择组件、调整样式、复制代码](docs/usage-guide.svg)
 
-## ��������
+## 使用方式
 
-1. �����ó�������������� **Preview & code** ��Ԥ����
-2. ѡ��ͬ�ṹ����Ʒ�������ɫ���ȿ�Ч���پ�����
-3. ���� HTML Ƭ�Σ����л������� HTML �ĵ�ֱ��ʹ�á�
+1. 在组件库中搜索或浏览组件，打开 **Preview & code** 查看预览。
+2. 切换结构、颜色和尺寸，先确认实际效果。
+3. 复制 HTML/CSS/JavaScript 代码，或选择 React + Tailwind 版本。
 
-���������ֱ��Ԥ���� HTML��CSS �� JavaScript������ʾ���ǽ���ԭ�ͣ�����ҵ�����ݡ���¼��֧��ʱ����Ҫ�������Լ���Ӧ���߼���
+在线预览用于展示组件外观和交互原型。接入真实业务时，请按项目需要连接数据、登录和服务端逻辑。
 
-## ���ش�
+## 本地使用
 
-ֱ�Ӵ� `index.html` ����ʹ�ã����蹹�������Ŀ¼��ʵ�ֱַ�λ�� `components.js` �� `studio.js`��
+直接打开 `index.html` 即可浏览。页面会从同目录加载 `components.js` 和 `studio.js`。
 
-## ��Ʋο�
+## 设计参考
 
-[Magic UI](https://magicui.design)��[Aceternity UI](https://ui.aceternity.com) �� [shadcn/ui](https://ui.shadcn.com) ���������뽻���ο�������Ŀ���Ϊ����ʵ�֡�
+本项目的原创实现参考了 [Magic UI](https://magicui.design/)、[Aceternity UI](https://ui.aceternity.com/) 和 [shadcn/ui](https://ui.shadcn.com/) 的组件组织与交互思路。
 
-## ������¼
+## 项目记录
 
-- [ȫ��Ŀ¼���](AUDIT.md)
-- [��������¼](audit-report.json)
-- [�߼������Ƽ�¼](ADVANCED.md)
-- [������������](followup-report.json)
+- [全量目录审查](AUDIT.md)
+- [审查结果](audit-report.json)
+- [进阶组件记录](ADVANCED.md)
+- [后续复核记录](followup-report.json)
 
-## �߽��Ӿ�����
+## 进阶视觉组件
 
-���� 3 �ࡢ9 �׽ṹ��ͬ��ԭ����ƣ��ռ�������̨�����������̨����������������ȫ�� 9 ���ѵ������С��ƬԤ���ͽ�������ʾ������
-
+包含 3 组、9 套结构不同的原创组件设计，覆盖 AI 工作流、应用控制台和信息展示。每组提供独立预览，并可复制对应代码。
