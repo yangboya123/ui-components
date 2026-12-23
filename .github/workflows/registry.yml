@@ -5,6 +5,12 @@ on:
     paths:
       - "registry.json"
       - "registry/**"
+      - "components.js"
+      - "studio.js"
+      - "scripts/check-catalog.mjs"
+      - "README.md"
+      - "AUDIT.md"
+      - "ADVANCED.md"
       - ".github/workflows/registry.yml"
   push:
     branches:
