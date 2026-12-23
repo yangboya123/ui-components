@@ -1,17 +1,28 @@
-# UI Components | UI 组件库
+# UI Components
 
-[Live gallery](https://yangboya123.github.io/ui-components/) · MIT License
+[打开在线组件库](https://yangboya123.github.io/ui-components/) · [查看源代码](https://github.com/yangboya123/ui-components) · MIT License
 
-- 1,015 component types and 2,742 designs. All components shown by default; selected designs remain available as a filter.
-- 41 original Studio component families and 57 hand-crafted designs, including 8 new families with three structurally distinct variants each.
-- Real local interactions for tabs, accordions, dual ranges, calendars, dialogs, tables, sorting, selection, OTP, file drop, and more.
-- Interactive previews, selectable designs, custom colors, formatted HTML/CSS/JS exports.
-- Original examples are preserved and labeled; some need application-specific behavior. Related upgraded implementations are linked where available.
+![组件库使用流程：挑选组件、调整设计和颜色、复制代码](docs/usage-guide.svg)
 
-Open `index.html` or the live gallery. Choose Preview & code, pick a design or color, then copy the HTML snippet or full document. No build step required.
+## 三步上手
 
-Quality review: [Full catalog audit](AUDIT.md) · [Per-design records](audit-report.json) · [New advanced component review](ADVANCED.md) · [Follow-up browser results](followup-report.json).
+1. 按常用场景浏览组件，点击 **Preview & code** 打开预览。
+2. 选择不同结构的设计方案和颜色，先看效果再决定。
+3. 复制 HTML 片段，或切换到完整 HTML 文档直接使用。
 
-Visual references: [Magic UI](https://magicui.design), [Aceternity UI](https://ui.aceternity.com), and [shadcn/ui](https://ui.shadcn.com). These inform interaction and layout direction; the components in this repository are original implementations, with no copied source or artwork.
+组件包含可直接预览的 HTML、CSS 和 JavaScript。部分示例是交互原型；接入业务数据、登录或支付时，需要连接你自己的应用逻辑。
 
-MIT.
+## 本地打开
+
+直接打开 `index.html` 即可使用，无需构建。组件目录和实现分别位于 `components.js` 与 `studio.js`。
+
+## 设计参考
+
+[Magic UI](https://magicui.design)、[Aceternity UI](https://ui.aceternity.com) 和 [shadcn/ui](https://ui.shadcn.com) 用作布局与交互参考；本项目组件为独立实现。
+
+## 质量记录
+
+- [全量目录审查](AUDIT.md)
+- [组件逐项记录](audit-report.json)
+- [高级组件设计记录](ADVANCED.md)
+- [后续浏览器检查](followup-report.json)
