@@ -55,6 +55,55 @@ try {
     throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1047 / 2835. Page errors: ${pageErrors.join(" | ")}`);
   }
 
+  const appSmoke = await page.evaluate(async () => {
+    const must = (condition, message) => { if (!condition) throw new Error(message); };
+    must(document.querySelector("#grid .card"), "Catalog did not render a component card");
+    document.querySelector("#allTab").click();
+    must(document.querySelector("#allTab").classList.contains("active"), "All catalog tab did not activate");
+    const firstCard = document.querySelector("#grid .card");
+    const title = firstCard?.querySelector("h3")?.textContent?.trim();
+    must(title, "First catalog card has no title");
+    const search = document.querySelector("#search");
+    search.value = title;
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+    must(document.querySelectorAll("#grid .card").length > 0, "Search hides its matching component");
+    search.value = "";
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+    const favorite = document.querySelector("#grid .favorite");
+    favorite.click();
+    must(favorite.getAttribute("aria-pressed") === "true", "Favorite button did not update aria-pressed");
+    document.querySelector("#favorites").click();
+    must(document.querySelectorAll("#grid .card").length > 0, "Favorites view hides the saved component");
+    document.querySelector("#favorites").click();
+    const detail = document.querySelector("#grid .actions button");
+    detail.click();
+    const dialog = document.querySelector("#dialog");
+    must(dialog.open, "Details dialog did not open");
+    must(document.querySelector("#detailCode").textContent.trim().length > 20, "Detail code panel is empty");
+    document.querySelector("#documentMode").click();
+    must(document.querySelector("#documentMode").classList.contains("active"), "Document code mode did not activate");
+    document.querySelector("#snippetMode").click();
+    must(document.querySelector("#snippetMode").classList.contains("active"), "Snippet code mode did not activate");
+    document.querySelector("#close").click();
+    must(!dialog.open, "Details dialog did not close");
+    document.querySelector("#theme").click();
+    must(document.body.classList.contains("dark"), "Theme toggle did not switch to dark mode");
+    document.querySelector("#theme").click();
+    must(!document.body.classList.contains("dark"), "Theme toggle did not switch back");
+    const language = document.documentElement.lang;
+    document.querySelector("#language").click();
+    must(document.documentElement.lang !== language, "Language toggle did not change document language");
+    document.querySelector("#language").click();
+    return { title };
+  });
+  console.log(`App smoke checks passed: catalog, search, favorites, details/code modes, theme, and language (${appSmoke.title}).`);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
+  if (mobileLayout.content > mobileLayout.viewport + 1) {
+    throw new Error(`Mobile layout overflows horizontally: ${JSON.stringify(mobileLayout)}`);
+  }
+  console.log("Responsive smoke check passed at 390px.");
+
   const batchSize = 24;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {
