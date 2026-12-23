@@ -17,9 +17,9 @@
 仓库提供 shadcn 兼容 registry，可把组件源码添加到已配置 React 与 Tailwind CSS 的项目：
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/yangboya123/ui-components/main/r/command-palette.json
-npx shadcn@latest add https://raw.githubusercontent.com/yangboya123/ui-components/main/r/ai-prompt-composer.json
-npx shadcn@latest add https://raw.githubusercontent.com/yangboya123/ui-components/main/r/workflow-run-monitor.json
+npx shadcn@latest add yangboya123/ui-components/command-palette
+npx shadcn@latest add yangboya123/ui-components/ai-prompt-composer
+npx shadcn@latest add yangboya123/ui-components/workflow-run-monitor
 ```
 
 导入示例：
