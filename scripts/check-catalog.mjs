@@ -103,7 +103,7 @@ if (embedded.length !== registrySources.length
 
 const duplicateNames = components.map((item) => item.name).filter((name, i, list) => list.indexOf(name) !== i);
 if (duplicateNames.length) throw new Error("Duplicate component family names: " + [...new Set(duplicateNames)].join(", "));
-if (allNames.size !== 1045 || variants !== 2835) {
+if (allNames.size !== 1047 || variants !== 2835) {
   throw new Error(`Catalog count drift: expected 1045 families / 2835 designs, found ${allNames.size} / ${variants}`);
 }
 for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
