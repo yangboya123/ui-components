@@ -1,0 +1,132 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import path from "node:path";
+import process from "node:process";
+
+const root = process.cwd();
+const nodeModules = process.env.PLAYWRIGHT_NODE_PATH;
+if (!nodeModules) throw new Error("Set PLAYWRIGHT_NODE_PATH to the directory containing Playwright");
+const require = createRequire(path.join(nodeModules, "package.json"));
+const { chromium } = require("playwright");
+const files = new Map([
+  ["/", "index.html"],
+  ["/index.html", "index.html"],
+  ["/components.js", "components.js"],
+  ["/studio.js", "studio.js"],
+]);
+
+const server = createServer(async (request, response) => {
+  const pathname = new URL(request.url ?? "/", "http://localhost").pathname;
+  const filename = files.get(pathname);
+  if (!filename) {
+    response.writeHead(404).end("Not found");
+    return;
+  }
+  try {
+    response.writeHead(200, {
+      "content-type": filename.endsWith(".js") ? "text/javascript; charset=utf-8" : "text/html; charset=utf-8",
+      "cache-control": "no-store",
+    });
+    response.end(await readFile(path.join(root, filename)));
+  } catch (error) {
+    response.writeHead(500).end(String(error));
+  }
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const address = server.address();
+const origin = `http://127.0.0.1:${address.port}`;
+let browser;
+const findings = [];
+try {
+  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+  const page = await browser.newPage({ viewport: { width: 720, height: 520 } });
+  page.setDefaultTimeout(30_000);
+  await page.goto(origin, { waitUntil: "load" });
+  const totals = await page.evaluate(() => ({
+    families: components.length,
+    variants: components.reduce((sum, item) => sum + item.variants.length, 0),
+  }));
+  if (totals.families !== 1047 || totals.variants !== 2835) {
+    throw new Error(`Browser loaded ${totals.families} families / ${totals.variants} designs; expected 1047 / 2835`);
+  }
+
+  const batchSize = 24;
+  const total = totals.variants;
+  for (let offset = 0; offset < total; offset += batchSize) {
+    const batchFindings = await page.evaluate(async ({ offset, batchSize }) => {
+      const designs = [];
+      for (let familyIndex = 0; familyIndex < components.length; familyIndex++) {
+        const family = components[familyIndex];
+        for (let variantIndex = 0; variantIndex < family.variants.length; variantIndex++) {
+          designs.push({ familyIndex, variantIndex, name: family.name, variant: family.variants[variantIndex].name });
+        }
+      }
+      const batch = designs.slice(offset, offset + batchSize);
+      const monitor = "<script>window.__previewErrors=[];addEventListener('error',e=>window.__previewErrors.push(e.message||'Script error'));</" + "script>";
+      const loaded = await Promise.all(batch.map((design) => new Promise((resolve) => {
+        const family = components[design.familyIndex];
+        state(family).variant = design.variantIndex;
+        state(family).color = "";
+        const frame = document.createElement("iframe");
+        frame.title = design.name + " / " + design.variant;
+        frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
+        frame.style.cssText = "position:fixed;left:-10000px;top:0;width:720px;height:520px;border:0";
+        const html = documentCode(family).replace("</head>", monitor + "</head>");
+        const timeout = setTimeout(() => resolve({ design, frame, timedOut: true }), 20_000);
+        frame.addEventListener("load", () => {
+          clearTimeout(timeout);
+          resolve({ design, frame, timedOut: false });
+        }, { once: true });
+        document.body.append(frame);
+        frame.srcdoc = html;
+      })));
+
+      await new Promise((resolve) => setTimeout(resolve, 260));
+      const results = loaded.map(({ design, frame, timedOut }) => {
+        const doc = frame.contentDocument;
+        if (!doc || timedOut) return { ...design, issue: "preview did not finish loading" };
+        const body = doc.body;
+        const elements = body.querySelectorAll("button,input,select,textarea,[role=button],[role=tab],svg,canvas,img");
+        if (!body.innerText.trim() && !elements.length) return { ...design, issue: "blank preview" };
+        const errors = doc.defaultView.__previewErrors || [];
+        if (errors.length) return { ...design, issue: "runtime error: " + errors.join("; ") };
+        const button = body.querySelector("button:not(:disabled),[role=button]:not([aria-disabled=true])");
+        let click = "no clickable control";
+        if (button) {
+          const snapshot = () => {
+            const copy = body.cloneNode(true);
+            copy.querySelectorAll("script,style,[data-ui-demo-feedback]").forEach((item) => item.remove());
+            return copy.innerHTML + Array.from(body.querySelectorAll("input,select,textarea")).map((item) => item.value + "|" + item.checked).join(";");
+          };
+          const before = snapshot();
+          button.click();
+          const after = snapshot();
+          const feedback = body.querySelector("[data-ui-demo-feedback]");
+          click = after !== before || (feedback && !feedback.hidden && feedback.textContent.trim())
+            ? "responsive"
+            : "no state change or demo feedback";
+        }
+        frame.remove();
+        return { ...design, click };
+      });
+      for (const result of results) {
+        const issue = result.issue || (result.click === "no state change or demo feedback" ? result.click : null);
+        if (issue) findings.push({ name: result.name, variant: result.variant, issue });
+      }
+      return { checked: batch.length, findings: results.filter((item) => item.issue || item.click === "no state change or demo feedback").length };
+    }, { offset, batchSize });
+    console.log(`Checked ${Math.min(offset + batchSize, total)}/${total} designs; ${batchFindings.findings} flagged in this batch.`);
+  }
+} finally {
+  if (browser) await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
+
+if (findings.length) {
+  console.error(`${findings.length} preview issues found. First 50:`);
+  console.error(JSON.stringify(findings.slice(0, 50), null, 2));
+  process.exitCode = 1;
+} else {
+  console.log("Full preview audit passed: all 2,835 designs rendered and showed a control response or a clear prototype boundary.");
+}
