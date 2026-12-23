@@ -927,3 +927,58 @@ for (const [component, variantName, css] of [
   const design = recipe?.variants.find(item => item.name === variantName);
   if (design && !design.code.includes(css)) design.code += '\n<style>' + css + '</style>';
 }
+
+
+const signatureRecipes = [
+  {
+    name: "Fieldnote journal", zh: "\u7eb8\u611f\u7f16\u8f91\u90e8", category: "Page sections",
+    desc: "A tactile editorial landing block inspired by printed field guides, ink, and warm paper.",
+    variants: [{
+      name: "Printed field guide", style: "Studio", bg: "#eee9df",
+      code: `<style>
+.fieldnote{--ink:#24291f;--red:#d6533f;font:12px/1.5 Georgia,serif;color:var(--ink);max-width:510px;margin:auto;padding:22px;background:#f6f1e7;border:1px solid #d6cdbd;box-shadow:7px 8px 0 #c9c0b1;position:relative}
+.fieldnote:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,transparent 28px 34px)}
+.fn-top{display:flex;justify-content:space-between;border-bottom:1px solid #bbb29f;padding:8px 0 11px;font:700 8px/1.2 system-ui;letter-spacing:.14em;text-transform:uppercase}
+.fn-index{color:var(--red)}.fn-body{display:grid;grid-template-columns:1fr 104px;gap:14px;padding:22px 0 15px}
+.fn-kicker{font:700 8px system-ui;letter-spacing:.16em;color:#69705d;text-transform:uppercase}
+.fn-body h2{font-size:34px;line-height:.94;letter-spacing:-1.5px;margin:10px 0}
+.fn-body p{font-size:11px;max-width:250px;color:#666958}
+.fn-stamp{height:102px;border:1px solid #b9b19f;border-radius:50%;display:grid;place-content:center;text-align:center;transform:rotate(9deg);color:var(--red);font:700 9px/1.3 system-ui}
+.fn-stamp b{font:italic 30px Georgia}.fn-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #bbb29f;padding-top:12px;font:700 8px system-ui}
+.fn-bottom button{background:var(--ink);border:0;color:#f6f1e7;padding:9px 12px;font:700 9px system-ui;cursor:pointer}
+</style><article class="fieldnote"><header class="fn-top"><span>Commonplace / Vol. 08</span><span class="fn-index">Objects for thought</span></header><div class="fn-body"><div><small class="fn-kicker">A field guide to better work</small><h2>Make space<br>for wonder.</h2><p>Notes, tools, and small rituals for people making things that matter.</p></div><div class="fn-stamp"><b>08</b>ISSUE<br>SPRING 2026</div></div><footer class="fn-bottom"><span>INDEPENDENT BY DESIGN · TOKYO</span><button type="button" onclick="this.textContent='Added to your reading list'">Read the journal ↗</button></footer></article>`
+    }]
+  },
+  {
+    name: "Prism launch stage", zh: "\u68f1\u955c\u53d1\u5e03\u821e\u53f0", category: "Visual effects",
+    desc: "A high energy launch panel with oversized type, hard color fields, and a kinetic status rail.",
+    variants: [{
+      name: "Electric type stage", style: "Studio", bg: "#c7ff3f",
+      code: `<style>
+.prism{font:11px/1.35 Arial,sans-serif;color:#10110d;max-width:520px;margin:auto;min-height:270px;padding:16px;background:#c7ff3f;position:relative;overflow:hidden;border:1px solid #171913}
+.prism:after{content:"";position:absolute;width:190px;height:190px;right:-52px;top:30px;border:1px solid #111;border-radius:50%;box-shadow:0 0 0 18px #c7ff3f,0 0 0 19px #111,0 0 0 43px #c7ff3f,0 0 0 44px #111}
+.prism-top{position:relative;z-index:1;display:flex;justify-content:space-between;border-bottom:1px solid #171913;padding-bottom:9px;font-size:8px;font-weight:800;letter-spacing:.12em}
+.prism-top b{background:#171913;color:#c7ff3f;padding:3px 7px}.prism h2{position:relative;z-index:1;font-size:clamp(42px,9vw,67px);line-height:.78;letter-spacing:-.09em;margin:28px 0 12px;text-transform:uppercase;max-width:340px}
+.prism h2 i{font-style:normal;color:#fa4b2f}.prism p{position:relative;z-index:1;max-width:210px;font-weight:600;font-size:10px}
+.prism-bottom{position:relative;z-index:1;display:flex;align-items:end;justify-content:space-between;margin-top:18px}.prism-bottom button{border:0;background:#fa4b2f;color:white;padding:10px 12px;font-weight:800;font-size:9px;cursor:pointer}.prism-bottom small{font:700 8px/1.5 monospace}
+</style><section class="prism"><header class="prism-top"><span>FORM / FUNCTION / FUTURE</span><b>DROP 001</b></header><h2>Design<br>the <i>next.</i></h2><p>A new visual language for ideas with somewhere to go.</p><footer class="prism-bottom"><button type="button" onclick="this.textContent='You are on the list ✓'">Get early access ↗</button><small>REVEALING<br>06.18 / 09:00 JST</small></footer></section>`
+    }]
+  },
+  {
+    name: "Soft object controls", zh: "\u67d4\u6027\u5b9e\u4f53\u63a7\u5236\u53f0", category: "Inputs & forms",
+    desc: "A playful tactile control surface with physical toggles, soft shadows, and a live mode selector.",
+    variants: [{
+      name: "Tactile sound desk", style: "Studio", bg: "#e8e4de",
+      code: `<style>
+.softdesk{font:11px/1.4 system-ui,sans-serif;color:#26252a;max-width:430px;margin:auto;padding:19px;border-radius:24px;background:#e9e5df;box-shadow:inset 2px 2px 6px #fff,inset -3px -3px 8px #c9c4bd}
+.sd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.sd-head small{display:block;color:#88827b;font-size:8px;letter-spacing:.13em}.sd-head strong{font-size:16px;letter-spacing:-.5px}.sd-live{display:flex;align-items:center;gap:5px;color:#75706a;font-size:8px}.sd-live i{width:7px;height:7px;border-radius:50%;background:#76b78b;box-shadow:0 0 8px #76b78b}
+.sd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.sd-pad{padding:11px 8px;border-radius:15px;background:linear-gradient(145deg,#f4f1ec,#dedad4);box-shadow:4px 4px 9px #c7c2bb,-4px -4px 9px #fff;min-height:74px}
+.sd-pad label{display:block;color:#8b857e;font-size:8px;margin-bottom:8px}.sd-pad b{font-size:13px}.sd-toggle{width:40px;height:23px;padding:3px;border:0;border-radius:20px;background:#d0cbc4;box-shadow:inset 2px 2px 4px #b9b3ab;cursor:pointer}.sd-toggle i{display:block;width:17px;height:17px;border-radius:50%;background:#f8f6f2;box-shadow:2px 2px 4px #b8b2aa;transition:transform .2s}.sd-toggle[aria-pressed=true]{background:#b8a3f4}.sd-toggle[aria-pressed=true] i{transform:translateX(17px)}
+.sd-modes{display:flex;gap:6px;margin-top:14px}.sd-modes button{flex:1;border:0;border-radius:11px;padding:9px 5px;background:#e8e4de;box-shadow:3px 3px 7px #c6c1ba,-3px -3px 7px #fff;color:#827c75;font-size:8px;cursor:pointer}.sd-modes button[aria-pressed=true]{color:#fff;background:#8270cf;box-shadow:inset 2px 2px 4px #61529f}
+.sd-foot{display:flex;justify-content:space-between;margin-top:12px;color:#8a847c;font-size:8px}
+</style><section class="softdesk"><header class="sd-head"><div><small>STUDIO / OUTPUT</small><strong>Sound desk</strong></div><span class="sd-live"><i></i> READY</span></header><div class="sd-grid"><div class="sd-pad"><label>VOLUME</label><b>72%</b></div><div class="sd-pad"><label>SPATIAL</label><button class="sd-toggle" aria-label="Toggle spatial" aria-pressed="true" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><i></i></button></div><div class="sd-pad"><label>OUTPUT</label><b>Studio</b></div></div><div class="sd-modes"><button aria-pressed="true" onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===this))">Calm</button><button aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===this))">Focus</button><button aria-pressed="false" onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===this))">Immersive</button></div><footer class="sd-foot"><span>LOCAL CONTROL SURFACE</span><span>3 PRESETS / 1 OUTPUT</span></footer></section>`
+    }]
+  }
+];
+studio.recipes.unshift(...signatureRecipes);
+studio.priority.unshift("Fieldnote journal", "Prism launch stage", "Soft object controls");
