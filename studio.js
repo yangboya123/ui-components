@@ -984,3 +984,44 @@ studio.recipes.unshift(...signatureRecipes);
 studio.priority.unshift("Fieldnote journal", "Prism launch stage", "Soft object controls");
 
 studio.selected.unshift("Fieldnote journal", "Prism launch stage", "Soft object controls");
+
+studio.recipes.find(x=>x.name==="Fieldnote journal").reactCode=String.raw`import { useState } from "react";
+
+export default function FieldnoteJournal() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <article className="mx-auto max-w-xl border border-stone-300 bg-[#f6f1e7] p-6 font-serif text-stone-900 shadow-[7px_8px_0_#c9c0b1]">
+      <header className="flex justify-between border-b border-stone-400 pb-3 font-sans text-[10px] font-bold uppercase tracking-[.14em]"><span>Commonplace / Vol. 08</span><span className="text-[#d6533f]">Objects for thought</span></header>
+      <div className="grid grid-cols-[1fr_104px] gap-4 py-7"><div><p className="font-sans text-[10px] font-bold uppercase tracking-[.16em] text-stone-500">A field guide to better work</p><h1 className="my-3 text-5xl font-bold leading-[.9] tracking-[-.06em]">Make space<br/>for wonder.</h1><p className="max-w-xs text-sm text-stone-600">Notes, tools, and small rituals for people making things that matter.</p></div><div className="grid h-28 place-content-center rounded-full border border-stone-400 text-center font-sans text-[10px] text-[#d6533f] rotate-6"><b className="font-serif text-4xl">08</b>ISSUE<br/>SPRING 2026</div></div>
+      <footer className="flex items-center justify-between border-t border-stone-400 pt-3 font-sans text-[9px] font-bold"><span>INDEPENDENT BY DESIGN · TOKYO</span><button onClick={() => setSaved(!saved)} className="bg-stone-900 px-3 py-2 text-stone-50">{saved ? "Saved ✓" : "Read the journal ↗"}</button></footer>
+    </article>
+  );
+}`;
+studio.recipes.find(x=>x.name==="Prism launch stage").reactCode=String.raw`import { useState } from "react";
+
+export default function PrismLaunchStage() {
+  const [joined, setJoined] = useState(false);
+  return (
+    <section className="relative mx-auto min-h-[300px] max-w-xl overflow-hidden border border-black bg-[#c7ff3f] p-5 font-sans text-[#10110d]">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-14 top-12 h-48 w-48 rounded-full border border-black shadow-[0_0_0_18px_#c7ff3f,0_0_0_19px_#111,0_0_0_43px_#c7ff3f,0_0_0_44px_#111]" />
+      <header className="relative z-10 flex justify-between border-b border-black pb-3 text-[10px] font-extrabold tracking-[.12em]"><span>FORM / FUNCTION / FUTURE</span><b className="bg-black px-2 py-1 text-lime-300">DROP 001</b></header>
+      <h1 className="relative z-10 my-8 max-w-sm text-7xl font-black uppercase leading-[.78] tracking-[-.1em]">Design<br/>the <i className="text-[#fa4b2f]">next.</i></h1>
+      <p className="relative z-10 max-w-xs text-xs font-semibold">A new visual language for ideas with somewhere to go.</p>
+      <footer className="relative z-10 mt-7 flex items-end justify-between"><button onClick={() => setJoined(!joined)} className="bg-[#fa4b2f] px-4 py-3 text-xs font-extrabold text-white">{joined ? "You are on the list ✓" : "Get early access ↗"}</button><small className="font-mono text-[10px] font-bold">REVEALING<br/>06.18 / 09:00 JST</small></footer>
+    </section>
+  );
+}`;
+studio.recipes.find(x=>x.name==="Soft object controls").reactCode=String.raw`import { useState } from "react";
+
+export default function SoftObjectControls() {
+  const [spatial, setSpatial] = useState(true);
+  const [mode, setMode] = useState("Calm");
+  return (
+    <section className="mx-auto max-w-md rounded-3xl bg-[#e9e5df] p-6 font-sans text-zinc-800 shadow-[inset_2px_2px_6px_#fff,inset_-3px_-3px_8px_#c9c4bd]">
+      <header className="mb-5 flex items-center justify-between"><div><small className="block text-[10px] tracking-[.13em] text-stone-500">STUDIO / OUTPUT</small><h2 className="text-xl font-bold tracking-tight">Sound desk</h2></div><span className="flex items-center gap-2 text-xs text-stone-500"><i className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#76b78b]"/>READY</span></header>
+      <div className="grid grid-cols-3 gap-3">{[["VOLUME","72%"],["SPATIAL",null],["OUTPUT","Studio"]].map(([label,value])=><div key={label} className="min-h-20 rounded-2xl bg-gradient-to-br from-[#f4f1ec] to-[#dedad4] p-3 shadow-[4px_4px_9px_#c7c2bb,-4px_-4px_9px_#fff]"><small className="mb-2 block text-[10px] text-stone-500">{label}</small>{value?<b>{value}</b>:<button aria-label="Toggle spatial" aria-pressed={spatial} onClick={()=>setSpatial(!spatial)} className={spatial?"h-6 w-11 rounded-full bg-violet-400 p-1":"h-6 w-11 rounded-full bg-stone-400 p-1"}><i className={spatial?"block h-4 w-4 translate-x-5 rounded-full bg-white shadow":"block h-4 w-4 rounded-full bg-white shadow"}/></button>}</div>)}</div>
+      <div className="mt-5 flex gap-2">{["Calm","Focus","Immersive"].map(item=><button key={item} aria-pressed={mode===item} onClick={()=>setMode(item)} className={mode===item?"flex-1 rounded-xl bg-violet-500 px-2 py-3 text-xs text-white shadow":"flex-1 rounded-xl bg-[#e8e4de] px-2 py-3 text-xs text-stone-500 shadow"}>{item}</button>)}</div>
+      <footer className="mt-4 flex justify-between text-[10px] text-stone-500"><span>LOCAL CONTROL SURFACE</span><span>3 PRESETS / 1 OUTPUT</span></footer>
+    </section>
+  );
+}`;
