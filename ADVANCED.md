@@ -1,29 +1,31 @@
-# Advanced component additions
+# 进阶组件设计
 
-This update adds **11 component families and 33 designs** to the existing library. Each family has three different structures, with color customization still available in the gallery.
+组件库中的进阶原创设计包含 11 个组件系列、33 种设计。每个系列提供三种结构方案，可在组件库预览中查看并复制代码。
 
-| Component | Designs | Interaction |
+| 组件系列 | 设计方向 | 主要交互 |
 | --- | --- | --- |
-| Workspace launcher | Command search, navigation rail, floating switcher | Search/filter, keyboard navigation, choose a workspace, add a workspace |
-| Plan comparison | Editorial cards, dark plan stack, feature matrix | Monthly/yearly switch, live prices, plan selection |
-| Release cockpit | Terminal, pipeline, live status monitor | Pause/resume rollout, advance deployment, refresh status |
-| Ticket checkout | Poster pass, split checkout, tear-off ticket | Pass choice, bounded quantity, live total, reserve state |
-| Capacity planner | Resource lanes, allocation ring, team board | Add assignment, adjust capacity, period switch, filter by role |
-| Learning journey | Trail map, course dashboard, milestone cards | Continue lessons, update progress, reveal more courses, complete milestones |
-| Signal dashboard | Glass analytics, executive pulse, metric tiles | Change reporting period, redraw headline metrics, refresh/export feedback |
-| Thinking orb | Prism core, liquid glass, quiet constellation | Cycle AI states, pause motion, switch focus mode |
+| 工作区启动器 | 命令搜索、侧边导航、悬浮切换器 | 搜索筛选、键盘导航、切换或新增工作区 |
+| 套餐对比 | 编辑式卡片、深色套餐堆叠、功能矩阵 | 月付/年付切换、价格更新、选择套餐 |
+| 发布控制台 | 终端、流水线、实时状态面板 | 暂停/继续发布、推进部署、刷新状态 |
+| 票券结算 | 海报票券、分栏结账、撕线票券 | 选择票种、调整数量、更新总价、确认预留 |
+| 容量规划 | 资源泳道、分配环、团队看板 | 新增任务、调整容量、切换周期、按角色筛选 |
+| 学习路径 | 路线地图、课程面板、里程碑卡片 | 继续课程、更新进度、展开课程、完成里程碑 |
+| 数据概览 | 玻璃质感分析、管理摘要、指标卡 | 切换周期、更新指标、刷新和导出反馈 |
+| 思考光球 | 棱镜核心、液态玻璃、星点阵列 | 切换 AI 状态、暂停动效、切换专注模式 |
+| 空间信号实验台 | 轨道控制台、极光驾驶舱、光束工作流 | 聚焦代理、切换主信号、推进工作流 |
+| 发光发布舞台 | 极光主体、聚光编辑版式、棱镜 Bento | 进入工作区、打开内容、加入工作室 |
+| 星群导航器 | 环形停靠栏、连线地图、聚焦星群 | 选择节点、打开线程、新增工作区操作 |
 
-## Visual references
+## 设计参考
 
-- [Magic UI](https://magicui.design) �� motion and visual treatment for developer-facing UI.
-- [Aceternity UI](https://ui.aceternity.com) �� layered lighting, dimensional surfaces, and animation ideas.
-- [shadcn/ui](https://ui.shadcn.com) �� practical component composition and accessibility conventions.
+- [Magic UI](https://magicui.design)：动效和开发者界面的视觉处理。
+- [Aceternity UI](https://ui.aceternity.com)：分层光影、立体表面和动画构思。
+- [shadcn/ui](https://ui.shadcn.com)：实用的组件组合方式和无障碍约定。
 
-These are design references. The implementations and CSS here were written for this gallery; no third-party component source, images, or artwork were copied.
+这些项目用于设计参考。本仓库中的组件和样式为独立实现，没有复制第三方组件源码、图片或作品。
 
-## Browser check
+## 预览核对范围
 
-All 24 new designs were rendered in Chromium-based Edge at the gallery preview size and had their visible controls clicked. Results: **0 blank previews, 0 captured script errors, 0 clipped-text flags, 0 missing-image flags**. One click produced no visible change because the already-selected default ticket radio option was clicked again; the alternate ticket option changes selection and recalculates the total. Ticket decrement buttons are disabled at their minimum.
+此前记录的检查覆盖新增的 24 个设计，在 Edge 组件预览尺寸中查看预览并点击可见控件。记录结果为：空白预览 0、捕获到的脚本异常 0、裁切文字标记 0、缺失图片标记 0。
 
-This is automated preview-size and interaction checking. It does not replace visual review at every screen size or integration with a real payment, deploy, analytics, or workspace backend.\n| Spatial signal lab | Orbit console, aurora cockpit, beam workflow | Focus agents, switch the lead signal, step through the workflow |\n| Luminous launch stage | Aurora monolith, spotlight editorial, prism bento | Enter the workspace, open the story, join the studio |\n| Constellation navigator | Radial dock, connected atlas, focus constellation | Select nodes, open threads, add a workspace action |
-
+这项检查不代替不同屏幕尺寸下的人工视觉检查，也不代表真实支付、发布、分析或工作区后端已经接通。在线组件属于可交互原型，接入业务时需要连接对应的数据与服务。
