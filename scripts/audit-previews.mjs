@@ -169,6 +169,11 @@ try {
           const before = snapshot();
           for (const control of buttons) control.dispatchEvent(new doc.defaultView.MouseEvent("click", { bubbles: true, cancelable: true, view: doc.defaultView }));
           await new Promise((resolve) => setTimeout(resolve, 260));
+          const postClickErrors = doc.defaultView.__previewErrors || [];
+          if (postClickErrors.length) {
+            frame.remove();
+            return { ...design, issue: "interaction runtime error: " + postClickErrors.join("; ") };
+          }
           const after = snapshot();
           const feedback = body.querySelector("[data-ui-demo-feedback]");
           click = after !== before || (feedback && !feedback.hidden && feedback.textContent.trim())
