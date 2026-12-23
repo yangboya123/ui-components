@@ -149,16 +149,25 @@ try {
         if (!body.innerText.trim() && !elements.length && !visibleBox) return { ...design, issue: "blank preview" };
         const errors = doc.defaultView.__previewErrors || [];
         if (errors.length) return { ...design, issue: "runtime error: " + errors.join("; ") };
-        const button = body.querySelector("button:not(:disabled),[role=button]:not([aria-disabled=true])");
-        let click = "no clickable control";
-        if (button) {
+        const controls = [...body.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[role=button]:not([aria-disabled=true]),[role=tab]:not([aria-disabled=true]),[role=switch]:not([aria-disabled=true]),[role=checkbox]:not([aria-disabled=true])")];
+        const labelIssues = controls.map((element, index) => {
+          const labelledBy = element.getAttribute("aria-labelledby");
+          const labelledText = labelledBy ? labelledBy.split(/\\s+/).map((id) => doc.getElementById(id)?.textContent ?? "").join(" ").trim() : "";
+          const nativeLabel = element.labels ? [...element.labels].map((label) => label.textContent).join(" ").trim() : "";
+          const accessibleName = element.getAttribute("aria-label") || labelledText || nativeLabel || element.getAttribute("title") || element.getAttribute("placeholder") || element.textContent.trim();
+          const customRole = element.hasAttribute("role") && !["button", "a", "input", "select", "textarea"].includes(element.tagName.toLowerCase());
+          return !accessibleName ? `control ${index + 1} has no accessible name` : customRole && element.tabIndex < 0 ? `control ${index + 1} cannot receive keyboard focus` : null;
+        }).filter(Boolean);
+        const buttons = controls.filter((element) => element.matches("button,a[href],[role=button],[role=tab],[role=switch],[role=checkbox]"));
+        let click = buttons.length ? "no state change or demo feedback" : "no clickable control";
+        if (buttons.length) {
           const snapshot = () => {
             const copy = body.cloneNode(true);
             copy.querySelectorAll("script,style,[data-ui-demo-feedback]").forEach((item) => item.remove());
             return copy.innerHTML + Array.from(body.querySelectorAll("input,select,textarea")).map((item) => item.value + "|" + item.checked).join(";");
           };
           const before = snapshot();
-          button.dispatchEvent(new doc.defaultView.MouseEvent('click', { bubbles: true, cancelable: true, view: doc.defaultView }));
+          for (const control of buttons) control.dispatchEvent(new doc.defaultView.MouseEvent("click", { bubbles: true, cancelable: true, view: doc.defaultView }));
           await new Promise((resolve) => setTimeout(resolve, 260));
           const after = snapshot();
           const feedback = body.querySelector("[data-ui-demo-feedback]");
@@ -167,11 +176,11 @@ try {
             : "no state change or demo feedback";
         }
         frame.remove();
-        return { ...design, click };
+        return { ...design, click, labelIssues };
       }));
       const flagged = results
-        .filter((item) => item.issue || item.click === "no state change or demo feedback")
-        .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || item.click }));
+        .filter((item) => item.issue || item.click === "no state change or demo feedback" || item.labelIssues?.length)
+        .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || item.click || item.labelIssues.join("; ") }));
       return { checked: batch.length, flagged };
     }, { offset, batchSize });
     findings.push(...batchFindings.flagged);
