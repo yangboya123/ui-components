@@ -1,0 +1,33 @@
+name: Validate component registry
+
+on:
+  pull_request:
+    paths:
+      - "registry.json"
+      - "registry/**"
+      - ".github/workflows/registry.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "registry.json"
+      - "registry/**"
+      - ".github/workflows/registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate shadcn registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate registry metadata and source files
+        run: npx --yes shadcn@latest registry validate ./registry.json
