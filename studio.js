@@ -982,3 +982,5 @@ const signatureRecipes = [
 ];
 studio.recipes.unshift(...signatureRecipes);
 studio.priority.unshift("Fieldnote journal", "Prism launch stage", "Soft object controls");
+
+studio.selected.unshift("Fieldnote journal", "Prism launch stage", "Soft object controls");
