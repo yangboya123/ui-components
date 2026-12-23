@@ -154,7 +154,7 @@ try {
           const labelledBy = element.getAttribute("aria-labelledby");
           const labelledText = labelledBy ? labelledBy.split(/\\s+/).map((id) => doc.getElementById(id)?.textContent ?? "").join(" ").trim() : "";
           const nativeLabel = element.labels ? [...element.labels].map((label) => label.textContent).join(" ").trim() : "";
-          const accessibleName = element.getAttribute("aria-label") || labelledText || nativeLabel || element.getAttribute("title") || element.getAttribute("placeholder") || element.textContent.trim();
+          const accessibleName = element.getAttribute("aria-label") || labelledText || nativeLabel || element.getAttribute("title") || element.textContent.trim();
           const customRole = element.hasAttribute("role") && !["button", "a", "input", "select", "textarea"].includes(element.tagName.toLowerCase());
           return !accessibleName ? `control ${index + 1} has no accessible name` : customRole && element.tabIndex < 0 ? `control ${index + 1} cannot receive keyboard focus` : null;
         }).filter(Boolean);
@@ -180,7 +180,7 @@ try {
       }));
       const flagged = results
         .filter((item) => item.issue || item.click === "no state change or demo feedback" || item.labelIssues?.length)
-        .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || item.click || item.labelIssues.join("; ") }));
+        .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || (item.labelIssues?.length ? item.labelIssues.join("; ") : item.click) }));
       return { checked: batch.length, flagged };
     }, { offset, batchSize });
     findings.push(...batchFindings.flagged);
