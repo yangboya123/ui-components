@@ -1,0 +1,115 @@
+import fs from "node:fs";
+
+const read = (path) => fs.readFileSync(path, "utf8");
+const componentsSource = read("components.js");
+const componentsStart = componentsSource.indexOf("[");
+const componentsEnd = componentsSource.lastIndexOf("]");
+if (componentsStart < 0 || componentsEnd <= componentsStart) throw new Error("components.js array was not found");
+const components = JSON.parse(componentsSource.slice(componentsStart, componentsEnd + 1));
+
+const studioSource = read("studio.js");
+const studioStart = studioSource.indexOf("{");
+const studioEnd = studioSource.indexOf("\n};", studioStart);
+if (studioStart < 0 || studioEnd < 0) throw new Error("studio.js data object was not found");
+const studio = JSON.parse(studioSource.slice(studioStart, studioEnd + 2));
+
+function arrayEnd(source, start) {
+  let depth = 0;
+  let quote = "";
+  let escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === quote) quote = "";
+      continue;
+    }
+    if (char === "'" || char === '"') quote = char;
+    else if (char === "[") depth++;
+    else if (char === "]" && --depth === 0) return i;
+  }
+  throw new Error("Unclosed signatureRecipes array");
+}
+
+const signatureMarker = studioSource.indexOf("const signatureRecipes");
+if (signatureMarker < 0) throw new Error("signatureRecipes were not found");
+const signatureStart = studioSource.indexOf("[", signatureMarker);
+const signatureEnd = arrayEnd(studioSource, signatureStart);
+const signatureSource = studioSource.slice(signatureStart + 1, signatureEnd);
+
+function topLevelObjects(source) {
+  const result = [];
+  let depth = 0;
+  let start = -1;
+  let quote = "";
+  let escaped = false;
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === quote) quote = "";
+      continue;
+    }
+    if (char === "'" || char === '"') quote = char;
+    else if (char === "{") {
+      if (depth++ === 0) start = i;
+    } else if (char === "}" && --depth === 0 && start >= 0) {
+      result.push(source.slice(start, i + 1));
+      start = -1;
+    }
+  }
+  return result;
+}
+
+const signatureItems = topLevelObjects(signatureSource).map((item) => {
+  const match = item.match(/\bname:\s*"([^"]+)"/);
+  if (!match) throw new Error("A signature recipe is missing its name");
+  return { name: match[1], variants: 1 };
+});
+const baseNames = new Set(components.map((item) => item.name));
+const studioNames = new Set(studio.recipes.map((item) => item.name));
+const allNames = new Set(baseNames);
+for (const item of studio.recipes) allNames.add(item.name);
+for (const item of signatureItems) allNames.add(item.name);
+const variants = components.reduce((sum, item) => sum + item.variants.length, 0)
+  + studio.recipes.reduce((sum, item) => sum + item.variants.length, 0)
+  + signatureItems.reduce((sum, item) => sum + item.variants, 0);
+
+const registry = JSON.parse(read("registry.json"));
+const registrySources = registry.items.map((item) => read(item.files[0].path));
+const reactValues = [];
+for (let cursor = 0; (cursor = studioSource.indexOf("reactCode:", cursor)) >= 0;) {
+  const quote = studioSource.indexOf('"', cursor + "reactCode:".length);
+  if (quote < 0) break;
+  let escaped = false;
+  let end = quote + 1;
+  for (; end < studioSource.length; end++) {
+    const char = studioSource[end];
+    if (escaped) escaped = false;
+    else if (char === "\\") escaped = true;
+    else if (char === '"') break;
+  }
+  if (end >= studioSource.length) throw new Error("Unclosed embedded React source");
+  reactValues.push(JSON.parse(studioSource.slice(quote, end + 1)));
+  cursor = end + 1;
+}
+const embedded = reactValues.slice(-registrySources.length);
+if (embedded.length !== registrySources.length
+  || embedded.some((source, index) => source !== registrySources[index])) {
+  throw new Error("React code shown in the catalog is out of sync with registry/ui source files");
+}
+
+const duplicateNames = components.map((item) => item.name).filter((name, i, list) => list.indexOf(name) !== i);
+if (duplicateNames.length) throw new Error("Duplicate component family names: " + [...new Set(duplicateNames)].join(", "));
+if (allNames.size !== 1045 || variants !== 2835) {
+  throw new Error(`Catalog count drift: expected 1045 families / 2835 designs, found ${allNames.size} / ${variants}`);
+}
+for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
+  if (!read(path).includes("1,045") || !read(path).includes("2,835")) {
+    throw new Error(`${path} does not show the current merged catalog counts`);
+  }
+}
+
+console.log(`Catalog check passed: ${allNames.size} families / ${variants} designs; ${registry.items.length} registry items and React sources are in sync.`);
