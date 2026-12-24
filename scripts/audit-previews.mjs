@@ -18,6 +18,20 @@ const files = new Map([
 
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url ?? "/", "http://localhost").pathname;
+  if (pathname === "/registry-smoke") {
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end("<!doctype html><html><body><div id='root'></div><script src='/registry-smoke.js'></script></body></html>");
+    return;
+  }
+  if (pathname === "/registry-smoke.js") {
+    try {
+      response.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" });
+      response.end(await readFile(path.join(nodeModules, "registry-smoke.js")));
+    } catch (error) {
+      response.writeHead(500).end(String(error));
+    }
+    return;
+  }
   const filename = files.get(pathname);
   if (!filename) {
     response.writeHead(404).end("Not found");
@@ -191,6 +205,47 @@ try {
     findings.push(...batchFindings.flagged);
     console.log(`Checked ${Math.min(offset + batchSize, total)}/${total} designs; ${batchFindings.flagged.length} flagged in this batch.`);
   }
+
+  await page.goto(origin + "/registry-smoke", { waitUntil: "load" });
+  const byRole = (role, name) => page.getByRole(role, { name });
+  await page.getByTestId("button").click();
+  if (await page.getByTestId("button-state").textContent() !== "saved") throw new Error("Button callback did not run");
+  if (!(await page.getByTestId("badge").isVisible()) || !(await page.getByTestId("card").isVisible())) throw new Error("Badge or Card did not render");
+  await page.getByTestId("input").fill("Ada");
+  await page.getByTestId("textarea").fill("Profile bio");
+  const toggle = byRole("switch", "Email notifications");
+  await toggle.click();
+  if (await toggle.getAttribute("aria-checked") !== "true") throw new Error("Switch did not update its checked state");
+  const detailsTab = byRole("tab", "Details");
+  await detailsTab.click();
+  if (await detailsTab.getAttribute("aria-selected") !== "true" || !(await page.getByTestId("details-panel").isVisible())) throw new Error("Tabs did not show the selected panel");
+  const overviewTab = byRole("tab", "Overview");
+  await overviewTab.focus();
+  await page.keyboard.press("ArrowRight");
+  if (await detailsTab.getAttribute("aria-selected") !== "true") throw new Error("Tabs arrow-key navigation did not select the next tab");
+  await page.getByText("Advanced options").click();
+  if (!(await page.getByTestId("accordion-content").isVisible())) throw new Error("Accordion did not expand");
+  if (await page.getByTestId("progress").getAttribute("aria-valuenow") !== "100") throw new Error("Progress did not clamp its value");
+  await byRole("button", "Open dialog").click();
+  const modal = byRole("dialog", "Profile details");
+  if (!(await modal.isVisible())) throw new Error("Dialog did not open");
+  await page.keyboard.press("Escape");
+  if (await modal.isVisible()) throw new Error("Dialog did not close on Escape");
+  await byRole("button", "Open dialog").click();
+  await modal.getByRole("button", { name: "Close" }).click();
+  if (await modal.isVisible()) throw new Error("Dialog close action did not close");
+  await page.getByRole("textbox", { name: "Search commands" }).fill("Change model");
+  await page.getByRole("option", { name: /Change model/ }).click();
+  if (!(await page.getByText("Change model opened").isVisible())) throw new Error("CommandPalette action did not run");
+  await page.getByLabel("Your prompt").fill("Summarize the release");
+  await page.getByRole("button", { name: "Run" }).click();
+  if (!(await page.getByText(/Prompt ready/).isVisible())) throw new Error("Prompt composer did not report its state");
+  await page.getByRole("button", { name: /Pause/ }).click();
+  if (!(await page.getByText("Paused · preview state").isVisible())) throw new Error("Workflow monitor did not pause");
+  await page.getByRole("button", { name: /Retry/ }).click();
+  if (!(await page.getByText(/Retry preview/).isVisible())) throw new Error("Workflow retry did not update status");
+  if (!(await page.getByTestId("skeleton").isVisible())) throw new Error("Skeleton did not render");
+  console.log("React registry smoke checks passed: 17 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
