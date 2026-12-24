@@ -213,6 +213,27 @@ try {
   if (!(await page.getByTestId("badge").isVisible()) || !(await page.getByTestId("card").isVisible())) throw new Error("Badge or Card did not render");
   await page.getByTestId("input").fill("Ada");
   await page.getByTestId("textarea").fill("Profile bio");
+  const checkbox = byRole("checkbox", "Accept terms");
+  await checkbox.check();
+  if (!(await checkbox.isChecked())) throw new Error("Checkbox did not update");
+  const region = byRole("combobox", "Region");
+  await region.selectOption("east");
+  if (await region.inputValue() !== "east") throw new Error("Select did not update");
+  await byRole("radio", "Express").check();
+  if (!(await byRole("radio", "Express").isChecked())) throw new Error("RadioGroup did not update");
+  const slider = byRole("slider", "Volume");
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  if (await slider.inputValue() !== "6") throw new Error("Slider keyboard adjustment did not work");
+  if (!(await page.getByText("AL", { exact: true }).count())) throw new Error("Avatar fallback initials did not render");
+  const breadcrumb = byRole("navigation", "Breadcrumb");
+  if (await breadcrumb.getByText("Settings").getAttribute("aria-current") !== "page") throw new Error("Breadcrumb current page is not identified");
+  if (!(await byRole("table", "Recent activity").count())) throw new Error("Table did not render its caption");
+  await byRole("button", "Next").click();
+  if (!(await page.getByText("Page 2 of 3").isVisible())) throw new Error("Pagination did not move to the next page");
+  if (!(await byRole("tooltip", "Help details").count())) throw new Error("Tooltip content is missing");
+  await byRole("button", "Dismiss notification").click();
+  if (await page.getByText("Saved", { exact: true }).count()) throw new Error("Toast did not dismiss");
   const toggle = byRole("switch", "Email notifications");
   await toggle.click();
   if (await toggle.getAttribute("aria-checked") !== "true") throw new Error("Switch did not update its checked state");
@@ -245,7 +266,7 @@ try {
   await page.getByRole("button", { name: /Retry/ }).click();
   if (!(await page.getByText(/Retry preview/).isVisible())) throw new Error("Workflow retry did not update status");
   if ((await page.getByTestId("skeleton").count()) !== 1) throw new Error("Skeleton did not mount");
-  console.log("React registry smoke checks passed: 17 items mounted; interactive components responded to click and keyboard actions.");
+  console.log("React registry smoke checks passed: 27 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
