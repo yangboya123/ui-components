@@ -26,6 +26,7 @@ on:
       - "index.html"
       - "scripts/check-catalog.mjs"
       - "scripts/audit-previews.mjs"
+      - "scripts/registry-smoke.tsx"
       - "README.md"
       - "AUDIT.md"
       - "ADVANCED.md"
