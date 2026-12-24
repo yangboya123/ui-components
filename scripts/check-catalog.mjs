@@ -78,7 +78,12 @@ const variants = components.reduce((sum, item) => sum + item.variants.length, 0)
   + signatureItems.reduce((sum, item) => sum + item.variants, 0);
 
 const registry = JSON.parse(read("registry.json"));
-const registrySources = registry.items.map((item) => read(item.files[0].path));
+const catalogSyncedItems = registry.items.filter((item) => ["command-palette", "ai-prompt-composer", "workflow-run-monitor"].includes(item.name));
+const registrySources = catalogSyncedItems.map((item) => read(item.files[0].path));
+for (const item of registry.items) {
+  if (!item.name || !Array.isArray(item.files) || !item.files.length) throw new Error("Registry items need a name and at least one source file");
+  for (const file of item.files) if (!fs.existsSync(file.path)) throw new Error(`Missing registry source: ${file.path}`);
+}
 const reactValues = [];
 for (let cursor = 0; (cursor = studioSource.indexOf("reactCode:", cursor)) >= 0;) {
   const quote = studioSource.indexOf('"', cursor + "reactCode:".length);

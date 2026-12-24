@@ -95,8 +95,9 @@ jobs:
             "include": ["components/**/*.tsx"]
           }
           JSON
-          npx --yes shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor --yes
-          for file in components/ui/command-palette.tsx components/ui/ai-prompt-composer.tsx components/ui/workflow-run-monitor.tsx; do
+          npx --yes shadcn@latest add yangboya123/ui-components/button yangboya123/ui-components/badge yangboya123/ui-components/card yangboya123/ui-components/input yangboya123/ui-components/textarea yangboya123/ui-components/switch yangboya123/ui-components/tabs yangboya123/ui-components/accordion yangboya123/ui-components/progress yangboya123/ui-components/alert yangboya123/ui-components/dialog yangboya123/ui-components/empty-state yangboya123/ui-components/skeleton yangboya123/ui-components/separator yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor --yes
+          test "$(find components/ui -maxdepth 1 -name '*.tsx' | wc -l)" -eq 17
+          for file in components/ui/*.tsx; do
             test -s "$file"
           done
           npx tsc

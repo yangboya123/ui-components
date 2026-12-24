@@ -2,51 +2,56 @@
 
 [![Validate component registry](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml/badge.svg)](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml)
 
-**1,047 个组件系列 · 2,835 套设计**。浏览在线目录、预览独立方案，并复制 HTML/CSS/JavaScript 或安装 React 组件。
+**1,047 个组件系列 · 2,835 套设计**，并提供 **17 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
 
-[打开在线组件库](https://yangboya123.github.io/ui-components/) · [查看源码](https://github.com/yangboya123/ui-components) · MIT License
+[在线组件目录](https://yangboya123.github.io/ui-components/) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
 ![组件库使用流程：选择组件、调整样式、复制代码](docs/usage-guide.svg)
 
-## 在线使用
+## 安装
 
-1. 搜索或浏览组件，打开 **Preview & code** 查看预览。
-2. 切换结构、颜色和尺寸，确认布局与交互。
-3. 复制 HTML/CSS/JavaScript，或选择 React + Tailwind 示例。
-
-在线预览用于展示外观和前端原型。登录、支付、上传、保存等业务能力需在目标项目中连接自己的服务。
-
-## 安装 React 组件
-
-仓库提供 shadcn 兼容 registry，可把组件源码添加到已配置 React 与 Tailwind CSS 的项目：
+在已配置 shadcn registry 的 React + Tailwind 项目中安装一个或多个组件：
 
 ```bash
-npx shadcn@latest add yangboya123/ui-components/command-palette
-npx shadcn@latest add yangboya123/ui-components/ai-prompt-composer
-npx shadcn@latest add yangboya123/ui-components/workflow-run-monitor
+npx shadcn@latest add yangboya123/ui-components/button
+npx shadcn@latest add yangboya123/ui-components/tabs
+npx shadcn@latest add yangboya123/ui-components/dialog
 ```
 
-导入示例：
+也可一次添加整套：
 
-```tsx
-import { CommandPalette } from "@/components/ui/command-palette";
-
-export default function Page() {
-  return <CommandPalette />;
-}
+```bash
+npx shadcn@latest add yangboya123/ui-components/button yangboya123/ui-components/badge yangboya123/ui-components/card yangboya123/ui-components/input yangboya123/ui-components/textarea yangboya123/ui-components/switch yangboya123/ui-components/tabs yangboya123/ui-components/accordion yangboya123/ui-components/progress yangboya123/ui-components/alert yangboya123/ui-components/dialog yangboya123/ui-components/empty-state yangboya123/ui-components/skeleton yangboya123/ui-components/separator yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor
 ```
 
-交互组件包含 `use client` 指令，适用于 Next.js App Router。组件以 Tailwind 工具类实现，不额外依赖图标包。
+组件源码使用 React 和 Tailwind CSS，不引入图标包或运行时组件库。交互组件包含客户端边界指令，适用于 Next.js App Router；应用服务、数据请求与认证由使用项目连接。
+
+## 常用组件
+
+| 组件 | 用途 |
+| --- | --- |
+| Button / Badge / Card | 操作、状态和内容布局 |
+| Input / Textarea / Switch | 表单输入与布尔设置 |
+| Tabs / Accordion item / Dialog | 内容切换、渐进披露和模态流程 |
+| Progress / Alert / Skeleton | 进度、状态反馈和加载占位 |
+| Empty state / Separator | 空结果引导和内容分隔 |
+| Command palette / AI prompt composer / Workflow run monitor | 应用级交互界面 |
+
+每项支持 Tailwind class 覆盖；交互组件提供受控/非受控状态，具体 API 见对应源码的导出类型和 props。
+
+## 在线目录
+
+搜索并预览 2,835 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
 
 ## 本地浏览
 
-直接打开 `index.html` 即可浏览。页面从同目录加载 `components.js` 和 `studio.js`。
+直接打开 `index.html` 即可浏览。同目录需要保留 `components.js` 与 `studio.js`。
 
-## 参与改进
+## 开发与贡献
 
 - [组件编写指南](docs/component-authoring.md)
 - [贡献说明](CONTRIBUTING.md)
 - [进阶组件目录](ADVANCED.md)
-- [历史复核记录](AUDIT.md)
+- [验收范围与记录](AUDIT.md)
 
-提交新组件时，请说明具体使用场景，保证不同方案在结构或交互上有区别，并提供完整的状态反馈。
+提交组件时请说明真实使用场景、键盘交互、无障碍语义、加载/错误/空状态和运行验证方式。
