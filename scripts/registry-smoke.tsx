@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button } from "./components/ui/button";
+import { Checkbox } from "./components/ui/checkbox";
+import { Select } from "./components/ui/select";
+import { RadioGroup } from "./components/ui/radio-group";
+import { Slider } from "./components/ui/slider";
+import { Avatar } from "./components/ui/avatar";
+import { Breadcrumb } from "./components/ui/breadcrumb";
+import { Table, TableCaption, TableHeader, TableBody, TableRow, TableHead, TableCell } from "./components/ui/table";
+import { Pagination } from "./components/ui/pagination";
+import { Tooltip } from "./components/ui/tooltip";
+import { Toast } from "./components/ui/toast";
 import { Badge } from "./components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
 import { Input } from "./components/ui/input";
@@ -21,11 +31,23 @@ import WorkflowRunMonitor from "./components/ui/workflow-run-monitor";
 function RegistrySmokeApp() {
   const [enabled, setEnabled] = useState(false);
   const [buttonState, setButtonState] = useState("idle");
+  const [page, setPage] = useState(1);
+  const [toastVisible, setToastVisible] = useState(true);
   return (
     <main>
       <Button data-testid="button" onClick={() => setButtonState("saved")}>Save changes</Button>
       <output data-testid="button-state">{buttonState}</output>
       <Badge data-testid="badge" variant="success">Ready</Badge>
+      <Checkbox label="Accept terms" />
+      <Select aria-label="Region" defaultValue="west"><option value="east">East</option><option value="west">West</option></Select>
+      <RadioGroup label="Delivery speed" name="delivery" options={[{ value: "standard", label: "Standard" }, { value: "express", label: "Express" }]} defaultValue="standard" />
+      <Slider label="Volume" min={0} max={10} defaultValue={5} />
+      <Avatar name="Ada Lovelace" />
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Settings" }]} />
+      <Table aria-label="Recent activity"><TableCaption>Recent activity</TableCaption><TableHeader><TableRow><TableHead>Event</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Profile updated</TableCell></TableRow></Table>
+      <Pagination page={page} pageCount={3} onPageChange={setPage} />
+      <Tooltip content="Help details"><button type="button">Show help</button></Tooltip>
+      {toastVisible ? <Toast title="Saved" onDismiss={() => setToastVisible(false)} /> : null}
       <Card data-testid="card"><CardHeader><CardTitle>Summary</CardTitle></CardHeader><CardContent>Account overview</CardContent></Card>
       <Input aria-label="Profile name" data-testid="input" />
       <Textarea aria-label="Profile bio" data-testid="textarea" />

@@ -3,15 +3,15 @@
 ## 当前内容
 
 - 1,047 个组件系列、2,835 套独立设计，来自在线目录数据。
-- 17 个 shadcn registry React + Tailwind 组件：14 个基础/交互组件和 3 个应用级组件。
+- 27 个 shadcn registry React + Tailwind 组件：24 个基础/交互组件和 3 个应用级组件。
 - MIT 许可证。
 
 ## 最近一次自动验收
 
 GitHub Actions 最近一次完整运行通过，检查包含：
 
-- Registry JSON 校验、全部 17 个安装项的源码存在检查。
-- 在干净 React 19 + Tailwind 项目中通过 shadcn 命令安装全部 17 项，并运行严格 TypeScript 检查。
+- Registry JSON 校验、全部 27 个安装项的源码存在检查。
+- 在干净 React 19 + Tailwind 项目中通过 shadcn 命令安装全部 27 项，并运行严格 TypeScript 检查。
 - 在线目录的计数、搜索、收藏、详情面板、复制代码模式、主题与语言切换。
 - 390px 窄屏横向溢出检查。
 - 2,835 套预览的加载、空白内容和运行时脚本错误。

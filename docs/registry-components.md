@@ -24,6 +24,16 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `empty-state` | `EmptyState` | 必填 `title`、`description`；可选 `icon`、`action` |
 | `skeleton` | `Skeleton` | 原生 div props；尊重减少动态效果设置 |
 | `separator` | `Separator` | `orientation`、`decorative` |
+| `checkbox` | `Checkbox` | 必填 `label`；受控/非受控 checked 和 `onCheckedChange` |
+| `select` | `Select` | 原生 select props 与 option children |
+| `radio-group` | `RadioGroup` | 必填 `label/name/options`；受控/非受控 value |
+| `slider` | `Slider` | 必填 `label`；`min/max/step/value` |
+| `avatar` | `Avatar` | 必填 `name`；可选 `src`、`size`，图片失败会回退 initials |
+| `breadcrumb` | `Breadcrumb` | `items`、`label`、`separator` |
+| `table` | `Table`, `TableCaption`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | 原生 table 属性；列标题默认 `scope=col` |
+| `pagination` | `Pagination` | 必填 `page/pageCount/onPageChange` |
+| `tooltip` | `Tooltip` | 必填 `content/children`；键盘焦点和 hover 均可触发 |
+| `toast` | `Toast` | 必填 `title`；可选 `description/variant/onDismiss` |
 | `command-palette` | `CommandPalette` | 当前为可运行的内置示例；可按产品命令替换 actions |
 | `ai-prompt-composer` | `AIPromptComposer` | 本地提示、模型选择和附件预览；AI provider 需自行接入 |
 | `workflow-run-monitor` | `WorkflowRunMonitor` | 本地暂停/继续/重试预览；工作流服务需自行接入 |
