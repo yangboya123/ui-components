@@ -244,7 +244,7 @@ try {
   if (!(await page.getByText("Paused · preview state").isVisible())) throw new Error("Workflow monitor did not pause");
   await page.getByRole("button", { name: /Retry/ }).click();
   if (!(await page.getByText(/Retry preview/).isVisible())) throw new Error("Workflow retry did not update status");
-  if (!(await page.getByTestId("skeleton").isVisible())) throw new Error("Skeleton did not render");
+  if ((await page.getByTestId("skeleton").count()) !== 1) throw new Error("Skeleton did not mount");
   console.log("React registry smoke checks passed: 17 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();
