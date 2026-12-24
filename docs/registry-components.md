@@ -1,0 +1,74 @@
+# React Registry API
+
+所有 registry 项均为 React + Tailwind 源码，可独立安装。命令格式：
+
+```bash
+npx shadcn@latest add yangboya123/ui-components/<name>
+```
+
+交互组件需要客户端渲染；Next.js App Router 中源文件带有 `"use client"`。基础视觉组件不引入第三方运行时依赖，所有组件都接受 `className` 用于覆盖默认样式。
+
+| 安装名 | 导出 | 主要 props |
+| --- | --- | --- |
+| `button` | `Button` | `variant`: primary/secondary/outline/ghost/destructive；`size`: sm/md/lg/icon；原生 button props |
+| `badge` | `Badge` | `variant`: neutral/success/warning/danger/info |
+| `card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | 原生 HTML 属性和 `className` |
+| `input` | `Input` | 原生 input props、`type`、`aria-invalid` |
+| `textarea` | `Textarea` | 原生 textarea props |
+| `switch` | `Switch` | 必填 `label`；`checked` 或 `defaultChecked`；`onCheckedChange` |
+| `tabs` | `Tabs` | `tabs`、必填 `label`、`value/defaultValue`、`onValueChange` |
+| `accordion` | `AccordionItem` | `title`、`children`、`defaultOpen` |
+| `progress` | `Progress` | 必填 `value`；`max`、`label` |
+| `alert` | `Alert` | 必填 `title`；`variant`、`role`、描述 children |
+| `dialog` | `Dialog` | 必填 `title`、`children`；受控 `open` 或非受控 `defaultOpen`、`onOpenChange` |
+| `empty-state` | `EmptyState` | 必填 `title`、`description`；可选 `icon`、`action` |
+| `skeleton` | `Skeleton` | 原生 div props；尊重减少动态效果设置 |
+| `separator` | `Separator` | `orientation`、`decorative` |
+| `command-palette` | `CommandPalette` | 当前为可运行的内置示例；可按产品命令替换 actions |
+| `ai-prompt-composer` | `AIPromptComposer` | 本地提示、模型选择和附件预览；AI provider 需自行接入 |
+| `workflow-run-monitor` | `WorkflowRunMonitor` | 本地暂停/继续/重试预览；工作流服务需自行接入 |
+
+## 示例
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs } from "@/components/ui/tabs";
+
+export function AccountPanel() {
+  return (
+    <Card>
+      <CardHeader><CardTitle>Account</CardTitle></CardHeader>
+      <CardContent>
+        <Tabs
+          label="Account sections"
+          defaultValue="profile"
+          tabs={[
+            { value: "profile", label: "Profile", content: <p>Profile settings</p> },
+            { value: "security", label: "Security", content: <p>Security settings</p> },
+          ]}
+        />
+        <Button className="mt-4">Save changes</Button>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+Controlled switch:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Switch } from "@/components/ui/switch";
+
+export function NotificationsSetting() {
+  const [enabled, setEnabled] = useState(false);
+  return <Switch label="Email notifications" checked={enabled} onCheckedChange={setEnabled} />;
+}
+```
+
+## Accessibility
+
+Use visible labels for form fields and meaningful button text. The Switch requires an accessible label. Tabs supplies tab, tablist and tabpanel semantics, arrow-key navigation, and roving tab focus. Dialog uses the browser's native modal dialog and Escape behavior. AccordionItem uses native `details/summary`. For icon-only Button instances, pass an `aria-label`.

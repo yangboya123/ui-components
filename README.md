@@ -49,6 +49,7 @@ npx shadcn@latest add yangboya123/ui-components/button yangboya123/ui-components
 
 ## 开发与贡献
 
+- [React 组件 API](docs/registry-components.md)
 - [组件编写指南](docs/component-authoring.md)
 - [贡献说明](CONTRIBUTING.md)
 - [进阶组件目录](ADVANCED.md)

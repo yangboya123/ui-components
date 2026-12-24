@@ -117,4 +117,4 @@ for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
   }
 }
 
-console.log(`Catalog check passed: ${allNames.size} families / ${variants} designs; ${registry.items.length} registry items and React sources are in sync.`);
+console.log(`Catalog check passed: ${allNames.size} families / ${variants} designs; ${registry.items.length} registry items valid and ${registrySources.length} catalog React embeds in sync.`);
