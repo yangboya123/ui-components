@@ -44,7 +44,7 @@ function RegistrySmokeApp() {
       <Slider label="Volume" min={0} max={10} defaultValue={5} />
       <Avatar name="Ada Lovelace" />
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Settings" }]} />
-      <Table aria-label="Recent activity"><TableCaption>Recent activity</TableCaption><TableHeader><TableRow><TableHead>Event</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Profile updated</TableCell></TableRow></Table>
+      <Table aria-label="Recent activity"><TableCaption>Recent activity</TableCaption><TableHeader><TableRow><TableHead>Event</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Profile updated</TableCell></TableRow></TableBody></Table>
       <Pagination page={page} pageCount={3} onPageChange={setPage} />
       <Tooltip content="Help details"><button type="button">Show help</button></Tooltip>
       {toastVisible ? <Toast title="Saved" onDismiss={() => setToastVisible(false)} /> : null}
