@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 
 export interface GlassPromptProps {
-  onSubmit?: (prompt: string) => void;
+  onSubmit?: (prompt: string, mode: "Ask" | "Build") => void;
   className?: string;
 }
 
@@ -18,7 +18,7 @@ export function GlassPrompt({ onSubmit, className = "" }: GlassPromptProps) {
       setStatus("Add a prompt before sending.");
       return;
     }
-    onSubmit?.(prompt.trim());
+    onSubmit?.(prompt.trim(), mode);
     setStatus("Prompt ready · connect your model to continue.");
   }
 
