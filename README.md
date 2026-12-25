@@ -4,7 +4,7 @@
 
 **1,053 个组件系列 · 2,841 套设计**，并提供 **41 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
 
-[开发者文档与真实组件](https://yangboya123.github.io/ui-components/library.html) · [HTML 灵感库](https://yangboya123.github.io/ui-components/) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
+[开发者文档与真实组件](https://yangboya123.github.io/ui-components/) · [HTML 灵感库](https://yangboya123.github.io/ui-components/gallery.html) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
 ![组件库使用流程：选择组件、调整样式、复制代码](docs/usage-guide.svg)
 
@@ -83,7 +83,7 @@ npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-c
 
 ## 本地浏览
 
-直接打开 `index.html` 即可浏览。同目录需要保留 `components.js` 与 `studio.js`。
+直接打开 `gallery.html` 即可浏览。同目录需要保留 `components.js` 与 `studio.js`。
 
 ## 开发与贡献
 

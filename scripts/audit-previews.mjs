@@ -12,6 +12,7 @@ const { chromium } = require("playwright");
 const files = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/gallery.html", "gallery.html"],
   ["/registry.html", "registry.html"],
   ["/library.html", "library.html"],
   ["/library-data.js", "library-data.js"],
@@ -69,7 +70,7 @@ try {
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.setDefaultTimeout(30_000);
-  await page.goto(origin, { waitUntil: "load" });
+  await page.goto(origin+"/gallery.html", { waitUntil: "load" });
   const totals = await page.evaluate(() => ({
     families: components.length,
     variants: components.reduce((sum, item) => sum + item.variants.length, 0),
@@ -180,14 +181,17 @@ try {
   await installPage.locator("#search").fill("terminal-workbench");
   if (await installPage.locator(".item").count() !== 1) throw new Error("Installation directory search failed");
   if (await installPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) throw new Error("Installation directory overflows on mobile");
-  await installPage.locator(".item a[href^='index.html?component=']").click();
-  await installPage.waitForURL("**/index.html?component=*");
+  await installPage.locator(".item a[href^='gallery.html?component=']").click();
+  await installPage.waitForURL("**/gallery.html?component=*");
   if (!(await installPage.locator("#dialog").isVisible())) throw new Error("Component deep link did not open");
+  await installPage.goto(origin+"/index.html?component=Terminal%20Workbench");
+  await installPage.waitForURL("**/gallery.html?component=*");
+  if (!(await installPage.locator("#dialog").isVisible())) throw new Error("Legacy component deep link broke");
   await installPage.close();
   console.log("Installation directory checks passed: search, filter, responsive width, deep link.");
   const docsPage=await browser.newPage({viewport:{width:390,height:844}});
   const docsErrors=[];docsPage.on("pageerror",error=>docsErrors.push(error.message));
-  await docsPage.goto(origin+"/library.html",{waitUntil:"load"});
+  await docsPage.goto(origin+"/",{waitUntil:"load"});
   if(await docsPage.locator(".grid-list a").count()!==41)throw Error("Documentation catalog is incomplete");
   await docsPage.locator("#menu").click();
   await docsPage.locator("#search").fill("terminal-workbench");
