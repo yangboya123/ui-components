@@ -16,8 +16,8 @@ if(zh){document.documentElement.lang='zh-CN';document.getElementById('back').tex
 if(item){document.getElementById('title').textContent=item.title+' · React';document.getElementById('source').href='https://github.com/yangboya123/ui-components/blob/main/'+item.path;document.getElementById('copy').onclick=async()=>{const value='npx shadcn@latest add yangboya123/ui-components/'+item.name;try{await navigator.clipboard.writeText(value);document.getElementById('copy-status').textContent=zh?'已复制':'Copied'}catch{document.getElementById('copy-status').textContent=value}}}else document.getElementById('copy').disabled=true;
 if(params.has('compact')){
  const root=document.getElementById('root');let pending=false;
- const wide=['bento-workspace','terminal-workbench','focus-timeline','change-review','table'].includes(slug);
- function fit(){pending=false;const width=Math.max(wide?520:320,innerWidth);root.style.width=width+'px';const height=Math.max(1,root.scrollHeight);const scale=Math.min(1,innerWidth/width,innerHeight/height);root.style.transform='translate(-50%,-50%) scale('+scale+')'}
+ const minimumWidths={'bento-workspace':720,'data-grid':640,'split-pane':680,'terminal-workbench':520,'focus-timeline':520,'change-review':520,'table':520};
+ function fit(){pending=false;const width=Math.max(minimumWidths[slug]||320,innerWidth);root.style.width=width+'px';const height=Math.max(1,root.scrollHeight);const scale=Math.min(1,innerWidth/width,innerHeight/height);root.style.transform='translate(-50%,-50%) scale('+scale+')'}
  function schedule(){if(!pending){pending=true;requestAnimationFrame(fit)}}new ResizeObserver(schedule).observe(root);addEventListener('resize',schedule);schedule();
 }
 </script>
