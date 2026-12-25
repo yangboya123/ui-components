@@ -273,7 +273,7 @@ try {
   if (!(await page.getByRole("button", { name: "Build" }).getAttribute("aria-pressed") === "true")) throw new Error("Glass Prompt mode did not switch");
   await page.getByRole("tab", { name: "notes.txt" }).click();
   if (!(await page.getByText("Plain text").isVisible())) throw new Error("Terminal Workbench file tab did not switch");
-  console.log("React registry smoke checks passed: 27 items mounted; interactive components responded to click and keyboard actions.");
+  console.log("React registry smoke checks passed: 31 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
