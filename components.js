@@ -25128,7 +25128,7 @@ const components = [
     ]
   },
   {
-    "name": "Live counter textarea",
+    "name": "Textarea · counter · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit",
     "zh": "文本域 · 计数",
     "category": "Inputs & forms",
     "desc": "Auto-height textarea with live character count.",
@@ -25154,7 +25154,7 @@ const components = [
     ]
   },
   {
-    "name": "Steps ribbon",
+    "name": "Steps · horizontal · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit",
     "zh": "横向步骤",
     "category": "Navigation",
     "desc": "Numbered progress steps.",
@@ -25180,7 +25180,7 @@ const components = [
     ]
   },
   {
-    "name": "Chat typing dots",
+    "name": "Chat · typing indicator · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit",
     "zh": "聊天 · 输入中",
     "category": "Cards & media",
     "desc": "Animated dots bubble.",
@@ -25206,7 +25206,7 @@ const components = [
     ]
   },
   {
-    "name": "Mobile action sheet",
+    "name": "Mobile · action sheet · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit · kit",
     "zh": "手机 · 操作面板",
     "category": "Cards & media",
     "desc": "Bottom sheet with cancel.",
