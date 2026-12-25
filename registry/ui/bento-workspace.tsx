@@ -11,10 +11,10 @@ export function BentoWorkspace({ title = "Monday, in focus", action, className =
     <section aria-label="Workspace overview" className={`mx-auto max-w-4xl space-y-5 rounded-[30px] bg-[#f4f3ee] p-4 text-[#191b1d] sm:p-6 ${className}`}>
       <header className="flex flex-wrap items-end justify-between gap-4 px-1">
         <div><p className="text-xs font-medium text-[#77796f]">Workspace / Overview</p><h2 className="mt-1 text-2xl font-semibold tracking-[-.04em] sm:text-3xl">{title}</h2></div>
-        {action ?? <button type="button" className="rounded-full bg-[#1c2926] px-4 py-2 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">Open workspace</button>}
+        {action}
       </header>
       <div className="grid gap-3 md:grid-cols-12 md:auto-rows-[116px]">
-        <article className="relative overflow-hidden rounded-[22px] bg-[#c9f27b] p-5 md:col-span-7 md:row-span-2">
+        <article className="relative min-h-[240px] overflow-hidden rounded-[22px] bg-[#c9f27b] p-5 md:col-span-7 md:row-span-2">
           <p className="text-xs font-semibold text-[#35451f]">PROJECT / NORTHSTAR</p><h3 className="mt-3 max-w-sm text-3xl font-semibold leading-[.98] tracking-[-.055em]">A clearer view of the work ahead.</h3>
           <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between"><div><p className="text-xs text-[#3f5028]">This week</p><p className="mt-1 text-2xl font-semibold">68%</p></div><div aria-label="Weekly progress 68 percent" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={68} className="flex h-12 items-end gap-1.5">{[30,52,38,75,58,90,68].map((height,index)=><span key={index} aria-hidden="true" className={`w-3 rounded-t-full ${index===6?"bg-[#26352a]":"bg-[#526344]/35"}`} style={{height:height+"%"}} />)}</div></div>
         </article>
