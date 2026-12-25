@@ -76,5 +76,5 @@ try{
  }
  await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2));
  console.log("QUALITY_RESULT "+JSON.stringify({react:report.react.length,html:report.html.length,reactIssues:report.react.filter(r=>r.violations.length||r.overflow).length,htmlIssues:report.html.filter(r=>!r.rendered||!r.fit||!r.painted).length}));
- if((mode!=="html"&&report.react.length!==registry.items.length)||(mode!=="react"&&report.html.length!==2841)||report.issues.length)process.exitCode=1;
+ if((mode!=="html"&&report.react.length!==registry.items.length)||(mode!=="react"&&report.html.length!==2844)||report.issues.length)process.exitCode=1;
 } finally { await browser.close();await new Promise(r=>server.close(r));}

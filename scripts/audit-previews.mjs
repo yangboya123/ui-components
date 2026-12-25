@@ -218,6 +218,10 @@ try {
   const docsErrors=[];docsPage.on("pageerror",error=>docsErrors.push(error.message));
   await docsPage.goto(origin+"/",{waitUntil:"load"});
   if(await docsPage.locator(".grid-list a").count()!==45)throw Error("Documentation catalog is incomplete");
+  if(await docsPage.locator(".pattern-list iframe").count()!==3)throw Error("Interaction study previews missing");
+  await docsPage.locator(".pattern-list iframe").first().scrollIntoViewIfNeeded();
+  const studyFrame=docsPage.frameLocator('.pattern-list iframe').first().frameLocator('#study-preview');
+  await studyFrame.getByRole("checkbox",{name:/Research brief/}).waitFor({state:"attached"});
   if(await docsPage.locator("#showcase .tile").count()!==12)throw Error("Featured catalog missing entries");
   await docsPage.locator('[data-filter="Inputs & actions"]').click();
   if(await docsPage.locator("#showcase .tile").count()!==await docsPage.evaluate(()=>window.UI_LIBRARY.filter(i=>i.group==="Inputs & actions").length))throw Error("Category filter failed");
