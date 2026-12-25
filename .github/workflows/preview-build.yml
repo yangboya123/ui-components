@@ -1,0 +1,58 @@
+name: Build React live previews
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "registry/**"
+      - "scripts/react-preview.tsx"
+      - "react-preview.*"
+      - ".github/workflows/preview-build.yml"
+  pull_request:
+    paths:
+      - "registry/**"
+      - "scripts/react-preview.tsx"
+      - "react-preview.*"
+      - ".github/workflows/preview-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build deterministic React and Tailwind preview assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$(mktemp -d)"
+          cd "$project"
+          npm init -y
+          npm install --no-audit --no-fund react@19.2.0 react-dom@19.2.0 esbuild@0.25.12 tailwindcss@4.1.17 @tailwindcss/cli@4.1.17 typescript@5.9.3 @types/react@19 @types/react-dom@19
+          mkdir -p components
+          cp -R "$GITHUB_WORKSPACE/registry/ui" components/ui
+          cp "$GITHUB_WORKSPACE/scripts/react-preview.tsx" react-preview.tsx
+          cat > tsconfig.json <<'JSON'
+          {"compilerOptions":{"target":"ES2020","lib":["DOM","ES2020"],"module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","strict":true,"skipLibCheck":true,"noEmit":true},"include":["react-preview.tsx","components/**/*.tsx"]}
+          JSON
+          ./node_modules/.bin/tsc
+          ./node_modules/.bin/esbuild react-preview.tsx --bundle --minify --platform=browser --format=iife --jsx=automatic --define:process.env.NODE_ENV='"production"' --outfile=react-preview.js
+          cat > input.css <<'CSS'
+          @import "tailwindcss" source(none);
+          @source "./components";
+          @source "./react-preview.tsx";
+          CSS
+          ./node_modules/.bin/tailwindcss -i input.css -o react-preview.css --minify
+          for asset in react-preview.js react-preview.css; do
+            if [ -f "$GITHUB_WORKSPACE/$asset" ]; then
+              cmp "$asset" "$GITHUB_WORKSPACE/$asset"
+            else
+              base64 -w 8000 "$asset" | sed "s/^/PREVIEW_ASSET $asset /"
+            fi
+          done
