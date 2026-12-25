@@ -261,7 +261,7 @@ try {
   await page.getByLabel("Your prompt").fill("Summarize the release");
   await page.getByRole("button", { name: "Run" }).click();
   if (!(await page.getByText(/Prompt ready/).isVisible())) throw new Error("Prompt composer did not report its state");
-  await page.getByRole("button", { name: /Pause/ }).click();
+  await page.getByRole("button", { name: "Ⅱ Pause", exact: true }).click();
   if (!(await page.getByText("Paused · preview state").isVisible())) throw new Error("Workflow monitor did not pause");
   await page.getByRole("button", { name: /Retry/ }).click();
   if (!(await page.getByText(/Retry preview/).isVisible())) throw new Error("Workflow retry did not update status");
