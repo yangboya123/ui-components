@@ -68,17 +68,22 @@ const signatureItems = topLevelObjects(signatureSource).map((item) => {
   if (!match) throw new Error("A signature recipe is missing its name");
   return { name: match[1], variants: 1 };
 });
+const modernMarker = studioSource.indexOf('const modernRecipes = ');
+const modernEnd = studioSource.indexOf(';\nstudio.recipes.unshift(...modernRecipes)', modernMarker);
+const modernItems = JSON.parse(studioSource.slice(modernMarker + 'const modernRecipes = '.length, modernEnd));
 const baseNames = new Set(components.map((item) => item.name));
 const studioNames = new Set(studio.recipes.map((item) => item.name));
 const allNames = new Set(baseNames);
 for (const item of studio.recipes) allNames.add(item.name);
 for (const item of signatureItems) allNames.add(item.name);
-const variants = components.reduce((sum, item) => sum + item.variants.length, 0)
+for (const item of modernItems) { if (allNames.has(item.name)) throw new Error('Duplicate modern component: '+item.name); allNames.add(item.name); }
+const variants = modernItems.reduce((sum,item)=>sum+item.variants.length,0) + components.reduce((sum, item) => sum + item.variants.length, 0)
   + studio.recipes.reduce((sum, item) => sum + item.variants.length, 0)
   + signatureItems.reduce((sum, item) => sum + item.variants, 0);
 
 const registry = JSON.parse(read("registry.json"));
 const catalogSyncedItems = registry.items.filter((item) => ["command-palette", "ai-prompt-composer", "workflow-run-monitor"].includes(item.name));
+for (const item of modernItems) { const registered = registry.items.find(x=>x.name===item.registrySlug); if (!registered || read(registered.files[0].path)!==item.reactCode) throw new Error('Modern catalog source mismatch: '+item.name); }
 const registrySources = catalogSyncedItems.map((item) => read(item.files[0].path));
 for (const item of registry.items) {
   if (!item.name || !Array.isArray(item.files) || !item.files.length) throw new Error("Registry items need a name and at least one source file");
@@ -108,13 +113,13 @@ if (embedded.length !== registrySources.length
 
 const duplicateNames = components.map((item) => item.name).filter((name, i, list) => list.indexOf(name) !== i);
 if (duplicateNames.length) throw new Error("Duplicate component family names: " + [...new Set(duplicateNames)].join(", "));
-if (allNames.size !== 1047 || variants !== 2835) {
-  throw new Error(`Catalog count drift: expected 1047 families / 2835 designs, found ${allNames.size} / ${variants}`);
+if (allNames.size !== 1051 || variants !== 2839) {
+  throw new Error(`Catalog count drift: expected 1051 families / 2839 designs, found ${allNames.size} / ${variants}`);
 }
 for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
-  if (!read(path).includes("1,047") || !read(path).includes("2,835")) {
+  if (!read(path).includes("1,051") || !read(path).includes("2,839")) {
     throw new Error(`${path} does not show the current merged catalog counts`);
   }
 }
 
-console.log(`Catalog check passed: ${allNames.size} families / ${variants} designs; ${registry.items.length} registry items valid and ${registrySources.length} catalog React embeds in sync.`);
+console.log(`Catalog check passed: ${allNames.size} families / ${variants} designs; ${registry.items.length} registry items valid and ${registrySources.length + modernItems.length} catalog React embeds in sync.`);

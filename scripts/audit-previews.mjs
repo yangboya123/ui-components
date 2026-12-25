@@ -65,8 +65,8 @@ try {
     studioLoaded: typeof studio !== "undefined",
     studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
-  if (totals.families !== 1047 || totals.variants !== 2835) {
-    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1047 / 2835. Page errors: ${pageErrors.join(" | ")}`);
+  if (totals.families !== 1051 || totals.variants !== 2839) {
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1051 / 2839. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const appSmoke = await page.evaluate(async () => {
@@ -118,6 +118,35 @@ try {
   }
   console.log("Responsive smoke check passed at 390px.");
 
+  for (const [title, slug] of [["AI Presence Orb","orb-presence"],["Bento Workspace","bento-workspace"],["Glass Prompt Composer","glass-prompt"],["Terminal Workbench","terminal-workbench"]]) {
+    await page.locator("#search").fill(title);
+    const card = page.locator("#grid .card").filter({ has: page.locator("iframe[title='"+title+"']") });
+    await card.locator(".actions button").first().click();
+    if (!(await page.locator("#reactMode").evaluate(el=>el.classList.contains("active")))) throw new Error(title+" did not open React source");
+    if (!(await page.locator("#installCopy").isVisible())) throw new Error(title+" has no install action");
+    if (!(await page.locator("#detailCode").textContent()).includes("export ")) throw new Error(title+" has no React source");
+    const previewFrame = page.frameLocator("#detailPreview");
+    if (slug === "orb-presence") {
+      await previewFrame.getByRole("button", { name:"Pause", exact:true }).click();
+      if (!(await previewFrame.getByText("Ready when you are").isVisible())) throw new Error("HTML orb pause did not update");
+    } else if (slug === "glass-prompt") {
+      await previewFrame.getByRole("button",{ name:"Build",exact:true }).click();
+      await previewFrame.getByRole("textbox",{name:"Prompt"}).fill("Create a dashboard");
+      await previewFrame.getByRole("button",{name:"Send prompt ↗"}).click();
+      if (!(await previewFrame.getByText("Build prompt ready · connect your model").isVisible())) throw new Error("HTML prompt submit failed");
+    } else if (slug === "terminal-workbench") {
+      await previewFrame.getByRole("tab",{name:"brief.md"}).focus();
+      await page.keyboard.press("ArrowRight");
+      if (!(await previewFrame.getByText("--canvas:",{exact:false}).isVisible())) throw new Error("HTML workbench keyboard navigation failed");
+    } else if (slug === "bento-workspace") {
+      if (!(await previewFrame.getByRole("progressbar",{name:"Weekly progress"}).isVisible())) throw new Error("HTML workspace progress missing");
+    }
+    await page.locator("#snippetMode").click();
+    if (!(await page.locator("#detailCode").textContent()).includes("<style>")) throw new Error(title+" has no HTML source");
+    await page.locator("#close").click();
+  }
+  await page.locator("#search").fill("");
+  console.log("Modern catalog checks passed: preview entries, React/HTML source modes and install actions.");
   const batchSize = 24;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {
@@ -284,5 +313,5 @@ if (findings.length) {
   console.error(JSON.stringify(findings.slice(0, 50), null, 2));
   process.exitCode = 1;
 } else {
-  console.log("Full preview audit passed: all 2,835 designs rendered and showed a control response or a clear prototype boundary.");
+  console.log("Full preview audit passed: all 2,839 designs rendered and showed a control response or a clear prototype boundary.");
 }

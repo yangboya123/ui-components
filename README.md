@@ -2,7 +2,7 @@
 
 [![Validate component registry](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml/badge.svg)](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml)
 
-**1,047 个组件系列 · 2,835 套设计**，并提供 **31 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
+**1,051 个组件系列 · 2,839 套设计**，并提供 **31 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
 
 [在线组件目录](https://yangboya123.github.io/ui-components/) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
@@ -48,11 +48,13 @@ npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-c
 | Glass Prompt | 玻璃质感提示词输入，Ask/Build 模式 |
 | Terminal Workbench | 编辑器式文件标签与代码预览 |
 
+四个组件可在在线目录搜索中文名或英文名，打开详情即可预览、复制 React / HTML 源码或安装命令。
+
 设计参考和方向说明见 [design directions](docs/design-directions.md)。
 
 ## 在线目录
 
-搜索并预览 2,835 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
+搜索并预览 2,839 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
 
 ## 本地浏览
 
