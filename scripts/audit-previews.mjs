@@ -13,6 +13,9 @@ const files = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
   ["/registry.html", "registry.html"],
+  ["/react-preview.html", "react-preview.html"],
+  ["/react-preview.js", "react-preview.js"],
+  ["/react-preview.css", "react-preview.css"],
   ["/components.js", "components.js"],
   ["/studio.js", "studio.js"],
 ]);
@@ -45,7 +48,7 @@ const server = createServer(async (request, response) => {
   }
   try {
     response.writeHead(200, {
-      "content-type": filename.endsWith(".js") ? "text/javascript; charset=utf-8" : "text/html; charset=utf-8",
+      "content-type": filename.endsWith(".js") ? "text/javascript; charset=utf-8" : filename.endsWith(".css") ? "text/css; charset=utf-8" : "text/html; charset=utf-8",
       "cache-control": "no-store",
     });
     response.end(await readFile(path.join(root, filename)));
@@ -136,6 +139,8 @@ try {
     if (!(await page.locator("#installCopy").isVisible())) throw new Error(title+" has no install action");
     if (!(await page.locator("#detailCode").textContent()).includes("export ")) throw new Error(title+" has no React source");
     const previewFrame = page.frameLocator("#detailPreview");
+    await previewFrame.locator("[data-preview-ready='"+slug+"']").waitFor({state:"visible"});
+    await page.locator("#snippetMode").click();
     if (slug === "change-review") {
       await previewFrame.getByRole("button",{name:"Accept change"}).click();
       if (!(await previewFrame.getByText("Change accepted").isVisible())) throw new Error("HTML diff accept failed");
@@ -178,6 +183,29 @@ try {
   if (!(await installPage.locator("#dialog").isVisible())) throw new Error("Component deep link did not open");
   await installPage.close();
   console.log("Installation directory checks passed: search, filter, responsive width, deep link.");
+  const live = await browser.newPage({viewport:{width:390,height:844}});
+  const liveErrors=[];
+  live.on("pageerror",e=>liveErrors.push(e.message));
+  const slugs=["command-palette","ai-prompt-composer","workflow-run-monitor","button","badge","card","input","textarea","switch","tabs","accordion","progress","alert","dialog","empty-state","skeleton","separator","checkbox","select","radio-group","slider","avatar","breadcrumb","table","pagination","tooltip","toast","orb-presence","bento-workspace","glass-prompt","terminal-workbench","change-review","focus-timeline"];
+  for(const slug of slugs){
+    await live.goto(origin+"/react-preview.html?item="+slug,{waitUntil:"load"});
+    await live.locator("[data-preview-ready='"+slug+"']").waitFor({state:"visible"});
+    if(await live.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) throw new Error("React live preview overflow: "+slug);
+    if(await live.locator("[data-preview-ready='"+slug+"']").evaluate(el=>!el.firstElementChild?.children.length)) throw new Error("Blank React live preview: "+slug);
+    if(liveErrors.length)throw new Error("React live preview runtime error: "+slug+" "+liveErrors.join(" | "));
+  }
+  await live.setViewportSize({width:1200,height:900});
+  for(const slug of slugs){
+    await live.goto(origin+"/react-preview.html?item="+slug,{waitUntil:"load"});
+    await live.locator("[data-preview-ready='"+slug+"']").waitFor({state:"visible"});
+    if(await live.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) throw new Error("React live desktop preview overflow: "+slug);
+  }
+  await live.goto(origin+"/react-preview.html?item=slider");
+  const liveSlider=live.getByRole("slider",{name:"Volume"});
+  await liveSlider.focus();await live.keyboard.press("ArrowRight");
+  if(await liveSlider.inputValue()!=="41")throw new Error("Live slider callback did not update");
+  await live.close();
+  console.log("All 33 live React previews passed: mobile, desktop and actual component rendering.");
   const batchSize = 24;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {

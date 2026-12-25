@@ -45,6 +45,8 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `change-review` | `ChangeReview` | `file`、`before`、`after`、`onDecision`、`className` |
 | `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
 
+所有 33 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
+
 ## 示例
 
 ```tsx
