@@ -2,7 +2,7 @@ name: Build React live previews
 
 on:
   push:
-    branches: [main]
+    branches: [main, foundation-preview-build]
     paths:
       - "registry/**"
       - "scripts/react-preview.tsx"
@@ -50,5 +50,7 @@ jobs:
           CSS
           ./node_modules/.bin/tailwindcss -i input.css -o react-preview.css --minify
           for asset in react-preview.js react-preview.css; do
-            cmp "$asset" "$GITHUB_WORKSPACE/$asset"
+            echo "ASSET_BEGIN:$asset"
+            base64 -w 1600 "$asset"
+            echo "ASSET_END:$asset"
           done

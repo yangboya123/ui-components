@@ -49,6 +49,24 @@ import { SignalExplorer } from "./components/ui/signal-explorer";
 import { AgentFlow } from "./components/ui/agent-flow";
 import { ContextDeck } from "./components/ui/context-deck";
 
+import { DropdownMenu } from "./components/ui/dropdown-menu";
+import { Popover } from "./components/ui/popover";
+import { Sheet } from "./components/ui/sheet";
+import { AlertDialog } from "./components/ui/alert-dialog";
+import { Collapsible } from "./components/ui/collapsible";
+import { ToggleGroup } from "./components/ui/toggle-group";
+import { InputGroup } from "./components/ui/input-group";
+import { PasswordInput } from "./components/ui/password-input";
+import { InputOTP } from "./components/ui/input-otp";
+import { Combobox } from "./components/ui/combobox";
+import { Spinner } from "./components/ui/spinner";
+import { ScrollArea } from "./components/ui/scroll-area";
+import { ButtonGroup } from "./components/ui/button-group";
+import { Field } from "./components/ui/field";
+import { Calendar } from "./components/ui/calendar";
+import { AspectRatio } from "./components/ui/aspect-ratio";
+import { Kbd, KbdGroup } from "./components/ui/kbd";
+
 // Each example mounts the exact registry component with useful example props.
 function PreviewApp() {
   const slug = new URLSearchParams(location.search).get("item") || "button";
@@ -65,7 +83,31 @@ function PreviewApp() {
   const [notifications,setNotifications] = useState<NotificationItem[]>([{id:"1",title:"Deployment ready",detail:"Your production build passed all checks.",time:"2m ago",read:false,tone:"success"},{id:"2",title:"Design review",detail:"The team left new feedback.",time:"18m ago",read:false,tone:"update"},{id:"3",title:"Storage limit",detail:"Review your workspace quota.",time:"Yesterday",read:true,tone:"warning"}]);
   const [wizardStep,setWizardStep] = useState(0);
   const [range,setRange] = useState({start:"2026-12-01",end:"2026-12-25"});
+  const [action,setAction] = useState("");
+  const [removed,setRemoved] = useState(false);
+  const [formats,setFormats] = useState<string[]>(["bold"]);
+  const [otp,setOtp] = useState("");
+  const [framework,setFramework] = useState("");
+  const [documentAction,setDocumentAction] = useState("");
+  const [email,setEmail] = useState("");
   const examples: Record<string,ReactNode> = {
+    "dropdown-menu": <div className="w-full max-w-xs space-y-4"><DropdownMenu label="Project actions" items={[{id:"edit",label:"Edit name",shortcut:"E"},{id:"duplicate",label:"Duplicate"},{id:"archive",label:"Archive",danger:true}]} onSelect={setAction}/><p role="status" className="text-sm text-slate-600">{action||"Choose an action"}</p></div>,
+    "popover": <div className="min-h-64 w-full max-w-xs"><Popover label="Display options" title="Preferences"><label className="flex items-center gap-3 text-sm"><input type="checkbox" defaultChecked/> Show compact rows</label><label className="mt-3 flex items-center gap-3 text-sm"><input type="checkbox"/> Show archived items</label></Popover></div>,
+    "sheet": <Sheet label="Open settings" title="Project settings"><div className="space-y-3 text-sm"><label className="block">Project name<input className="mt-1 w-full rounded-md border border-slate-300 p-2" defaultValue="Atlas"/></label><label className="flex items-center gap-2"><input type="checkbox" defaultChecked/> Email updates</label></div></Sheet>,
+    "alert-dialog": <div className="space-y-3 text-center"><AlertDialog triggerLabel="Remove draft" title="Remove this draft?" description="This example removes the draft from its local state." confirmLabel="Remove" onConfirm={()=>setRemoved(true)}/><p role="status" className="text-sm text-slate-600">{removed?"Draft removed":"Draft is available"}</p></div>,
+    "collapsible": <div className="w-full max-w-sm"><Collapsible title="Advanced settings"><p>Configure the refresh interval and display density.</p><label className="mt-3 block"><input type="checkbox"/> Compact mode</label></Collapsible></div>,
+    "toggle-group": <div className="space-y-3 text-center"><ToggleGroup label="Text formatting" multiple options={[{value:"bold",label:"Bold"},{value:"italic",label:"Italic"},{value:"underline",label:"Underline"}]} defaultValue={["bold"]} onValueChange={setFormats}/><p role="status" className="text-sm text-slate-600">{formats.join(", ")||"None"}</p></div>,
+    "input-group": <div className="w-full max-w-sm space-y-4"><InputGroup label="Website" leading="https://" placeholder="example.com"/><InputGroup label="Budget" leading="$" trailing="USD" type="number" min={0} defaultValue={120}/></div>,
+    "password-input": <div className="w-full max-w-sm"><PasswordInput label="Password" placeholder="Enter password" autoComplete="new-password"/></div>,
+    "input-otp": <div className="w-full max-w-sm space-y-3"><InputOTP label="Verification code" onValueChange={setOtp}/><p role="status" className="text-sm text-slate-600">{otp.length===6?"Code complete":otp.length+" of 6 digits"}</p></div>,
+    "combobox": <div className="min-h-56 w-full max-w-sm space-y-3"><Combobox label="Choose framework" options={[{value:"react",label:"React"},{value:"vue",label:"Vue"},{value:"svelte",label:"Svelte"},{value:"solid",label:"Solid"}]} onValueChange={setFramework}/><p role="status" className="text-sm text-slate-600">{framework||"No selection"}</p></div>,
+    "spinner": <div className="flex flex-wrap items-center justify-center gap-5"><Spinner size="sm" label="Saving"/><Spinner label="Loading"/><Spinner size="lg" label="Syncing"/></div>,
+    "scroll-area": <div className="w-full max-w-xs"><ScrollArea label="Project files" height={168}>{Array.from({length:12},(_,i)=><div key={i} className="border-b border-slate-100 px-4 py-2 text-sm text-slate-800">Project file {String(i+1).padStart(2,"0")}.pdf</div>)}</ScrollArea></div>,
+    "button-group": <div className="space-y-3 text-center"><ButtonGroup label="Document actions" items={[{id:"copy",label:"Copy"},{id:"share",label:"Share"},{id:"export",label:"Export"}]} onAction={setDocumentAction}/><p role="status" className="text-sm text-slate-600">{documentAction||"Select an action"}</p></div>,
+    "field": <div className="w-full max-w-sm"><Field label="Email address" description="Used for account notifications." error={email&&!email.includes("@")?"Enter a valid email address.":undefined} required>{props=><input {...props} type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 aria-[invalid=true]:border-red-700 focus-visible:outline-2 focus-visible:outline-indigo-600" placeholder="name@example.com"/>}</Field></div>,
+    "calendar": <Calendar label="Appointment date" defaultValue="2026-12-25"/>,
+    "aspect-ratio": <div className="w-full max-w-sm space-y-2"><AspectRatio ratio={16/9} className="border border-slate-300 bg-slate-100"><div className="grid h-full place-items-center"><span className="rounded-md border border-slate-300 bg-white px-3 py-1 font-mono text-sm text-slate-700">16 : 9</span></div></AspectRatio><p className="text-xs text-slate-600">Responsive media container</p></div>,
+    "kbd": <div className="w-full max-w-xs space-y-3"><div className="flex items-center justify-between"><span className="text-sm text-slate-700">Search</span><KbdGroup label="Control K"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup></div><div className="flex items-center justify-between"><span className="text-sm text-slate-700">Dismiss</span><Kbd>Esc</Kbd></div></div>,
     button: <div className="flex flex-wrap items-center justify-center gap-3"><Button onClick={()=>setSaved(true)}>{saved?"Saved":"Save changes"}</Button><Button variant="outline" onClick={()=>setSaved(false)}>Reset</Button></div>,
     badge: <div className="flex flex-wrap justify-center gap-3"><Badge variant="success">Ready</Badge><Badge variant="warning">Review</Badge><Badge variant="info">In progress</Badge></div>,
     card: <Card className="w-full max-w-sm"><CardHeader><CardTitle>Team workspace</CardTitle></CardHeader><CardContent><p className="mb-4 text-sm text-slate-600">Manage your team and project preferences.</p><Button onClick={()=>setSaved(true)}>{saved?"Settings opened":"Manage settings"}</Button></CardContent></Card>,
