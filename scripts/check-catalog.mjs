@@ -113,11 +113,11 @@ if (embedded.length !== registrySources.length
 
 const duplicateNames = components.map((item) => item.name).filter((name, i, list) => list.indexOf(name) !== i);
 if (duplicateNames.length) throw new Error("Duplicate component family names: " + [...new Set(duplicateNames)].join(", "));
-if (allNames.size !== 1051 || variants !== 2839) {
-  throw new Error(`Catalog count drift: expected 1051 families / 2839 designs, found ${allNames.size} / ${variants}`);
+if (allNames.size !== 1053 || variants !== 2841) {
+  throw new Error(`Catalog count drift: expected 1053 families / 2841 designs, found ${allNames.size} / ${variants}`);
 }
 for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
-  if (!read(path).includes("1,051") || !read(path).includes("2,839")) {
+  if (!read(path).includes("1,053") || !read(path).includes("2,841")) {
     throw new Error(`${path} does not show the current merged catalog counts`);
   }
 }

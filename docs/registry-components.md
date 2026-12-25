@@ -38,6 +38,13 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `ai-prompt-composer` | `AIPromptComposer` | 本地提示、模型选择和附件预览；AI provider 需自行接入 |
 | `workflow-run-monitor` | `WorkflowRunMonitor` | 本地暂停/继续/重试预览；工作流服务需自行接入 |
 
+| `orb-presence` | `OrbPresence` | `name`、`initialState`、`className` |
+| `bento-workspace` | `BentoWorkspace` | `title`、`action`、`className` |
+| `glass-prompt` | `GlassPrompt` | `onSubmit(prompt, mode)`、`className` |
+| `terminal-workbench` | `TerminalWorkbench` | 内置文件示例、`className` |
+| `change-review` | `ChangeReview` | `file`、`before`、`after`、`onDecision`、`className` |
+| `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
+
 ## 示例
 
 ```tsx

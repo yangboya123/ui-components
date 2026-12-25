@@ -2,7 +2,7 @@
 
 [![Validate component registry](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml/badge.svg)](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml)
 
-**1,051 个组件系列 · 2,839 套设计**，并提供 **31 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
+**1,053 个组件系列 · 2,841 套设计**，并提供 **33 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
 
 [在线组件目录](https://yangboya123.github.io/ui-components/) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
@@ -21,7 +21,7 @@ npx shadcn@latest add yangboya123/ui-components/dialog
 也可一次添加整套：
 
 ```bash
-npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor yangboya123/ui-components/button yangboya123/ui-components/badge yangboya123/ui-components/card yangboya123/ui-components/input yangboya123/ui-components/textarea yangboya123/ui-components/switch yangboya123/ui-components/tabs yangboya123/ui-components/accordion yangboya123/ui-components/progress yangboya123/ui-components/alert yangboya123/ui-components/dialog yangboya123/ui-components/empty-state yangboya123/ui-components/skeleton yangboya123/ui-components/separator yangboya123/ui-components/checkbox yangboya123/ui-components/select yangboya123/ui-components/radio-group yangboya123/ui-components/slider yangboya123/ui-components/avatar yangboya123/ui-components/breadcrumb yangboya123/ui-components/table yangboya123/ui-components/pagination yangboya123/ui-components/tooltip yangboya123/ui-components/toast yangboya123/ui-components/orb-presence yangboya123/ui-components/bento-workspace yangboya123/ui-components/glass-prompt yangboya123/ui-components/terminal-workbench
+npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor yangboya123/ui-components/button yangboya123/ui-components/badge yangboya123/ui-components/card yangboya123/ui-components/input yangboya123/ui-components/textarea yangboya123/ui-components/switch yangboya123/ui-components/tabs yangboya123/ui-components/accordion yangboya123/ui-components/progress yangboya123/ui-components/alert yangboya123/ui-components/dialog yangboya123/ui-components/empty-state yangboya123/ui-components/skeleton yangboya123/ui-components/separator yangboya123/ui-components/checkbox yangboya123/ui-components/select yangboya123/ui-components/radio-group yangboya123/ui-components/slider yangboya123/ui-components/avatar yangboya123/ui-components/breadcrumb yangboya123/ui-components/table yangboya123/ui-components/pagination yangboya123/ui-components/tooltip yangboya123/ui-components/toast yangboya123/ui-components/orb-presence yangboya123/ui-components/bento-workspace yangboya123/ui-components/glass-prompt yangboya123/ui-components/terminal-workbench yangboya123/ui-components/change-review yangboya123/ui-components/focus-timeline
 ```
 
 组件源码使用 React 和 Tailwind CSS，不引入图标包或运行时组件库。交互组件包含客户端边界指令，适用于 Next.js App Router；应用服务、数据请求与认证由使用项目连接。
@@ -47,14 +47,18 @@ npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-c
 | Bento Workspace | 不对称工作台，多种信息块和进度 |
 | Glass Prompt | 玻璃质感提示词输入，Ask/Build 模式 |
 | Terminal Workbench | 编辑器式文件标签与代码预览 |
+| Change Review | 代码差异、接受、拒绝及撤销 |
+| Focus Timeline | 波形进度、阶段选择与键盘调节 |
 
-四个组件可在在线目录搜索中文名或英文名，打开详情即可预览、复制 React / HTML 源码或安装命令。
+六个组件可在在线目录搜索中文名或英文名，打开详情即可预览、复制 React / HTML 源码或安装命令。
 
 设计参考和方向说明见 [design directions](docs/design-directions.md)。
 
 ## 在线目录
 
-搜索并预览 2,839 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
+使用 React 筛选集中查看具备预览与可安装源码的组件。全部 33 个安装项见 [registry.json](registry.json)。
+
+搜索并预览 2,841 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
 
 ## 本地浏览
 

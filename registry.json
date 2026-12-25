@@ -374,6 +374,30 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "change-review",
+      "type": "registry:ui",
+      "title": "Change Review Panel",
+      "description": "Review an inline code diff and accept, reject or undo a proposed change.",
+      "files": [
+        {
+          "path": "registry/ui/change-review.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "focus-timeline",
+      "type": "registry:ui",
+      "title": "Focus Progress Timeline",
+      "description": "Scrub through project phases with a responsive waveform and keyboard-friendly controls.",
+      "files": [
+        {
+          "path": "registry/ui/focus-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

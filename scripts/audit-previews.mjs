@@ -65,8 +65,8 @@ try {
     studioLoaded: typeof studio !== "undefined",
     studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
-  if (totals.families !== 1051 || totals.variants !== 2839) {
-    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1051 / 2839. Page errors: ${pageErrors.join(" | ")}`);
+  if (totals.families !== 1053 || totals.variants !== 2841) {
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1053 / 2841. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const appSmoke = await page.evaluate(async () => {
@@ -118,7 +118,11 @@ try {
   }
   console.log("Responsive smoke check passed at 390px.");
 
-  for (const [title, slug] of [["AI Presence Orb","orb-presence"],["Bento Workspace","bento-workspace"],["Glass Prompt Composer","glass-prompt"],["Terminal Workbench","terminal-workbench"]]) {
+  await page.locator("#reactTab").click();
+  const reactCards = await page.locator("#grid .card").count();
+  if (reactCards !== 9) throw new Error("React filter expected 9 preview-ready components, got "+reactCards);
+  await page.locator("#allTab").click();
+  for (const [title, slug] of [["Change Review Panel","change-review"],["Focus Progress Timeline","focus-timeline"],["AI Presence Orb","orb-presence"],["Bento Workspace","bento-workspace"],["Glass Prompt Composer","glass-prompt"],["Terminal Workbench","terminal-workbench"]]) {
     await page.locator("#search").fill(title);
     const card = page.locator("#grid .card").filter({ has: page.locator("iframe[title='"+title+"']") });
     await card.locator(".actions button").first().click();
@@ -126,7 +130,15 @@ try {
     if (!(await page.locator("#installCopy").isVisible())) throw new Error(title+" has no install action");
     if (!(await page.locator("#detailCode").textContent()).includes("export ")) throw new Error(title+" has no React source");
     const previewFrame = page.frameLocator("#detailPreview");
-    if (slug === "orb-presence") {
+    if (slug === "change-review") {
+      await previewFrame.getByRole("button",{name:"Accept change"}).click();
+      if (!(await previewFrame.getByText("Change accepted").isVisible())) throw new Error("HTML diff accept failed");
+      await previewFrame.getByRole("button",{name:"Undo decision"}).click();
+      if (!(await previewFrame.getByText("Awaiting your review").isVisible())) throw new Error("HTML diff undo failed");
+    } else if (slug === "focus-timeline") {
+      await previewFrame.getByRole("button",{name:"Deliver",exact:true}).click();
+      if (await previewFrame.getByRole("slider",{name:"Project progress"}).inputValue() !== "82") throw new Error("HTML phase seek failed");
+    } else if (slug === "orb-presence") {
       await previewFrame.getByRole("button", { name:"Pause", exact:true }).click();
       if (!(await previewFrame.getByText("Ready when you are").isVisible())) throw new Error("HTML orb pause did not update");
     } else if (slug === "glass-prompt") {
@@ -298,11 +310,22 @@ try {
   await page.getByRole("button", { name: "Pause", exact: true }).click();
   if (!(await page.getByText("Ready when you are").isVisible())) throw new Error("Orb Presence state did not update");
   if (!(await page.getByLabel("Workspace overview").isVisible())) throw new Error("Bento Workspace did not mount");
-  await page.getByRole("button", { name: "Build" }).click();
-  if (!(await page.getByRole("button", { name: "Build" }).getAttribute("aria-pressed") === "true")) throw new Error("Glass Prompt mode did not switch");
+  await page.getByRole("region", {name:"Glass prompt composer"}).getByRole("button", { name: "Build" }).click();
+  if (!(await page.getByRole("region", {name:"Glass prompt composer"}).getByRole("button", { name: "Build" }).getAttribute("aria-pressed") === "true")) throw new Error("Glass Prompt mode did not switch");
   await page.getByRole("tab", { name: "notes.txt" }).click();
   if (!(await page.getByText("Plain text").isVisible())) throw new Error("Terminal Workbench file tab did not switch");
-  console.log("React registry smoke checks passed: 31 items mounted; interactive components responded to click and keyboard actions.");
+  const changeReview = page.getByRole("region",{name:"Change review"});
+  await changeReview.getByRole("button",{name:"Accept change"}).click();
+  if (!(await changeReview.getByText("Change accepted").isVisible())) throw new Error("React change review did not accept");
+  await changeReview.getByRole("button",{name:"Undo decision"}).click();
+  if (!(await changeReview.getByText("Awaiting your review").isVisible())) throw new Error("React change review did not undo");
+  const timeline = page.getByRole("region",{name:"Focus timeline"});
+  await timeline.getByRole("button",{name:"Deliver", exact:true}).click();
+  if (await timeline.getByRole("slider",{name:"Project progress"}).inputValue() !== "82") throw new Error("React timeline did not seek");
+  await timeline.getByRole("slider",{name:"Project progress"}).focus();
+  await page.keyboard.press("ArrowRight");
+  if (await timeline.getByRole("slider",{name:"Project progress"}).inputValue() !== "83") throw new Error("React timeline keyboard adjust failed");
+  console.log("React registry smoke checks passed: 33 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();
   await new Promise((resolve) => server.close(resolve));
@@ -313,5 +336,5 @@ if (findings.length) {
   console.error(JSON.stringify(findings.slice(0, 50), null, 2));
   process.exitCode = 1;
 } else {
-  console.log("Full preview audit passed: all 2,839 designs rendered and showed a control response or a clear prototype boundary.");
+  console.log("Full preview audit passed: all 2,841 designs rendered and showed a control response or a clear prototype boundary.");
 }
