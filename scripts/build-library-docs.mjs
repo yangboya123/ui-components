@@ -8,7 +8,10 @@ const groups = {
     "select",
     "switch",
     "radio-group",
-    "slider"
+    "slider",
+    "multi-select",
+    "file-dropzone",
+    "date-range"
   ],
   "Feedback": [
     "alert",
@@ -16,14 +19,17 @@ const groups = {
     "progress",
     "skeleton",
     "empty-state",
-    "toast"
+    "toast",
+    "notification-center"
   ],
   "Layout & data": [
     "card",
     "separator",
     "avatar",
     "table",
-    "bento-workspace"
+    "bento-workspace",
+    "data-grid",
+    "split-pane"
   ],
   "Navigation & overlays": [
     "tabs",
@@ -32,7 +38,8 @@ const groups = {
     "breadcrumb",
     "pagination",
     "tooltip",
-    "command-palette"
+    "command-palette",
+    "stepper"
   ],
   "AI & motion": [
     "ai-prompt-composer",
@@ -41,7 +48,8 @@ const groups = {
     "glass-prompt",
     "terminal-workbench",
     "change-review",
-    "focus-timeline"
+    "focus-timeline",
+    "activity-heatmap"
   ]
 };
 const registry = JSON.parse(fs.readFileSync("registry.json","utf8"));
@@ -49,6 +57,14 @@ const preview = fs.readFileSync("scripts/react-preview.tsx","utf8");
 const imports = preview.split("\n").filter(line=>line.startsWith("import ") && line.includes("./components/ui/"));
 const states = preview.split("\n").filter(line=>line.includes(" = useState") || line.includes("= useState") || line.includes("=useState"));
 const notes = {
+  "data-grid": "Pass stable row IDs and column definitions; sorting, search and selection operate on the supplied rows.",
+  "multi-select": "Use value and onValueChange for controlled forms; disabled options cannot be removed or selected.",
+  "file-dropzone": "The callback returns actual File objects; upload them with your own service. The browser does not upload them by default.",
+  "notification-center": "Supply notification data and update it in onChange; read and dismiss actions never mutate the supplied array.",
+  "stepper": "Controlled current step. Applications can validate before accepting onStepChange.",
+  "date-range": "Use ISO date strings and controlled value; native browser calendars support locale-specific input.",
+  "activity-heatmap": "Supply one record per date in chronological order. Selection provides the original day data.",
+  "split-pane": "The controlled size callback reports percentages. On narrow screens panels stack vertically.",
   "command-palette": "Pass your own actions and handle onAction to navigate or run an actual command. Arrow keys and Enter select a result.",
   "ai-prompt-composer": "Provide models and an asynchronous onSubmit handler. The payload includes the actual File objects; connect your own provider.",
   "workflow-run-monitor": "Pass steps, activeStep, paused and status from your running job. Handle onPausedChange and onRetry in the application.",
@@ -74,7 +90,7 @@ const data = registry.items.map(item=>{
  const used=imports.filter(x=>x.slice(7,x.indexOf(" from ")).replace(/[{}]/g,"").split(",").map(t=>t.trim()).some(n=>new RegExp("<"+n+"(?:[\\s/>])").test(jsx)));
  const localStates=states.filter(x=>{const names=x.match(/\[(\w+),\s*(\w+)\]/); return names && [names[1],names[2]].some(n=>new RegExp("\\b"+n+"\\b").test(jsx));});
  const body=examples[item.name] || [...localStates.map(s=>"  "+s.trim()),"  return ("+jsx+");"].join("\n");
- const usage=['"use client";',...(body.includes("useState(")?['import { useState } from "react";']:[]),...used.map(x=>x.replace("./components/ui/","@/components/ui/")),"","export default function Example() {",body,"}",""].join("\n");
+ const usage=['"use client";',...(/useState(?:<|\()/.test(body)?['import { useState } from "react";']:[]),...used.map(x=>x.replace("./components/ui/","@/components/ui/")),"","export default function Example() {",body,"}",""].join("\n");
  const source=fs.readFileSync(item.files[0].path,"utf8");
  const api=source.split("\n").flatMap((line,i,lines)=>{
   if(/^export interface /.test(line) && !line.includes("}")) {

@@ -3,19 +3,19 @@
 ## 当前内容
 
 - 1,053 个组件系列、2,841 套独立设计，来自在线目录数据。
-- 33 个 shadcn registry React + Tailwind 组件：24 个基础/交互组件、3 个应用级组件和 6 个当代设计方向。
+- 41 个 shadcn registry React + Tailwind 组件：24 个基础/交互组件、3 个应用级组件、6 个当代设计方向和 8 个产品级交互组件。
 - MIT 许可证。
 
 ## 最近一次自动验收
 
 GitHub Actions 最近一次完整运行通过，检查包含：
 
-- Registry JSON 校验、全部 33 个安装项的源码存在检查。
-- 在干净 React 19 + Tailwind 项目中通过 shadcn 命令安装全部 33 项，并运行严格 TypeScript 检查。
+- Registry JSON 校验、全部 41 个安装项的源码存在检查。
+- 在干净 React 19 + Tailwind 项目中通过 shadcn 命令安装全部 41 项，并运行严格 TypeScript 检查。
 - 在线目录的计数、搜索、收藏、详情面板、复制代码模式、主题与语言切换。
 - 390px 窄屏横向溢出检查。
 - React 安装目录搜索、预览筛选和详情深链接。
-- 全部 33 个公开 React 预览在 390px 和 1200px 下真实渲染，无横向溢出；9 个目录 React 源码入口与预览统一。
+- 全部 41 个公开 React 预览在 390px 和 1200px 下真实渲染，无横向溢出；9 个目录 React 源码入口与预览统一。
 - 通过 Tailwind CSS 编译真实 React 组件样式，检查高级组件的移动端、桌面宽度、自定义数据和回调。
 - 2,841 套预览的加载、空白内容和运行时脚本错误。
 - 每套预览内全部可交互控件的可访问名称、ARIA 自定义控件键盘焦点，以及控件触发后的脚本错误和响应反馈。
@@ -37,3 +37,5 @@ GitHub Actions 最近一次完整运行通过，检查包含：
 - [React registry 组件 API](docs/registry-components.md)
 - [组件编写指南](docs/component-authoring.md)
 - [贡献说明](CONTRIBUTING.md)
+
+新增产品级交互回归：数据搜索及选择、多选增删、文件选择及移除、通知已读、步骤切换、日期清除、热力图选择与分栏键盘调节。

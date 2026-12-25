@@ -45,9 +45,20 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `change-review` | `ChangeReview` | `file`、`before`、`after`、`onDecision`、`className` |
 | `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
 
-所有 33 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
+所有 41 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
 
 查看 [逐组件在线文档](https://yangboya123.github.io/ui-components/library.html)，包含可复制的完整示例与 API 类型。
+
+## 产品级组件
+
+- [Data Grid](https://yangboya123.github.io/ui-components/library.html?component=data-grid) — Pass stable row IDs and column definitions; sorting, search and selection operate on the supplied rows.
+- [Multi Select](https://yangboya123.github.io/ui-components/library.html?component=multi-select) — Use value and onValueChange for controlled forms; disabled options cannot be removed or selected.
+- [File Dropzone](https://yangboya123.github.io/ui-components/library.html?component=file-dropzone) — The callback returns actual File objects; upload them with your own service. The browser does not upload them by default.
+- [Notification Center](https://yangboya123.github.io/ui-components/library.html?component=notification-center) — Supply notification data and update it in onChange; read and dismiss actions never mutate the supplied array.
+- [Workflow Stepper](https://yangboya123.github.io/ui-components/library.html?component=stepper) — Controlled current step. Applications can validate before accepting onStepChange.
+- [Date Range](https://yangboya123.github.io/ui-components/library.html?component=date-range) — Use ISO date strings and controlled value; native browser calendars support locale-specific input.
+- [Activity Heatmap](https://yangboya123.github.io/ui-components/library.html?component=activity-heatmap) — Supply one record per date in chronological order. Selection provides the original day data.
+- [Resizable Split Pane](https://yangboya123.github.io/ui-components/library.html?component=split-pane) — The controlled size callback reports percentages. On narrow screens panels stack vertically.
 
 ## 示例
 

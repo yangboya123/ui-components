@@ -398,6 +398,102 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "Searchable, sortable, paginated data grid with row selection and typed callbacks.",
+      "files": [
+        {
+          "path": "registry/ui/data-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi Select",
+      "description": "Searchable multi-select with removable chips, native checkboxes and controlled value.",
+      "files": [
+        {
+          "path": "registry/ui/multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "File Dropzone",
+      "description": "Drag-and-drop file selection, size and type validation, removable file list and callback.",
+      "files": [
+        {
+          "path": "registry/ui/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "Inbox with unread filtering, mark-as-read, dismiss and controlled notifications.",
+      "files": [
+        {
+          "path": "registry/ui/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Workflow Stepper",
+      "description": "Accessible controlled step navigation with completion state and responsive milestone layout.",
+      "files": [
+        {
+          "path": "registry/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:ui",
+      "title": "Date Range",
+      "description": "Native accessible date range controls with min/max constraints and clear action.",
+      "files": [
+        {
+          "path": "registry/ui/date-range.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:ui",
+      "title": "Activity Heatmap",
+      "description": "Interactive activity visualization with labeled date cells, keyboard selection and accessible values.",
+      "files": [
+        {
+          "path": "registry/ui/activity-heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-pane",
+      "type": "registry:ui",
+      "title": "Resizable Split Pane",
+      "description": "Responsive split pane with keyboard and touch adjustable divider, accessible size control and content slots.",
+      "files": [
+        {
+          "path": "registry/ui/split-pane.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -35,6 +35,15 @@ import { BentoWorkspace } from "./components/ui/bento-workspace";
 import { OrbPresence } from "./components/ui/orb-presence";
 
 
+import { DataGrid } from "./components/ui/data-grid";
+import { MultiSelect } from "./components/ui/multi-select";
+import { FileDropzone } from "./components/ui/file-dropzone";
+import { NotificationCenter, type NotificationItem } from "./components/ui/notification-center";
+import { Stepper } from "./components/ui/stepper";
+import { DateRange } from "./components/ui/date-range";
+import { ActivityHeatmap } from "./components/ui/activity-heatmap";
+import { SplitPane } from "./components/ui/split-pane";
+
 // Each example mounts the exact registry component with useful example props.
 function PreviewApp() {
   const slug = new URLSearchParams(location.search).get("item") || "button";
@@ -48,6 +57,9 @@ function PreviewApp() {
   const [selected,setSelected] = useState("west");
   const [checked,setChecked] = useState(false);
   const [speed,setSpeed] = useState("standard");
+  const [notifications,setNotifications] = useState<NotificationItem[]>([{id:"1",title:"Deployment ready",detail:"Your production build passed all checks.",time:"2m ago",read:false,tone:"success"},{id:"2",title:"Design review",detail:"The team left new feedback.",time:"18m ago",read:false,tone:"update"},{id:"3",title:"Storage limit",detail:"Review your workspace quota.",time:"Yesterday",read:true,tone:"warning"}]);
+  const [wizardStep,setWizardStep] = useState(0);
+  const [range,setRange] = useState({start:"2026-12-01",end:"2026-12-25"});
   const examples: Record<string,ReactNode> = {
     button: <div className="flex flex-wrap items-center justify-center gap-3"><Button onClick={()=>setSaved(true)}>{saved?"Saved":"Save changes"}</Button><Button variant="outline" onClick={()=>setSaved(false)}>Reset</Button></div>,
     badge: <div className="flex flex-wrap justify-center gap-3"><Badge variant="success">Ready</Badge><Badge variant="warning">Review</Badge><Badge variant="info">In progress</Badge></div>,
@@ -82,6 +94,14 @@ function PreviewApp() {
     "terminal-workbench": <TerminalWorkbench/>,
     "change-review": <ChangeReview/>,
     "focus-timeline": <FocusTimeline/>,
+    "data-grid": <DataGrid title="Transactions" columns={[{key:"name",label:"Client"},{key:"amount",label:"Amount"},{key:"status",label:"Status"}]} rows={[{id:"A01",name:"Acme Studio",amount:420,status:"Paid"},{id:"A02",name:"Northstar",amount:180,status:"Pending"},{id:"A03",name:"Monograph",amount:950,status:"Paid"},{id:"A04",name:"Forma",amount:230,status:"Draft"}]} pageSize={2}/>,
+    "multi-select": <MultiSelect label="Team roles" options={[{value:"design",label:"Design"},{value:"eng",label:"Engineering"},{value:"product",label:"Product"},{value:"ops",label:"Operations"}]} defaultValue={["design"]}/>,
+    "file-dropzone": <FileDropzone accept=".pdf,.txt,image/*" maxBytes={5242880}/>,
+    "notification-center": <NotificationCenter items={notifications} onChange={setNotifications}/>,
+    "stepper": <Stepper steps={[{id:"a",label:"Workspace",detail:"Choose your project"},{id:"b",label:"Invite team",detail:"Set access permissions"},{id:"c",label:"Launch",detail:"Review and publish"}]} step={wizardStep} onStepChange={setWizardStep}/>,
+    "date-range": <DateRange value={range} onChange={setRange}/>,
+    "activity-heatmap": <ActivityHeatmap days={Array.from({length:28},(_,i)=>({date:"2026-12-"+String(i+1).padStart(2,"0"),count:(i*7+i%3)%12}))}/>,
+    "split-pane": <SplitPane left={<div className="space-y-3 text-sm"><b>Project files</b><p>Overview.md</p><p>Components.tsx</p><p>Theme.css</p></div>} right={<div className="text-sm"><b>Preview</b><p className="mt-3 text-slate-300">Resize the panels with the slider.</p></div>}/>,
   };
   const example=examples[slug];
   if (!Object.prototype.hasOwnProperty.call(examples,slug)) return <p role="alert" className="p-5">Component not found.</p>;
