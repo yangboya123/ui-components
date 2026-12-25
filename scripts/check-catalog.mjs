@@ -71,13 +71,17 @@ const signatureItems = topLevelObjects(signatureSource).map((item) => {
 const modernMarker = studioSource.indexOf('const modernRecipes = ');
 const modernEnd = studioSource.indexOf(';\nstudio.recipes.unshift(...modernRecipes)', modernMarker);
 const modernItems = JSON.parse(studioSource.slice(modernMarker + 'const modernRecipes = '.length, modernEnd));
+const studiesMarker=studioSource.indexOf("const interactionStudies = ");
+const studiesStart=studioSource.indexOf("[",studiesMarker);
+const studies=JSON.parse(studioSource.slice(studiesStart,arrayEnd(studioSource,studiesStart)+1));
 const baseNames = new Set(components.map((item) => item.name));
 const studioNames = new Set(studio.recipes.map((item) => item.name));
 const allNames = new Set(baseNames);
 for (const item of studio.recipes) allNames.add(item.name);
 for (const item of signatureItems) allNames.add(item.name);
 for (const item of modernItems) { if (allNames.has(item.name)) throw new Error('Duplicate modern component: '+item.name); allNames.add(item.name); }
-const variants = modernItems.reduce((sum,item)=>sum+item.variants.length,0) + components.reduce((sum, item) => sum + item.variants.length, 0)
+for(const item of studies){if(allNames.has(item.name))throw new Error("Duplicate interaction study: "+item.name);allNames.add(item.name);}
+const variants = studies.reduce((sum,item)=>sum+item.variants.length,0)+modernItems.reduce((sum,item)=>sum+item.variants.length,0) + components.reduce((sum, item) => sum + item.variants.length, 0)
   + studio.recipes.reduce((sum, item) => sum + item.variants.length, 0)
   + signatureItems.reduce((sum, item) => sum + item.variants, 0);
 
@@ -118,11 +122,11 @@ if (embedded.length !== registrySources.length
 
 const duplicateNames = components.map((item) => item.name).filter((name, i, list) => list.indexOf(name) !== i);
 if (duplicateNames.length) throw new Error("Duplicate component family names: " + [...new Set(duplicateNames)].join(", "));
-if (allNames.size !== 1053 || variants !== 2841) {
-  throw new Error(`Catalog count drift: expected 1053 families / 2841 designs, found ${allNames.size} / ${variants}`);
+if (allNames.size !== 1056 || variants !== 2844) {
+  throw new Error(`Catalog count drift: expected 1056 families / 2844 designs, found ${allNames.size} / ${variants}`);
 }
 for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
-  if (!read(path).includes("1,053") || !read(path).includes("2,841")) {
+  if (!read(path).includes("1,056") || !read(path).includes("2,844")) {
     throw new Error(`${path} does not show the current merged catalog counts`);
   }
 }

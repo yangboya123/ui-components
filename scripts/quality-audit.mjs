@@ -22,6 +22,8 @@ const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion
 try{
  await page.goto(base+"/");
  if(await page.locator(".grid-list a").count()!==registry.items.length)throw Error("Root catalog missing entries");
+ await page.frameLocator("#showcase iframe").first().locator("[data-preview-ready]").waitFor();
+ await page.waitForTimeout(350);
  await page.screenshot({path:path.join(out,"homepage.png"),fullPage:true});
  if(mode!=="html"){const photo=await page.screenshot({type:"jpeg",quality:65});console.log("PHOTO_BEGIN:homepage");for(const part of photo.toString("base64").match(/.{1,1600}/g))console.log(part);console.log("PHOTO_END:homepage");}
  // Audit every real React component with axe and capture separate desktop/mobile views.

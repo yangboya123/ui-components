@@ -1,6 +1,6 @@
 # 进阶组件目录
 
-在线目录当前合并 **1,053 个组件系列、2,841 套设计**。本页列出 11 个有代表性的 Studio 系列作为精选入口，不是全库清单。每个系列内的设计方案应在布局、信息组织或交互方式上有区别；颜色作为可调样式提供。
+在线目录当前合并 **1,056 个组件系列、2,844 套设计**。本页列出 11 个有代表性的 Studio 系列作为精选入口，不是全库清单。每个系列内的设计方案应在布局、信息组织或交互方式上有区别；颜色作为可调样式提供。
 
 | 组件系列 | 方案方向 | 主要交互 |
 | --- | --- | --- |
@@ -39,3 +39,9 @@ npx shadcn@latest add yangboya123/ui-components/workflow-run-monitor
 - [shadcn/ui](https://ui.shadcn.com)：组件组合、源码分发与无障碍实践。
 
 这些项目用于设计和交付方式参考。本仓库组件为独立实现，没有复制第三方源码、图片或作品。预览行为是前端原型，不代表真实服务已接通。
+
+## 原创交互研究
+
+- [批量选择操作条](https://yangboya123.github.io/ui-components/gallery.html?component=Contextual%20selection%20bar)：选择、归档、撤销。
+- [章节时间轴](https://yangboya123.github.io/ui-components/gallery.html?component=Chapter%20scrubber)：滑动定位、章节跳转和键盘操作。
+- [内联版本历史](https://yangboya123.github.io/ui-components/gallery.html?component=Inline%20revision%20history)：展开历史、恢复和撤销。

@@ -77,8 +77,8 @@ try {
     studioLoaded: typeof studio !== "undefined",
     studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
-  if (totals.families !== 1053 || totals.variants !== 2841) {
-    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1053 / 2841. Page errors: ${pageErrors.join(" | ")}`);
+  if (totals.families !== 1056 || totals.variants !== 2844) {
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1056 / 2844. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const appSmoke = await page.evaluate(async () => {
@@ -171,6 +171,31 @@ try {
     if (!(await page.locator("#detailCode").textContent()).includes("<style>")) throw new Error(title+" has no HTML source");
     await page.locator("#close").click();
   }
+  for (const name of ["Contextual selection bar","Chapter scrubber","Inline revision history"]) {
+    await page.goto(origin+"/gallery.html?component="+encodeURIComponent(name));
+    const frame=page.frameLocator("#detailPreview");
+    if (name==="Contextual selection bar") {
+      await frame.getByRole("checkbox",{name:/Workshop notes/}).check();
+      await frame.getByRole("button",{name:"Archive",exact:true}).click();
+      await frame.getByText("2 archived",{exact:true}).waitFor();
+      await frame.getByRole("button",{name:"Undo",exact:true}).click();
+      await frame.getByRole("checkbox",{name:/Workshop notes/}).waitFor();
+    } else if(name==="Chapter scrubber"){
+      await frame.getByRole("button",{name:/Decisions/}).click();
+      if(await frame.getByRole("slider").inputValue()!=="130")throw Error("Chapter seek failed");
+      await frame.getByRole("slider").focus();await page.keyboard.press("ArrowRight");
+      if(await frame.getByRole("slider").inputValue()!=="131")throw Error("Chapter keyboard seek failed");
+    } else {
+      await frame.getByText("Version 03",{exact:true}).click();
+      await frame.locator('[data-restore="03"]').click();
+      await frame.getByText("Version 03 active",{exact:true}).waitFor();
+      await frame.getByRole("button",{name:"Undo",exact:true}).click();
+      await frame.getByText("Version 04 active",{exact:true}).waitFor();
+    }
+    if(!(await page.locator("#detailCode").textContent()).includes("<script>"))throw Error("Study missing runnable source: "+name);
+    await page.locator("#close").click();
+  }
+  console.log("Original interaction studies passed.");
   await page.locator("#search").fill("");
   console.log("Modern catalog checks passed: preview entries, React/HTML source modes and install actions.");
   const installPage = await browser.newPage({viewport:{width:390,height:844}});
@@ -193,8 +218,14 @@ try {
   const docsErrors=[];docsPage.on("pageerror",error=>docsErrors.push(error.message));
   await docsPage.goto(origin+"/",{waitUntil:"load"});
   if(await docsPage.locator(".grid-list a").count()!==45)throw Error("Documentation catalog is incomplete");
+  if(await docsPage.locator("#showcase .tile").count()!==12)throw Error("Featured catalog missing entries");
+  await docsPage.locator('[data-filter="Inputs & actions"]').click();
+  if(await docsPage.locator("#showcase .tile").count()!==await docsPage.evaluate(()=>window.UI_LIBRARY.filter(i=>i.group==="Inputs & actions").length))throw Error("Category filter failed");
+  await docsPage.locator('[data-filter="all"]').click();
+  if(await docsPage.locator("#showcase .tile").count()!==45)throw Error("All visual previews missing");
   await docsPage.locator("#menu").click();
   await docsPage.locator("#search").fill("terminal-workbench");
+  if(await docsPage.locator("#showcase .tile").count()!==1)throw Error("Gallery search failed");
   if(await docsPage.locator("#nav .nav-group a").count()!==1)throw Error("Documentation search failed");
   await docsPage.locator("#nav .nav-group a").click();
   await docsPage.frameLocator("#preview").locator("[data-preview-ready='terminal-workbench']").waitFor();
@@ -502,5 +533,5 @@ if (findings.length) {
   console.error(JSON.stringify(findings.slice(0, 50), null, 2));
   process.exitCode = 1;
 } else {
-  console.log("Full preview audit passed: all 2,841 designs rendered and showed a control response or a clear prototype boundary.");
+  console.log("Full preview audit passed: all 2,844 designs rendered and showed a control response or a clear prototype boundary.");
 }

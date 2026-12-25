@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="react-preview.css">
 <style>
 :root{color-scheme:light}body{margin:0;background:#f8f8f5;color:#232723;font:14px/1.5 system-ui,sans-serif}#preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px clamp(14px,4vw,40px);background:#fff;border-bottom:1px solid #e1e3dc}#preview-head strong{font-size:17px;letter-spacing:-.3px}#preview-head nav{display:flex;gap:8px;flex-wrap:wrap}#preview-head a,#preview-head button{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #e1e3dc;border-radius:8px;background:#fff;color:#232723;font:600 12px system-ui;text-decoration:none;cursor:pointer}#preview-head button{background:#e9f0e8;color:#3d684d}#copy-status{padding:0 14px;color:#3d684d;font-size:12px}#root{width:100%;min-width:0;min-height:calc(100dvh - 62px);display:grid;place-items:center}html.embed #preview-head,html.embed #copy-status{display:none}html.embed #root{min-height:100dvh}html.compact,html.compact body{width:100%;height:100%;overflow:hidden}html.compact #root{position:absolute;top:50%;left:50%;min-height:0;transform:translate(-50%,-50%);transform-origin:center center}button:focus-visible,a:focus-visible{outline:2px solid #3d684d;outline-offset:2px}html.embed.surface-dark body{background:transparent}html.embed.surface-light body{background:#eef2f4}
-</style></head><body>
+html.embed.canvas-transparent body{background:transparent!important}html.embed.canvas-transparent #root{background:transparent!important}#root{color:#232723}</style></head><body>
 <header id="preview-head"><strong id="title">React preview</strong><nav><a href="registry.html" id="back">Registry</a><a id="source" href="https://github.com/yangboya123/ui-components">Source</a><button type="button" id="copy">Copy install command</button></nav></header>
 <p id="copy-status" role="status"></p><div id="root"><p style="padding:20px;color:#676d66">Loading component…</p></div>
 <script>
@@ -15,6 +15,7 @@ if(params.get('surface')==='dark')document.documentElement.classList.add('surfac
 let zh=false;try{zh=localStorage.getItem('ui-language')!=='en'}catch{}
 if(zh){document.documentElement.lang='zh-CN';document.getElementById('back').textContent='安装目录';document.getElementById('source').textContent='源码';document.getElementById('copy').textContent='复制安装命令'}
 if(item){document.getElementById('title').textContent=item.title+' · React';document.getElementById('source').href='https://github.com/yangboya123/ui-components/blob/main/'+item.path;document.getElementById('copy').onclick=async()=>{const value='npx shadcn@latest add yangboya123/ui-components/'+item.name;try{await navigator.clipboard.writeText(value);document.getElementById('copy-status').textContent=zh?'已复制':'Copied'}catch{document.getElementById('copy-status').textContent=value}}}else document.getElementById('copy').disabled=true;
+if(params.get('canvas')==='transparent')document.documentElement.classList.add('canvas-transparent');
 if(params.has('compact')){
  const root=document.getElementById('root');let pending=false;
  const minimumWidths={'model-switchboard':440,'signal-explorer':490,'agent-flow':650,'context-deck':420,'bento-workspace':720,'data-grid':640,'split-pane':680,'terminal-workbench':520,'focus-timeline':520,'change-review':520,'table':520};
