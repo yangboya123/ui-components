@@ -6,7 +6,7 @@
 npx shadcn@latest add yangboya123/ui-components/<name>
 ```
 
-交互组件需要客户端渲染；Next.js App Router 中源文件带有 `"use client"`。基础视觉组件不引入第三方运行时依赖，所有组件都接受 `className` 用于覆盖默认样式。
+交互组件需要客户端渲染；Next.js App Router 中源文件带有 `"use client"`。基础视觉组件不引入第三方运行时依赖，支持 `className` 的组件可覆盖默认样式；交互组件的具体输入以其导出类型为准。
 
 | 安装名 | 导出 | 主要 props |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `change-review` | `ChangeReview` | `file`、`before`、`after`、`onDecision`、`className` |
 | `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
 
-所有 45 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
+所有 62 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
 
 查看 [逐组件在线文档](https://yangboya123.github.io/ui-components/library.html)，包含可复制的完整示例与 API 类型。
 
@@ -111,3 +111,25 @@ export function NotificationsSetting() {
 ## Accessibility
 
 Use visible labels for form fields and meaningful button text. The Switch requires an accessible label. Tabs supplies tab, tablist and tabpanel semantics, arrow-key navigation, and roving tab focus. Dialog uses the browser's native modal dialog and Escape behavior. AccordionItem uses native `details/summary`. For icon-only Button instances, pass an `aria-label`.
+
+## 基础组件扩展
+
+| 安装名 | 组件 | 能力 |
+| --- | --- | --- |
+| `dropdown-menu` | 下拉菜单 | Action menu with keyboard navigation, disabled items, outside dismissal and selection callbacks. |
+| `popover` | 弹出浮层 | Non-modal contextual panel with Escape, outside dismissal and return-to-trigger focus. |
+| `sheet` | 侧边抽屉 | Native modal drawer with focus restoration, Escape to close and a close control. |
+| `alert-dialog` | 确认弹窗 | Explicit confirmation with initial cancel focus, native modal behavior and confirm callback. |
+| `collapsible` | 折叠区块 | Native details disclosure with a clear summary and optional initially expanded state. |
+| `toggle-group` | 切换按钮组 | Single- or multiple-selection toggle buttons with aria-pressed state and controlled value. |
+| `input-group` | 组合输入框 | Native text input with prefix, suffix and accessible label; forwards native input props. |
+| `password-input` | 密码输入框 | Native password input with a labelled show/hide control, autocomplete and input props. |
+| `input-otp` | 验证码输入 | One accessible numeric input styled as segmented verification code cells, allowing typing and paste. |
+| `combobox` | 搜索选择框 | Searchable single selection with accessible combobox/listbox semantics and arrow-key selection. |
+| `spinner` | 加载指示器 | Indeterminate loading indicator with accessible status label and reduced-motion support. |
+| `scroll-area` | 滚动区域 | Native keyboard-scrollable region with an accessible name and configurable content height. |
+| `button-group` | 按钮组合 | Connected native action buttons with horizontal or vertical layout and individual disabled states. |
+| `field` | 表单字段 | Accessible label, help text and validation message with forwarded ARIA bindings for a custom control. |
+| `calendar` | 日历 | Month navigation and single-date selection with localized date labels and optional controlled ISO value. |
+| `aspect-ratio` | 固定宽高比 | Responsive content container with an adjustable aspect ratio and native CSS sizing. |
+| `kbd` | 键盘快捷键 | Semantic keyboard key labels with optional compact grouping. |

@@ -132,7 +132,10 @@ try {
 
   await page.locator("#reactTab").click();
   const reactCards = await page.locator("#grid .card").count();
-  if (reactCards !== 9) throw new Error("React filter expected 9 preview-ready components, got "+reactCards);
+  if (reactCards !== 24 || !(await page.locator("#count").textContent()).includes("62")) throw new Error("React filter did not expose all 62 installable components");
+  await page.locator("#search").fill("Password Input");
+  if(await page.locator("#grid .card").count()!==1)throw new Error("New foundation React discovery failed");
+  await page.locator("#search").fill("");
   await page.locator("#allTab").click();
   for (const [title, slug] of [["Change Review Panel","change-review"],["Focus Progress Timeline","focus-timeline"],["AI Presence Orb","orb-presence"],["Bento Workspace","bento-workspace"],["Glass Prompt Composer","glass-prompt"],["Terminal Workbench","terminal-workbench"]]) {
     await page.locator("#search").fill(title);
@@ -200,7 +203,7 @@ try {
   console.log("Modern catalog checks passed: preview entries, React/HTML source modes and install actions.");
   const installPage = await browser.newPage({viewport:{width:390,height:844}});
   await installPage.goto(origin+"/registry.html");
-  if (await installPage.locator(".item").count() !== 45) throw new Error("Installation directory count mismatch");
+  if (await installPage.locator(".item").count() !== 62) throw new Error("Installation directory count mismatch");
   await installPage.locator("#previewOnly").click();
   if (await installPage.locator(".item").count() !== 9) throw new Error("Installation directory preview filter mismatch");
   await installPage.locator("#search").fill("terminal-workbench");
@@ -247,7 +250,7 @@ try {
   await docsPage.locator("#search").fill("Terminal Workbench");
   if(!(await docsPage.locator('#grid iframe[title="Terminal Workbench"]').count()))throw Error("Root catalog search failed");
   await docsPage.goto(origin+"/library.html");
-  if(await docsPage.locator(".grid-list a").count()!==45)throw Error("Documentation catalog is incomplete");
+  if(await docsPage.locator(".grid-list a").count()!==62)throw Error("Documentation catalog is incomplete");
   await docsPage.locator("#menu").click();
   await docsPage.locator("#search").fill("terminal-workbench");
   if(await docsPage.locator("#nav .nav-group a").count()!==1)throw Error("Documentation search failed");
@@ -270,7 +273,7 @@ try {
   await docsPage.locator("#reset").click();
   await docsPage.frameLocator("#preview").getByRole("button",{name:"Save changes"}).waitFor();
   await docsPage.close();
-  console.log("Documentation checks passed: all 45 pages, search, mobile, desktop, real preview and reset.");
+  console.log("Documentation checks passed: all 62 pages, search, mobile, desktop, real preview and reset.");
   const integration=await browser.newPage();
   await integration.goto(origin+"/registry-smoke?integration");
   const search=integration.getByRole("combobox",{name:"Search commands"});
@@ -290,7 +293,7 @@ try {
   const live = await browser.newPage({viewport:{width:390,height:844}});
   const liveErrors=[];
   live.on("pageerror",e=>liveErrors.push(e.message));
-  const slugs=["command-palette","ai-prompt-composer","workflow-run-monitor","button","badge","card","input","textarea","switch","tabs","accordion","progress","alert","dialog","empty-state","skeleton","separator","checkbox","select","radio-group","slider","avatar","breadcrumb","table","pagination","tooltip","toast","orb-presence","bento-workspace","glass-prompt","terminal-workbench","change-review","focus-timeline","data-grid","multi-select","file-dropzone","notification-center","stepper","date-range","activity-heatmap","split-pane","model-switchboard","signal-explorer","agent-flow","context-deck"];
+  const slugs=["command-palette","ai-prompt-composer","workflow-run-monitor","button","badge","card","input","textarea","switch","tabs","accordion","progress","alert","dialog","empty-state","skeleton","separator","checkbox","select","radio-group","slider","avatar","breadcrumb","table","pagination","tooltip","toast","orb-presence","bento-workspace","glass-prompt","terminal-workbench","change-review","focus-timeline","data-grid","multi-select","file-dropzone","notification-center","stepper","date-range","activity-heatmap","split-pane","model-switchboard","signal-explorer","agent-flow","context-deck","dropdown-menu","popover","sheet","alert-dialog","collapsible","toggle-group","input-group","password-input","input-otp","combobox","spinner","scroll-area","button-group","field","calendar","aspect-ratio","kbd"];
   for(const slug of slugs){
     await live.goto(origin+"/react-preview.html?item="+slug,{waitUntil:"load"});
     await live.locator("[data-preview-ready='"+slug+"']").waitFor({state:"visible"});
@@ -358,8 +361,23 @@ try {
   await live.getByRole("button",{name:/Usage metrics/}).click();
   await live.getByText("Most active sessions involve navigation, document review, and saving reusable components.",{exact:true}).waitFor();
   console.log("All four advanced interfaces passed real interaction checks.");
+  await live.goto(origin+"/react-preview.html?item=dropdown-menu");await live.getByRole("button",{name:"Project actions"}).click();await live.keyboard.press("ArrowDown");await live.keyboard.press("Enter");await live.getByRole("status").filter({hasText:"duplicate"}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=popover");await live.getByRole("button",{name:"Display options"}).click();await live.getByRole("dialog",{name:"Preferences"}).waitFor();await live.keyboard.press("Escape");await live.getByRole("dialog",{name:"Preferences"}).waitFor({state:"hidden"});
+  await live.goto(origin+"/react-preview.html?item=sheet");await live.getByRole("button",{name:"Open settings"}).click();await live.getByRole("dialog",{name:"Project settings"}).waitFor();await live.keyboard.press("Escape");await live.getByRole("dialog",{name:"Project settings"}).waitFor({state:"hidden"});
+  await live.goto(origin+"/react-preview.html?item=alert-dialog");await live.getByRole("button",{name:"Remove draft"}).click();await live.getByRole("button",{name:"Remove",exact:true}).click();await live.getByText("Draft removed",{exact:true}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=collapsible");await live.getByText("Advanced settings",{exact:true}).click();await live.getByText("Compact mode",{exact:true}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=toggle-group");await live.getByRole("button",{name:"Italic"}).click();if(await live.getByRole("button",{name:"Italic"}).getAttribute("aria-pressed")!=="true")throw Error("Toggle group failed");
+  await live.goto(origin+"/react-preview.html?item=input-group");await live.getByLabel("Website").fill("example.org");if(await live.getByLabel("Website").inputValue()!=="example.org")throw Error("Input group failed");
+  await live.goto(origin+"/react-preview.html?item=password-input");await live.getByLabel("Password",{exact:true}).fill("test-value");await live.getByRole("button",{name:"Show password"}).click();if(await live.getByLabel("Password",{exact:true}).getAttribute("type")!=="text")throw Error("Password reveal failed");
+  await live.goto(origin+"/react-preview.html?item=input-otp");await live.getByLabel("Verification code").fill("123456");await live.getByText("Code complete",{exact:true}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=combobox");await live.getByRole("combobox").fill("Vue");await live.getByRole("option",{name:"Vue"}).click();await live.getByRole("status").filter({hasText:"vue"}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=button-group");await live.getByRole("button",{name:"Export"}).click();await live.getByRole("status").filter({hasText:"export"}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=field");await live.getByLabel("Email address").fill("invalid");await live.getByRole("alert").waitFor();
+  await live.goto(origin+"/react-preview.html?item=calendar");await live.getByRole("button",{name:"Next month"}).click();await live.getByRole("heading",{name:"January 2027"}).waitFor();await live.getByRole("button",{name:"Friday, January 1, 2027"}).click();await live.getByText("Selected: 2027-01-01",{exact:true}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=scroll-area");await live.getByRole("region",{name:"Project files"}).focus();await live.keyboard.press("End");await live.waitForFunction(()=>document.querySelector('[aria-label="Project files"]')?.scrollTop>0);
+  console.log("Foundation interactive checks passed.");
   await live.close();
-  console.log("All 45 live React previews passed: mobile, desktop and actual component rendering.");
+  console.log("All 62 live React previews passed: mobile, desktop and actual component rendering.");
   const batchSize = 24;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {

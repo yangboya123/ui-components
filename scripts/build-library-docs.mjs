@@ -11,7 +11,15 @@ const groups = {
     "slider",
     "multi-select",
     "file-dropzone",
-    "date-range"
+    "date-range",
+    "toggle-group",
+    "input-group",
+    "password-input",
+    "input-otp",
+    "combobox",
+    "button-group",
+    "field",
+    "calendar"
   ],
   "Feedback": [
     "alert",
@@ -20,7 +28,8 @@ const groups = {
     "skeleton",
     "empty-state",
     "toast",
-    "notification-center"
+    "notification-center",
+    "spinner"
   ],
   "Layout & data": [
     "card",
@@ -30,7 +39,10 @@ const groups = {
     "bento-workspace",
     "data-grid",
     "split-pane",
-    "signal-explorer"
+    "signal-explorer",
+    "scroll-area",
+    "aspect-ratio",
+    "kbd"
   ],
   "Navigation & overlays": [
     "tabs",
@@ -40,7 +52,12 @@ const groups = {
     "pagination",
     "tooltip",
     "command-palette",
-    "stepper"
+    "stepper",
+    "dropdown-menu",
+    "popover",
+    "sheet",
+    "alert-dialog",
+    "collapsible"
   ],
   "AI & motion": [
     "ai-prompt-composer",
@@ -61,6 +78,23 @@ const preview = fs.readFileSync("scripts/react-preview.tsx","utf8");
 const imports = preview.split("\n").filter(line=>line.startsWith("import ") && line.includes("./components/ui/"));
 const states = preview.split("\n").filter(line=>line.includes(" = useState") || line.includes("= useState") || line.includes("=useState"));
 const notes = {
+  "dropdown-menu": "Action menu with keyboard navigation, disabled items, outside dismissal and selection callbacks.",
+  "popover": "Non-modal contextual panel with Escape, outside dismissal and return-to-trigger focus.",
+  "sheet": "Native modal drawer with focus restoration, Escape to close and a close control.",
+  "alert-dialog": "Explicit confirmation with initial cancel focus, native modal behavior and confirm callback.",
+  "collapsible": "Native details disclosure with a clear summary and optional initially expanded state.",
+  "toggle-group": "Single- or multiple-selection toggle buttons with aria-pressed state and controlled value.",
+  "input-group": "Native text input with prefix, suffix and accessible label; forwards native input props.",
+  "password-input": "Native password input with a labelled show/hide control, autocomplete and input props.",
+  "input-otp": "One accessible numeric input styled as segmented verification code cells, allowing typing and paste.",
+  "combobox": "Searchable single selection with accessible combobox/listbox semantics and arrow-key selection.",
+  "spinner": "Indeterminate loading indicator with accessible status label and reduced-motion support.",
+  "scroll-area": "Native keyboard-scrollable region with an accessible name and configurable content height.",
+  "button-group": "Connected native action buttons with horizontal or vertical layout and individual disabled states.",
+  "field": "Accessible label, help text and validation message with forwarded ARIA bindings for a custom control.",
+  "calendar": "Month navigation and single-date selection with localized date labels and optional controlled ISO value.",
+  "aspect-ratio": "Responsive content container with an adjustable aspect ratio and native CSS sizing.",
+  "kbd": "Semantic keyboard key labels with optional compact grouping.",
   "model-switchboard": "Supply model metadata and use value/onValueChange to connect the selected profile to an actual inference provider.",
   "signal-explorer": "Supply numeric series by period. Each bar pair is keyboard-accessible and emits the selected original sample.",
   "agent-flow": "Supply stages and node statuses from your own workflow. selectedId/onSelect integrates the inspector into external state.",

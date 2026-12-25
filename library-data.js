@@ -821,5 +821,311 @@ window.UI_LIBRARY = [
     "api": "export interface ContextSource { id:string; title:string; kind:string; detail:string; excerpt:string; }\n\nexport interface ContextDeckProps { sources:ContextSource[]; included?:string[]; onIncludedChange?: (ids:string[])=>void; onSelect?: (source:ContextSource)=>void; className?:string; }\n\nexport function ContextDeck({sources,included,onIncludedChange,onSelect,className=\"\"}:ContextDeckProps)",
     "note": "Use included/onIncludedChange for controlled selection and onSelect to connect to a source viewer.",
     "dependencies": []
+  },
+  {
+    "name": "dropdown-menu",
+    "type": "registry:ui",
+    "title": "Dropdown Menu",
+    "description": "Action menu with keyboard navigation, disabled items, outside dismissal and selection callbacks.",
+    "files": [
+      {
+        "path": "registry/ui/dropdown-menu.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Navigation & overlays",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { DropdownMenu } from \"@/components/ui/dropdown-menu\";\n\nexport default function Example() {\n  const [action,setAction] = useState(\"\");\n  return (<div className=\"w-full max-w-xs space-y-4\"><DropdownMenu label=\"Project actions\" items={[{id:\"edit\",label:\"Edit name\",shortcut:\"E\"},{id:\"duplicate\",label:\"Duplicate\"},{id:\"archive\",label:\"Archive\",danger:true}]} onSelect={setAction}/><p role=\"status\" className=\"text-sm text-slate-600\">{action||\"Choose an action\"}</p></div>);\n}\n",
+    "source": "\"use client\";\nimport { useState, useRef, useEffect, useId } from \"react\";\nexport interface MenuItem { id: string; label: string; shortcut?: string; disabled?: boolean; danger?: boolean }\nexport interface DropdownMenuProps { label: string; items: MenuItem[]; onSelect?: (id: string) => void }\nexport function DropdownMenu({label, items, onSelect}: DropdownMenuProps) {\n  const [open,setOpen]=useState(false);\n  const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),menu=useRef<HTMLDivElement>(null);\n  const id=useId();\n  const buttons=()=>Array.from(menu.current?.querySelectorAll<HTMLButtonElement>(\"button:not(:disabled)\")??[]);\n  function close(restore=false){setOpen(false);if(restore)trigger.current?.focus()}\n  useEffect(()=>{if(!open)return;buttons()[0]?.focus();const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false)};document.addEventListener(\"pointerdown\",outside);return()=>document.removeEventListener(\"pointerdown\",outside)},[open]);\n  return <div ref={root} className=\"relative inline-block text-left\" onBlur={e=>{if(open&&!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(false)}}>\n    <button ref={trigger} type=\"button\" aria-haspopup=\"menu\" aria-expanded={open} aria-controls={open?id:undefined} onClick={()=>setOpen(v=>!v)} onKeyDown={e=>{if(e.key===\"ArrowDown\"){e.preventDefault();setOpen(true);if(open)buttons()[0]?.focus()}}} className=\"inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-indigo-600\">{label}<span aria-hidden=\"true\">⌄</span></button>\n    {open&&<div id={id} ref={menu} role=\"menu\" aria-label={label} className=\"absolute z-20 mt-1 min-w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg\" onKeyDown={e=>{const list=buttons(),i=list.indexOf(document.activeElement as HTMLButtonElement);if(e.key===\"Escape\"){e.preventDefault();close(true)}else if([\"ArrowDown\",\"ArrowUp\",\"Home\",\"End\"].includes(e.key)&&list.length){e.preventDefault();const next=e.key===\"Home\"?0:e.key===\"End\"?list.length-1:(i+(e.key===\"ArrowDown\"?1:-1)+list.length)%list.length;list[next]?.focus()}}}>\n      {items.map(item=><button key={item.id} type=\"button\" role=\"menuitem\" tabIndex={-1} disabled={item.disabled} onClick={()=>{close(true);onSelect?.(item.id)}} className={\"flex w-full items-center justify-between gap-4 rounded-md px-3 py-2 text-left text-sm focus:bg-indigo-50 focus:outline-none disabled:opacity-50 \"+(item.danger?\"text-red-700\":\"text-slate-800\")}>{item.label}{item.shortcut&&<kbd className=\"text-xs text-slate-500\">{item.shortcut}</kbd>}</button>)}\n    </div>}\n  </div>;\n}\n",
+    "api": "export interface MenuItem { id: string; label: string; shortcut?: string; disabled?: boolean; danger?: boolean }\n\nexport interface DropdownMenuProps { label: string; items: MenuItem[]; onSelect?: (id: string) => void }\n\nexport function DropdownMenu({label, items, onSelect}: DropdownMenuProps)",
+    "note": "Action menu with keyboard navigation, disabled items, outside dismissal and selection callbacks.",
+    "dependencies": []
+  },
+  {
+    "name": "popover",
+    "type": "registry:ui",
+    "title": "Popover",
+    "description": "Non-modal contextual panel with Escape, outside dismissal and return-to-trigger focus.",
+    "files": [
+      {
+        "path": "registry/ui/popover.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Navigation & overlays",
+    "usage": "\"use client\";\nimport { Popover } from \"@/components/ui/popover\";\n\nexport default function Example() {\n  return (<div className=\"min-h-64 w-full max-w-xs\"><Popover label=\"Display options\" title=\"Preferences\"><label className=\"flex items-center gap-3 text-sm\"><input type=\"checkbox\" defaultChecked/> Show compact rows</label><label className=\"mt-3 flex items-center gap-3 text-sm\"><input type=\"checkbox\"/> Show archived items</label></Popover></div>);\n}\n",
+    "source": "\"use client\";\nimport { useState, useRef, useEffect, useId, type ReactNode } from \"react\";\nexport interface PopoverProps { label: string; title: string; children: ReactNode }\nexport function Popover({label,title,children}:PopoverProps){\n const [open,setOpen]=useState(false), root=useRef<HTMLDivElement>(null), trigger=useRef<HTMLButtonElement>(null), panel=useRef<HTMLDivElement>(null);const id=useId();\n const close=(restore=false)=>{setOpen(false);if(restore)trigger.current?.focus()};\n useEffect(()=>{if(!open)return;panel.current?.focus();const handler=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false)};document.addEventListener(\"pointerdown\",handler);return()=>document.removeEventListener(\"pointerdown\",handler)},[open]);\n return <div ref={root} className=\"relative w-full max-w-xs text-left\" onKeyDown={e=>{if(e.key===\"Escape\"&&open){e.stopPropagation();close(true)}}} onBlur={e=>{if(open&&!e.currentTarget.contains(e.relatedTarget as Node|null))close()}}>\n  <button ref={trigger} type=\"button\" aria-haspopup=\"dialog\" aria-expanded={open} aria-controls={open?id:undefined} onClick={()=>setOpen(v=>!v)} className=\"rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-indigo-600\">{label}</button>\n  {open&&<div ref={panel} tabIndex={-1} id={id} role=\"dialog\" aria-label={title} className=\"absolute left-0 z-20 mt-2 w-full rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-lg focus:outline-2 focus:outline-indigo-600\"><div className=\"mb-3 flex items-center justify-between gap-2\"><h3 className=\"font-semibold\">{title}</h3><button type=\"button\" aria-label=\"Close popover\" onClick={()=>close(true)} className=\"rounded px-2 py-1 text-slate-600 hover:bg-slate-100\">×</button></div>{children}</div>}\n </div>\n}\n",
+    "api": "export interface PopoverProps { label: string; title: string; children: ReactNode }\n\nexport function Popover({label,title,children}:PopoverProps)",
+    "note": "Non-modal contextual panel with Escape, outside dismissal and return-to-trigger focus.",
+    "dependencies": []
+  },
+  {
+    "name": "sheet",
+    "type": "registry:ui",
+    "title": "Sheet",
+    "description": "Native modal drawer with focus restoration, Escape to close and a close control.",
+    "files": [
+      {
+        "path": "registry/ui/sheet.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Navigation & overlays",
+    "usage": "\"use client\";\nimport { Sheet } from \"@/components/ui/sheet\";\n\nexport default function Example() {\n  return (<Sheet label=\"Open settings\" title=\"Project settings\"><div className=\"space-y-3 text-sm\"><label className=\"block\">Project name<input className=\"mt-1 w-full rounded-md border border-slate-300 p-2\" defaultValue=\"Atlas\"/></label><label className=\"flex items-center gap-2\"><input type=\"checkbox\" defaultChecked/> Email updates</label></div></Sheet>);\n}\n",
+    "source": "\"use client\";\nimport {useRef,useId,type ReactNode} from \"react\";\nexport interface SheetProps { label:string; title:string; children:ReactNode; side?:\"left\"|\"right\"; onOpenChange?:(open:boolean)=>void }\nexport function Sheet({label,title,children,side=\"right\",onOpenChange}:SheetProps){\n const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null);const id=useId();\n return <><button ref={trigger} type=\"button\" onClick={()=>{dialog.current?.showModal();onOpenChange?.(true)}} className=\"rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-indigo-600\">{label}</button>\n <dialog ref={dialog} aria-labelledby={id} onClose={()=>{onOpenChange?.(false);trigger.current?.focus()}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()}}} className={\"fixed top-0 bottom-0 m-0 h-dvh max-h-none w-[min(23rem,92vw)] max-w-none border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl backdrop:bg-slate-950/50 \"+(side===\"left\"?\"left-0\":\"left-auto right-0\")}>\n <header className=\"mb-5 flex items-center justify-between gap-3\"><h2 id={id} className=\"text-lg font-semibold\">{title}</h2><button type=\"button\" aria-label=\"Close sheet\" onClick={()=>dialog.current?.close()} className=\"rounded-md border border-slate-200 px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-indigo-600\">Close</button></header>{children}</dialog></>\n}\n",
+    "api": "export interface SheetProps { label:string; title:string; children:ReactNode; side?:\"left\"|\"right\"; onOpenChange?:(open:boolean)=>void }\n\nexport function Sheet({label,title,children,side=\"right\",onOpenChange}:SheetProps)",
+    "note": "Native modal drawer with focus restoration, Escape to close and a close control.",
+    "dependencies": []
+  },
+  {
+    "name": "alert-dialog",
+    "type": "registry:ui",
+    "title": "Alert Dialog",
+    "description": "Explicit confirmation with initial cancel focus, native modal behavior and confirm callback.",
+    "files": [
+      {
+        "path": "registry/ui/alert-dialog.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Navigation & overlays",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { AlertDialog } from \"@/components/ui/alert-dialog\";\n\nexport default function Example() {\n  const [removed,setRemoved] = useState(false);\n  return (<div className=\"space-y-3 text-center\"><AlertDialog triggerLabel=\"Remove draft\" title=\"Remove this draft?\" description=\"This example removes the draft from its local state.\" confirmLabel=\"Remove\" onConfirm={()=>setRemoved(true)}/><p role=\"status\" className=\"text-sm text-slate-600\">{removed?\"Draft removed\":\"Draft is available\"}</p></div>);\n}\n",
+    "source": "\"use client\";\nimport {useRef,useId} from \"react\";\nexport interface AlertDialogProps { triggerLabel:string; title:string; description:string; confirmLabel?:string; cancelLabel?:string; onConfirm:()=>void }\nexport function AlertDialog({triggerLabel,title,description,confirmLabel=\"Confirm\",cancelLabel=\"Cancel\",onConfirm}:AlertDialogProps){\n const modal=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),cancel=useRef<HTMLButtonElement>(null);const id=useId();\n return <><button ref={trigger} type=\"button\" onClick={()=>{modal.current?.showModal();cancel.current?.focus()}} className=\"rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 focus-visible:outline-2 focus-visible:outline-red-600\">{triggerLabel}</button><dialog ref={modal} role=\"alertdialog\" aria-labelledby={id} aria-describedby={id+\"-description\"} onClose={()=>trigger.current?.focus()} className=\"m-auto max-w-[calc(100%-2rem)] rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/50 sm:max-w-sm\"><h2 id={id} className=\"text-lg font-semibold\">{title}</h2><p id={id+\"-description\"} className=\"mt-2 text-sm text-slate-600\">{description}</p><div className=\"mt-5 flex flex-wrap justify-end gap-2\"><button ref={cancel} type=\"button\" onClick={()=>modal.current?.close()} className=\"rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-indigo-600\">{cancelLabel}</button><button type=\"button\" onClick={()=>{modal.current?.close();onConfirm()}} className=\"rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-red-600\">{confirmLabel}</button></div></dialog></>\n}\n",
+    "api": "export interface AlertDialogProps { triggerLabel:string; title:string; description:string; confirmLabel?:string; cancelLabel?:string; onConfirm:()=>void }\n\nexport function AlertDialog({triggerLabel,title,description,confirmLabel=\"Confirm\",cancelLabel=\"Cancel\",onConfirm}:AlertDialogProps)",
+    "note": "Explicit confirmation with initial cancel focus, native modal behavior and confirm callback.",
+    "dependencies": []
+  },
+  {
+    "name": "collapsible",
+    "type": "registry:ui",
+    "title": "Collapsible",
+    "description": "Native details disclosure with a clear summary and optional initially expanded state.",
+    "files": [
+      {
+        "path": "registry/ui/collapsible.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Navigation & overlays",
+    "usage": "\"use client\";\nimport { Collapsible } from \"@/components/ui/collapsible\";\n\nexport default function Example() {\n  return (<div className=\"w-full max-w-sm\"><Collapsible title=\"Advanced settings\"><p>Configure the refresh interval and display density.</p><label className=\"mt-3 block\"><input type=\"checkbox\"/> Compact mode</label></Collapsible></div>);\n}\n",
+    "source": "import type { ReactNode } from \"react\";\nexport interface CollapsibleProps { title:string; children:ReactNode; defaultOpen?:boolean; className?:string }\nexport function Collapsible({title,children,defaultOpen=false,className=\"\"}:CollapsibleProps){\n return <details open={defaultOpen||undefined} className={\"group w-full rounded-lg border border-slate-200 bg-white text-slate-900 \"+className}><summary className=\"flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-indigo-600 [&::-webkit-details-marker]:hidden\">{title}<span aria-hidden=\"true\" className=\"transition-transform group-open:rotate-180 motion-reduce:transition-none\">⌄</span></summary><div className=\"border-t border-slate-200 px-4 py-3 text-sm text-slate-700\">{children}</div></details>\n}\n",
+    "api": "export interface CollapsibleProps { title:string; children:ReactNode; defaultOpen?:boolean; className?:string }\n\nexport function Collapsible({title,children,defaultOpen=false,className=\"\"}:CollapsibleProps)",
+    "note": "Native details disclosure with a clear summary and optional initially expanded state.",
+    "dependencies": []
+  },
+  {
+    "name": "toggle-group",
+    "type": "registry:ui",
+    "title": "Toggle Group",
+    "description": "Single- or multiple-selection toggle buttons with aria-pressed state and controlled value.",
+    "files": [
+      {
+        "path": "registry/ui/toggle-group.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { ToggleGroup } from \"@/components/ui/toggle-group\";\n\nexport default function Example() {\n  const [formats,setFormats] = useState<string[]>([\"bold\"]);\n  return (<div className=\"space-y-3 text-center\"><ToggleGroup label=\"Text formatting\" multiple options={[{value:\"bold\",label:\"Bold\"},{value:\"italic\",label:\"Italic\"},{value:\"underline\",label:\"Underline\"}]} defaultValue={[\"bold\"]} onValueChange={setFormats}/><p role=\"status\" className=\"text-sm text-slate-600\">{formats.join(\", \")||\"None\"}</p></div>);\n}\n",
+    "source": "\"use client\";\nimport { useState } from \"react\";\nexport interface ToggleOption { value:string; label:string; disabled?:boolean }\nexport interface ToggleGroupProps { label:string; options:ToggleOption[]; value?:string[]; defaultValue?:string[]; multiple?:boolean; onValueChange?:(value:string[])=>void }\nexport function ToggleGroup({label,options,value,defaultValue=[],multiple=false,onValueChange}:ToggleGroupProps){\n const [local,setLocal]=useState(defaultValue),current=value??local;\n function change(v:string){const selected=current.includes(v),next=multiple?(selected?current.filter(x=>x!==v):[...current,v]):selected?[]:[v];if(value===undefined)setLocal(next);onValueChange?.(next)}\n return <div role=\"group\" aria-label={label} className=\"inline-flex max-w-full flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1\">{options.map(option=><button key={option.value} type=\"button\" aria-pressed={current.includes(option.value)} disabled={option.disabled} onClick={()=>change(option.value)} className={\"rounded-md px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:opacity-50 \"+(current.includes(option.value)?\"bg-white text-indigo-700 shadow-sm\":\"text-slate-700 hover:bg-white/70\")}>{option.label}</button>)}</div>\n}\n",
+    "api": "export interface ToggleOption { value:string; label:string; disabled?:boolean }\n\nexport interface ToggleGroupProps { label:string; options:ToggleOption[]; value?:string[]; defaultValue?:string[]; multiple?:boolean; onValueChange?:(value:string[])=>void }\n\nexport function ToggleGroup({label,options,value,defaultValue=[],multiple=false,onValueChange}:ToggleGroupProps)",
+    "note": "Single- or multiple-selection toggle buttons with aria-pressed state and controlled value.",
+    "dependencies": []
+  },
+  {
+    "name": "input-group",
+    "type": "registry:ui",
+    "title": "Input Group",
+    "description": "Native text input with prefix, suffix and accessible label; forwards native input props.",
+    "files": [
+      {
+        "path": "registry/ui/input-group.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { InputGroup } from \"@/components/ui/input-group\";\n\nexport default function Example() {\n  return (<div className=\"w-full max-w-sm space-y-4\"><InputGroup label=\"Website\" leading=\"https://\" placeholder=\"example.com\"/><InputGroup label=\"Budget\" leading=\"$\" trailing=\"USD\" type=\"number\" min={0} defaultValue={120}/></div>);\n}\n",
+    "source": "import { useId, type InputHTMLAttributes, type ReactNode } from \"react\";\nexport interface InputGroupProps extends InputHTMLAttributes<HTMLInputElement> { label:string; leading?:ReactNode; trailing?:ReactNode }\nexport function InputGroup({label,leading,trailing,id,className=\"\",...props}:InputGroupProps){\n const generated=useId(),inputId=id??generated;\n return <div className=\"w-full space-y-1.5\"><label htmlFor={inputId} className=\"block text-sm font-medium text-slate-900\">{label}</label><div className=\"flex min-w-0 items-center rounded-lg border border-slate-300 bg-white text-slate-900 focus-within:border-indigo-600 focus-within:ring-2 focus-within:ring-indigo-100\">{leading&&<span aria-hidden=\"true\" className=\"shrink-0 border-r border-slate-200 px-3 py-2 text-sm text-slate-600\">{leading}</span>}<input {...props} id={inputId} className={\"min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-slate-500 disabled:opacity-60 \"+className}/>{trailing&&<span aria-hidden=\"true\" className=\"shrink-0 border-l border-slate-200 px-3 py-2 text-sm text-slate-600\">{trailing}</span>}</div></div>\n}\n",
+    "api": "export interface InputGroupProps extends InputHTMLAttributes<HTMLInputElement> { label:string; leading?:ReactNode; trailing?:ReactNode }\n\nexport function InputGroup({label,leading,trailing,id,className=\"\",...props}:InputGroupProps)",
+    "note": "Native text input with prefix, suffix and accessible label; forwards native input props.",
+    "dependencies": []
+  },
+  {
+    "name": "password-input",
+    "type": "registry:ui",
+    "title": "Password Input",
+    "description": "Native password input with a labelled show/hide control, autocomplete and input props.",
+    "files": [
+      {
+        "path": "registry/ui/password-input.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { PasswordInput } from \"@/components/ui/password-input\";\n\nexport default function Example() {\n  return (<div className=\"w-full max-w-sm\"><PasswordInput label=\"Password\" placeholder=\"Enter password\" autoComplete=\"new-password\"/></div>);\n}\n",
+    "source": "\"use client\";\nimport {useState,useId,type InputHTMLAttributes} from \"react\";\nexport interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>,\"type\"> { label:string }\nexport function PasswordInput({label,id,className=\"\",autoComplete=\"current-password\",...props}:PasswordInputProps){\n const [visible,setVisible]=useState(false),generated=useId(),inputId=id??generated;\n return <div className=\"w-full space-y-1.5\"><label htmlFor={inputId} className=\"block text-sm font-medium text-slate-900\">{label}</label><div className=\"flex min-w-0 rounded-lg border border-slate-300 bg-white focus-within:border-indigo-600 focus-within:ring-2 focus-within:ring-indigo-100\"><input {...props} id={inputId} autoComplete={autoComplete} type={visible?\"text\":\"password\"} className={\"min-w-0 flex-1 rounded-l-lg px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-500 \"+className}/><button type=\"button\" aria-controls={inputId} aria-label={visible?\"Hide password\":\"Show password\"} onClick={()=>setVisible(v=>!v)} className=\"shrink-0 rounded-r-lg border-l border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-indigo-600\">{visible?\"Hide\":\"Show\"}</button></div></div>\n}\n",
+    "api": "export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>,\"type\"> { label:string }\n\nexport function PasswordInput({label,id,className=\"\",autoComplete=\"current-password\",...props}:PasswordInputProps)",
+    "note": "Native password input with a labelled show/hide control, autocomplete and input props.",
+    "dependencies": []
+  },
+  {
+    "name": "input-otp",
+    "type": "registry:ui",
+    "title": "Input OTP",
+    "description": "One accessible numeric input styled as segmented verification code cells, allowing typing and paste.",
+    "files": [
+      {
+        "path": "registry/ui/input-otp.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { InputOTP } from \"@/components/ui/input-otp\";\n\nexport default function Example() {\n  const [otp,setOtp] = useState(\"\");\n  return (<div className=\"w-full max-w-sm space-y-3\"><InputOTP label=\"Verification code\" onValueChange={setOtp}/><p role=\"status\" className=\"text-sm text-slate-600\">{otp.length===6?\"Code complete\":otp.length+\" of 6 digits\"}</p></div>);\n}\n",
+    "source": "\"use client\";\nimport {useId,useState} from \"react\";\nexport interface InputOTPProps { label:string; length?:number; value?:string; defaultValue?:string; onValueChange?:(value:string)=>void; disabled?:boolean }\nexport function InputOTP({label,length=6,value,defaultValue=\"\",onValueChange,disabled}:InputOTPProps){\n const [local,setLocal]=useState(defaultValue),id=useId(),size=Math.max(1,Math.min(8,Math.trunc(length)||6)),current=(value??local).replace(/\\D/g,\"\").slice(0,size);\n function update(raw:string){const next=raw.replace(/\\D/g,\"\").slice(0,size);if(value===undefined)setLocal(next);onValueChange?.(next)}\n return <div className=\"w-full max-w-sm space-y-2\"><label htmlFor={id} className=\"block text-sm font-medium text-slate-900\">{label}</label><div className=\"relative flex gap-1 rounded-lg focus-within:ring-2 focus-within:ring-indigo-600\"><input id={id} type=\"text\" inputMode=\"numeric\" autoComplete=\"one-time-code\" pattern=\"[0-9]*\" maxLength={size} value={current} onChange={e=>update(e.target.value)} disabled={disabled} className=\"absolute inset-0 z-10 h-full w-full cursor-text opacity-0\"/>{Array.from({length:size},(_,i)=><span key={i} aria-hidden=\"true\" className={\"grid min-w-0 flex-1 place-items-center rounded-md border bg-white py-3 font-mono text-lg font-semibold text-slate-900 \"+(i===current.length?\"border-indigo-600\":\"border-slate-300\")}>{current[i]??\"–\"}</span>)}</div><p className=\"text-xs text-slate-600\">Enter {size} digits.</p></div>\n}\n",
+    "api": "export interface InputOTPProps { label:string; length?:number; value?:string; defaultValue?:string; onValueChange?:(value:string)=>void; disabled?:boolean }\n\nexport function InputOTP({label,length=6,value,defaultValue=\"\",onValueChange,disabled}:InputOTPProps)",
+    "note": "One accessible numeric input styled as segmented verification code cells, allowing typing and paste.",
+    "dependencies": []
+  },
+  {
+    "name": "combobox",
+    "type": "registry:ui",
+    "title": "Combobox",
+    "description": "Searchable single selection with accessible combobox/listbox semantics and arrow-key selection.",
+    "files": [
+      {
+        "path": "registry/ui/combobox.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { Combobox } from \"@/components/ui/combobox\";\n\nexport default function Example() {\n  const [framework,setFramework] = useState(\"\");\n  return (<div className=\"min-h-56 w-full max-w-sm space-y-3\"><Combobox label=\"Choose framework\" options={[{value:\"react\",label:\"React\"},{value:\"vue\",label:\"Vue\"},{value:\"svelte\",label:\"Svelte\"},{value:\"solid\",label:\"Solid\"}]} onValueChange={setFramework}/><p role=\"status\" className=\"text-sm text-slate-600\">{framework||\"No selection\"}</p></div>);\n}\n",
+    "source": "\"use client\";\nimport {useId,useState,useRef,useEffect} from \"react\";\nexport interface ComboboxOption { value:string; label:string; disabled?:boolean }\nexport interface ComboboxProps { label:string; options:ComboboxOption[]; value?:string; defaultValue?:string; onValueChange?:(value:string)=>void }\nexport function Combobox({label,options,value,defaultValue=\"\",onValueChange}:ComboboxProps){\n const [local,setLocal]=useState(defaultValue),[query,setQuery]=useState(\"\"),[open,setOpen]=useState(false),[active,setActive]=useState(0);const root=useRef<HTMLDivElement>(null),id=useId(),current=value??local,selected=options.find(o=>o.value===current);\n const list=open?options.filter(o=>o.label.toLowerCase().includes(query.toLowerCase())):[],enabled=list.filter(o=>!o.disabled),chosen=enabled[active];\n const choose=(o:ComboboxOption)=>{if(value===undefined)setLocal(o.value);onValueChange?.(o.value);setOpen(false);setQuery(\"\");setActive(0)};\n useEffect(()=>{if(!open)return;const close=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false)};document.addEventListener(\"pointerdown\",close);return()=>document.removeEventListener(\"pointerdown\",close)},[open]);\n return <div ref={root} className=\"relative w-full max-w-sm space-y-1.5\" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(false)}}><label htmlFor={id} className=\"text-sm font-medium text-slate-900\">{label}</label><input id={id} role=\"combobox\" aria-autocomplete=\"list\" aria-expanded={open} aria-controls={id+\"-list\"} aria-activedescendant={open&&chosen?id+\"-\"+list.indexOf(chosen):undefined} placeholder=\"Search options…\" value={open?query:selected?.label??\"\"} onFocus={()=>{setQuery(\"\");setActive(0);setOpen(true)}} onChange={e=>{setQuery(e.target.value);setActive(0);setOpen(true)}} onKeyDown={e=>{if(e.key===\"Escape\"){setOpen(false);e.preventDefault()}else if(e.key===\"ArrowDown\"||e.key===\"ArrowUp\"){e.preventDefault();if(!open){setQuery(\"\");setOpen(true);setActive(0)}else if(enabled.length)setActive(i=>(i+(e.key===\"ArrowDown\"?1:-1)+enabled.length)%enabled.length)}else if(e.key===\"Enter\"&&open&&chosen){e.preventDefault();choose(chosen)}}} className=\"w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-2 focus:outline-indigo-600\"/><div id={id+\"-list\"} role=\"listbox\" aria-label={label+\" options\"} hidden={!open} className=\"absolute z-20 max-h-48 w-full overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg\">{list.map((o,i)=><div key={o.value} id={id+\"-\"+i} role=\"option\" aria-selected={o.value===current} aria-disabled={o.disabled||undefined} onPointerDown={e=>e.preventDefault()} onClick={()=>!o.disabled&&choose(o)} className={\"rounded px-3 py-2 text-sm \"+(o.disabled?\"text-slate-400\":chosen?.value===o.value?\"cursor-pointer bg-indigo-50 text-indigo-800\":\"cursor-pointer text-slate-800 hover:bg-slate-100\")}>{o.label}{o.value===current&&<span aria-hidden=\"true\" className=\"float-right\">✓</span>}</div>)}{!list.length&&<p className=\"px-3 py-2 text-sm text-slate-600\" role=\"status\">No matches</p>}</div></div>\n}\n",
+    "api": "export interface ComboboxOption { value:string; label:string; disabled?:boolean }\n\nexport interface ComboboxProps { label:string; options:ComboboxOption[]; value?:string; defaultValue?:string; onValueChange?:(value:string)=>void }\n\nexport function Combobox({label,options,value,defaultValue=\"\",onValueChange}:ComboboxProps)",
+    "note": "Searchable single selection with accessible combobox/listbox semantics and arrow-key selection.",
+    "dependencies": []
+  },
+  {
+    "name": "spinner",
+    "type": "registry:ui",
+    "title": "Spinner",
+    "description": "Indeterminate loading indicator with accessible status label and reduced-motion support.",
+    "files": [
+      {
+        "path": "registry/ui/spinner.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Feedback",
+    "usage": "\"use client\";\nimport { Spinner } from \"@/components/ui/spinner\";\n\nexport default function Example() {\n  return (<div className=\"flex flex-wrap items-center justify-center gap-5\"><Spinner size=\"sm\" label=\"Saving\"/><Spinner label=\"Loading\"/><Spinner size=\"lg\" label=\"Syncing\"/></div>);\n}\n",
+    "source": "export interface SpinnerProps { label?:string; size?:\"sm\"|\"md\"|\"lg\"; className?:string }\nexport function Spinner({label=\"Loading\",size=\"md\",className=\"\"}:SpinnerProps){\n const sizeClass={sm:\"size-4\",md:\"size-6\",lg:\"size-9\"}[size];\n return <span role=\"status\" className={\"inline-flex items-center gap-2 text-sm text-slate-700 \"+className}><span aria-hidden=\"true\" className={sizeClass+\" shrink-0 animate-spin rounded-full border-2 border-slate-300 border-t-indigo-700 motion-reduce:animate-none\"}/><span>{label}</span></span>\n}\n",
+    "api": "export interface SpinnerProps { label?:string; size?:\"sm\"|\"md\"|\"lg\"; className?:string }\n\nexport function Spinner({label=\"Loading\",size=\"md\",className=\"\"}:SpinnerProps)",
+    "note": "Indeterminate loading indicator with accessible status label and reduced-motion support.",
+    "dependencies": []
+  },
+  {
+    "name": "scroll-area",
+    "type": "registry:ui",
+    "title": "Scroll Area",
+    "description": "Native keyboard-scrollable region with an accessible name and configurable content height.",
+    "files": [
+      {
+        "path": "registry/ui/scroll-area.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Layout & data",
+    "usage": "\"use client\";\nimport { ScrollArea } from \"@/components/ui/scroll-area\";\n\nexport default function Example() {\n  return (<div className=\"w-full max-w-xs\"><ScrollArea label=\"Project files\" height={168}>{Array.from({length:12},(_,i)=><div key={i} className=\"border-b border-slate-100 px-4 py-2 text-sm text-slate-800\">Project file {String(i+1).padStart(2,\"0\")}.pdf</div>)}</ScrollArea></div>);\n}\n",
+    "source": "import type { CSSProperties, ReactNode } from \"react\";\nexport interface ScrollAreaProps { label:string; children:ReactNode; height?:number|string; className?:string; style?:CSSProperties }\nexport function ScrollArea({label,children,height=200,className=\"\",style}:ScrollAreaProps){\n return <div tabIndex={0} role=\"region\" aria-label={label} style={{maxHeight:height,...style}} className={\"w-full overflow-auto overscroll-contain rounded-lg border border-slate-300 bg-white focus-visible:outline-2 focus-visible:outline-indigo-600 [scrollbar-color:#94a3b8_transparent] [scrollbar-width:thin] \"+className}>{children}</div>\n}\n",
+    "api": "export interface ScrollAreaProps { label:string; children:ReactNode; height?:number|string; className?:string; style?:CSSProperties }\n\nexport function ScrollArea({label,children,height=200,className=\"\",style}:ScrollAreaProps)",
+    "note": "Native keyboard-scrollable region with an accessible name and configurable content height.",
+    "dependencies": []
+  },
+  {
+    "name": "button-group",
+    "type": "registry:ui",
+    "title": "Button Group",
+    "description": "Connected native action buttons with horizontal or vertical layout and individual disabled states.",
+    "files": [
+      {
+        "path": "registry/ui/button-group.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\nexport default function Example() {\n  const [documentAction,setDocumentAction] = useState(\"\");\n  return (<div className=\"space-y-3 text-center\"><ButtonGroup label=\"Document actions\" items={[{id:\"copy\",label:\"Copy\"},{id:\"share\",label:\"Share\"},{id:\"export\",label:\"Export\"}]} onAction={setDocumentAction}/><p role=\"status\" className=\"text-sm text-slate-600\">{documentAction||\"Select an action\"}</p></div>);\n}\n",
+    "source": "\"use client\";\nimport type { ReactNode } from \"react\";\nexport interface ButtonGroupItem { id:string; label:ReactNode; disabled?:boolean }\nexport interface ButtonGroupProps { label:string; items:ButtonGroupItem[]; orientation?:\"horizontal\"|\"vertical\"; onAction?:(id:string)=>void }\nexport function ButtonGroup({label,items,orientation=\"horizontal\",onAction}:ButtonGroupProps){\n const vertical=orientation===\"vertical\";\n return <div role=\"group\" aria-label={label} className={\"inline-flex max-w-full rounded-lg border border-slate-300 bg-white \"+(vertical?\"flex-col divide-y\":\"flex-wrap divide-x\")+\" divide-slate-300\"}>{items.map(item=><button key={item.id} type=\"button\" disabled={item.disabled} onClick={()=>onAction?.(item.id)} className=\"relative min-w-0 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:opacity-50\">{item.label}</button>)}</div>\n}\n",
+    "api": "export interface ButtonGroupItem { id:string; label:ReactNode; disabled?:boolean }\n\nexport interface ButtonGroupProps { label:string; items:ButtonGroupItem[]; orientation?:\"horizontal\"|\"vertical\"; onAction?:(id:string)=>void }\n\nexport function ButtonGroup({label,items,orientation=\"horizontal\",onAction}:ButtonGroupProps)",
+    "note": "Connected native action buttons with horizontal or vertical layout and individual disabled states.",
+    "dependencies": []
+  },
+  {
+    "name": "field",
+    "type": "registry:ui",
+    "title": "Field",
+    "description": "Accessible label, help text and validation message with forwarded ARIA bindings for a custom control.",
+    "files": [
+      {
+        "path": "registry/ui/field.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { useState } from \"react\";\nimport { Field } from \"@/components/ui/field\";\n\nexport default function Example() {\n  const [email,setEmail] = useState(\"\");\n  return (<div className=\"w-full max-w-sm\"><Field label=\"Email address\" description=\"Used for account notifications.\" error={email&&!email.includes(\"@\")?\"Enter a valid email address.\":undefined} required>{props=><input {...props} type=\"email\" value={email} onChange={e=>setEmail(e.target.value)} className=\"w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 aria-[invalid=true]:border-red-700 focus-visible:outline-2 focus-visible:outline-indigo-600\" placeholder=\"name@example.com\"/>}</Field></div>);\n}\n",
+    "source": "import {useId,type ReactNode} from \"react\";\nexport interface FieldControlProps { id:string; \"aria-describedby\"?:string; \"aria-invalid\"?:true; required?:boolean }\nexport interface FieldProps { label:string; description?:string; error?:string; required?:boolean; children:(props:FieldControlProps)=>ReactNode }\nexport function Field({label,description,error,required,children}:FieldProps){\n const id=useId(),descId=id+\"-description\",errorId=id+\"-error\",describedBy=[description?descId:null,error?errorId:null].filter(Boolean).join(\" \")||undefined;\n return <div className=\"w-full space-y-1.5\"><label htmlFor={id} className=\"block text-sm font-medium text-slate-900\">{label}{required&&<span aria-hidden=\"true\" className=\"ml-1 text-red-700\">*</span>}</label>{description&&<p id={descId} className=\"text-xs text-slate-600\">{description}</p>}{children({id,\"aria-describedby\":describedBy,\"aria-invalid\":error?true:undefined,required})}{error&&<p id={errorId} role=\"alert\" className=\"text-xs font-medium text-red-700\">{error}</p>}</div>\n}\n",
+    "api": "export interface FieldControlProps { id:string; \"aria-describedby\"?:string; \"aria-invalid\"?:true; required?:boolean }\n\nexport interface FieldProps { label:string; description?:string; error?:string; required?:boolean; children:(props:FieldControlProps)=>ReactNode }\n\nexport function Field({label,description,error,required,children}:FieldProps)",
+    "note": "Accessible label, help text and validation message with forwarded ARIA bindings for a custom control.",
+    "dependencies": []
+  },
+  {
+    "name": "calendar",
+    "type": "registry:ui",
+    "title": "Calendar",
+    "description": "Month navigation and single-date selection with localized date labels and optional controlled ISO value.",
+    "files": [
+      {
+        "path": "registry/ui/calendar.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Inputs & actions",
+    "usage": "\"use client\";\nimport { Calendar } from \"@/components/ui/calendar\";\n\nexport default function Example() {\n  return (<Calendar label=\"Appointment date\" defaultValue=\"2026-12-25\"/>);\n}\n",
+    "source": "\"use client\";\nimport {useState} from \"react\";\nexport interface CalendarProps { label?:string; value?:string; defaultValue?:string; onValueChange?:(date:string)=>void; locale?:string }\nfunction dateFrom(value?:string){const parts=value?.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(parts){const d=new Date(Number(parts[1]),Number(parts[2])-1,Number(parts[3]));if(d.getFullYear()===Number(parts[1])&&d.getMonth()===Number(parts[2])-1&&d.getDate()===Number(parts[3]))return d}return new Date()}\nfunction iso(date:Date){return String(date.getFullYear()).padStart(4,\"0\")+\"-\"+String(date.getMonth()+1).padStart(2,\"0\")+\"-\"+String(date.getDate()).padStart(2,\"0\")}\nexport function Calendar({label=\"Calendar\",value,defaultValue,onValueChange,locale=\"en-US\"}:CalendarProps){\n const [local,setLocal]=useState(defaultValue??\"\"),[month,setMonth]=useState(()=>{const d=dateFrom(value??defaultValue);return new Date(d.getFullYear(),d.getMonth(),1)}),current=value??local;\n const y=month.getFullYear(),m=month.getMonth(),start=month.getDay(),days=new Date(y,m+1,0).getDate(),fmt=new Intl.DateTimeFormat(locale,{month:\"long\",year:\"numeric\"}),dayFmt=new Intl.DateTimeFormat(locale,{dateStyle:\"full\"}),weekFmt=new Intl.DateTimeFormat(locale,{weekday:\"short\"});\n return <section aria-label={label} className=\"w-full max-w-xs rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-sm\"><header className=\"mb-2 flex items-center justify-between gap-2\"><button type=\"button\" aria-label=\"Previous month\" onClick={()=>setMonth(new Date(y,m-1,1))} className=\"rounded-md border border-slate-200 px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-indigo-600\">‹</button><h3 aria-live=\"polite\" className=\"text-sm font-semibold\">{fmt.format(month)}</h3><button type=\"button\" aria-label=\"Next month\" onClick={()=>setMonth(new Date(y,m+1,1))} className=\"rounded-md border border-slate-200 px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-indigo-600\">›</button></header><div className=\"grid grid-cols-7 gap-1 text-center\">{Array.from({length:7},(_,i)=><span key={\"w\"+i} className=\"py-1 text-[11px] font-medium text-slate-600\">{weekFmt.format(new Date(2024,0,7+i))}</span>)}{Array.from({length:start},(_,i)=><div key={\"blank\"+i} aria-hidden=\"true\"/>)}{Array.from({length:days},(_,i)=>{const date=new Date(y,m,i+1),day=iso(date),chosen=current===day;return <button key={day} type=\"button\" aria-pressed={chosen} aria-label={dayFmt.format(date)} onClick={()=>{if(value===undefined)setLocal(day);onValueChange?.(day)}} className={\"aspect-square rounded-md text-xs font-medium focus-visible:outline-2 focus-visible:outline-indigo-600 \"+(chosen?\"bg-indigo-700 text-white\":\"text-slate-900 hover:bg-indigo-50\")}>{i+1}</button>})}</div><p role=\"status\" className=\"mt-2 border-t border-slate-200 pt-2 text-xs text-slate-600\">{current?\"Selected: \"+current:\"Choose a date\"}</p></section>\n}\n",
+    "api": "export interface CalendarProps { label?:string; value?:string; defaultValue?:string; onValueChange?:(date:string)=>void; locale?:string }\n\nexport function Calendar({label=\"Calendar\",value,defaultValue,onValueChange,locale=\"en-US\"}:CalendarProps)",
+    "note": "Month navigation and single-date selection with localized date labels and optional controlled ISO value.",
+    "dependencies": []
+  },
+  {
+    "name": "aspect-ratio",
+    "type": "registry:ui",
+    "title": "Aspect Ratio",
+    "description": "Responsive content container with an adjustable aspect ratio and native CSS sizing.",
+    "files": [
+      {
+        "path": "registry/ui/aspect-ratio.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Layout & data",
+    "usage": "\"use client\";\nimport { AspectRatio } from \"@/components/ui/aspect-ratio\";\n\nexport default function Example() {\n  return (<div className=\"w-full max-w-sm space-y-2\"><AspectRatio ratio={16/9} className=\"border border-slate-300 bg-slate-100\"><div className=\"grid h-full place-items-center\"><span className=\"rounded-md border border-slate-300 bg-white px-3 py-1 font-mono text-sm text-slate-700\">16 : 9</span></div></AspectRatio><p className=\"text-xs text-slate-600\">Responsive media container</p></div>);\n}\n",
+    "source": "import type { ReactNode } from \"react\";\nexport interface AspectRatioProps { ratio?:number; children:ReactNode; className?:string }\nexport function AspectRatio({ratio=16/9,children,className=\"\"}:AspectRatioProps){\n const safe=Number.isFinite(ratio)&&ratio>0?ratio:16/9;\n return <div style={{aspectRatio:safe}} className={\"relative w-full overflow-hidden rounded-lg \"+className}><div className=\"absolute inset-0\">{children}</div></div>\n}\n",
+    "api": "export interface AspectRatioProps { ratio?:number; children:ReactNode; className?:string }\n\nexport function AspectRatio({ratio=16/9,children,className=\"\"}:AspectRatioProps)",
+    "note": "Responsive content container with an adjustable aspect ratio and native CSS sizing.",
+    "dependencies": []
+  },
+  {
+    "name": "kbd",
+    "type": "registry:ui",
+    "title": "Keyboard Key",
+    "description": "Semantic keyboard key labels with optional compact grouping.",
+    "files": [
+      {
+        "path": "registry/ui/kbd.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "group": "Layout & data",
+    "usage": "\"use client\";\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\";\n\nexport default function Example() {\n  return (<div className=\"w-full max-w-xs space-y-3\"><div className=\"flex items-center justify-between\"><span className=\"text-sm text-slate-700\">Search</span><KbdGroup label=\"Control K\"><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup></div><div className=\"flex items-center justify-between\"><span className=\"text-sm text-slate-700\">Dismiss</span><Kbd>Esc</Kbd></div></div>);\n}\n",
+    "source": "import type { ReactNode } from \"react\";\nexport interface KbdProps { children:ReactNode; className?:string }\nexport function Kbd({children,className=\"\"}:KbdProps){\n return <kbd className={\"inline-flex min-h-6 min-w-6 items-center justify-center rounded-md border border-slate-300 border-b-2 bg-white px-1.5 font-mono text-xs font-medium text-slate-700 \"+className}>{children}</kbd>\n}\nexport function KbdGroup({children,label=\"Keyboard shortcut\"}:{children:ReactNode;label?:string}){\n return <span role=\"group\" aria-label={label} className=\"inline-flex flex-wrap items-center gap-1\">{children}</span>\n}\n",
+    "api": "export interface KbdProps { children:ReactNode; className?:string }\n\nexport function Kbd({children,className=\"\"}:KbdProps)\n\nexport function KbdGroup({children,label=\"Keyboard shortcut\"}:{children:ReactNode;label?:string})",
+    "note": "Semantic keyboard key labels with optional compact grouping.",
+    "dependencies": []
   }
 ];
