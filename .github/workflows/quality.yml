@@ -12,6 +12,10 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [react, html]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,14 +25,14 @@ jobs:
           project="$(mktemp -d)"
           cd "$project"
           npm init -y
-          npm install --no-audit --no-fund playwright@1.56.1 axe-core@4.11.0 pngjs@7.0.0
+          npm install --no-audit --no-fund playwright axe-core@4.11.0 pngjs@7.0.0
           ./node_modules/.bin/playwright install --with-deps chromium
-          PLAYWRIGHT_NODE_PATH="$project/node_modules" node "$GITHUB_WORKSPACE/scripts/quality-audit.mjs"
+          AUDIT_MODE=${{ matrix.mode }} PLAYWRIGHT_NODE_PATH="$project/node_modules" node "$GITHUB_WORKSPACE/scripts/quality-audit.mjs"
       - name: Save visual evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: visual-audit
+          name: visual-audit-${{ matrix.mode }}
           path: visual-audit/
           if-no-files-found: warn
           retention-days: 14

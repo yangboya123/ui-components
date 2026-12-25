@@ -16,6 +16,7 @@ const base="http://127.0.0.1:"+server.address().port, out=path.join(root,"visual
 await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const registry=JSON.parse(await fs.readFile(path.join(root,"registry.json"),"utf8"));
+const mode=process.env.AUDIT_MODE||"all";
 const report={react:[],html:[],screenshots:[],issues:[]};
 const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"reduce"});
 try{
@@ -23,7 +24,7 @@ try{
  if(await page.locator(".grid-list a").count()!==registry.items.length)throw Error("Root catalog missing entries");
  await page.screenshot({path:path.join(out,"homepage.png"),fullPage:true});
  // Audit every real React component with axe and capture separate desktop/mobile views.
- for(const item of registry.items){
+ if(mode!=="html") for(const item of registry.items){
   await page.setViewportSize({width:960,height:680});
   await page.goto(base+"/react-preview.html?item="+item.name);
   await page.locator("[data-preview-ready='"+item.name+"']").waitFor();
@@ -37,6 +38,7 @@ try{
   if(violations.length||overflow){report.issues.push({name:item.name,violations,overflow});console.log("REACT_ISSUE "+JSON.stringify({name:item.name,violations,overflow}));}
  }
  // Render and screenshot every HTML design in actual compact previews, at both sizes.
+ if(mode!=="react"){
  await page.setViewportSize({width:1800,height:1000});
  await page.goto(base+"/gallery.html",{waitUntil:"load"});
  const designs=await page.evaluate(()=>components.flatMap((c,i)=>c.variants.map((v,j)=>({i,j,name:c.name,variant:v.name}))));
@@ -61,7 +63,8 @@ try{
    report.issues.push(...issues);
    console.log("VISUAL "+Math.min(offset+24,designs.length)+"/"+designs.length+" issues="+issues.length+(issues.length?" "+JSON.stringify(issues):""));
  }
+ }
  await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2));
  console.log("QUALITY_RESULT "+JSON.stringify({react:report.react.length,html:report.html.length,reactIssues:report.react.filter(r=>r.violations.length||r.overflow).length,htmlIssues:report.html.filter(r=>!r.rendered||!r.fit||!r.painted).length}));
- if(report.react.length!==registry.items.length||report.html.length!==2841||report.issues.length)process.exitCode=1;
+ if((mode!=="html"&&report.react.length!==registry.items.length)||(mode!=="react"&&report.html.length!==2841)||report.issues.length)process.exitCode=1;
 } finally { await browser.close();await new Promise(r=>server.close(r));}
