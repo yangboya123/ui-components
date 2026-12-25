@@ -45,7 +45,7 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `change-review` | `ChangeReview` | `file`、`before`、`after`、`onDecision`、`className` |
 | `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
 
-所有 41 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
+所有 45 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
 
 查看 [逐组件在线文档](https://yangboya123.github.io/ui-components/library.html)，包含可复制的完整示例与 API 类型。
 
@@ -59,6 +59,13 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 - [Date Range](https://yangboya123.github.io/ui-components/library.html?component=date-range) — Use ISO date strings and controlled value; native browser calendars support locale-specific input.
 - [Activity Heatmap](https://yangboya123.github.io/ui-components/library.html?component=activity-heatmap) — Supply one record per date in chronological order. Selection provides the original day data.
 - [Resizable Split Pane](https://yangboya123.github.io/ui-components/library.html?component=split-pane) — The controlled size callback reports percentages. On narrow screens panels stack vertically.
+
+## 高级产品界面
+
+- [Model Switchboard](https://yangboya123.github.io/ui-components/library.html?component=model-switchboard) — Supply model metadata and use value/onValueChange to connect the selected profile to an actual inference provider.
+- [Signal Explorer](https://yangboya123.github.io/ui-components/library.html?component=signal-explorer) — Supply numeric series by period. Each bar pair is keyboard-accessible and emits the selected original sample.
+- [Agent Flow](https://yangboya123.github.io/ui-components/library.html?component=agent-flow) — Supply stages and node statuses from your own workflow. selectedId/onSelect integrates the inspector into external state.
+- [Context Deck](https://yangboya123.github.io/ui-components/library.html?component=context-deck) — Use included/onIncludedChange for controlled selection and onSelect to connect to a source viewer.
 
 ## 示例
 

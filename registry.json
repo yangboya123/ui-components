@@ -494,6 +494,54 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "model-switchboard",
+      "type": "registry:ui",
+      "title": "Model Switchboard",
+      "description": "A model selection control with capability metrics, accessible selection and configurable model data.",
+      "files": [
+        {
+          "path": "registry/ui/model-switchboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signal-explorer",
+      "type": "registry:ui",
+      "title": "Signal Explorer",
+      "description": "Interactive two-series analytics with period filtering, focusable samples and selected-value details.",
+      "files": [
+        {
+          "path": "registry/ui/signal-explorer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-flow",
+      "type": "registry:ui",
+      "title": "Agent Flow",
+      "description": "Interactive multi-stage agent orchestration graph with individual node status and selected task inspector.",
+      "files": [
+        {
+          "path": "registry/ui/agent-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-deck",
+      "type": "registry:ui",
+      "title": "Context Deck",
+      "description": "Interactive source deck with selectable documents, readable preview and per-source inclusion controls.",
+      "files": [
+        {
+          "path": "registry/ui/context-deck.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 [![Validate component registry](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml/badge.svg)](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml)
 
-**1,053 个组件系列 · 2,841 套设计**，并提供 **41 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
+**1,053 个组件系列 · 2,841 套设计**，并提供 **45 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
 
 [开发者文档与真实组件](https://yangboya123.github.io/ui-components/) · [HTML 灵感库](https://yangboya123.github.io/ui-components/gallery.html) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
@@ -10,7 +10,7 @@
 
 ## 开发者文档
 
-[组件文档](https://yangboya123.github.io/ui-components/library.html) 提供 41 个组件的真实交互预览、手机尺寸切换、完整可复制示例、安装命令、类型声明和源文件。文档数据由 registry 源码生成，持续集成检查同步并编译所有示例。
+[组件文档](https://yangboya123.github.io/ui-components/library.html) 提供 45 个组件的真实交互预览、手机尺寸切换、完整可复制示例、安装命令、类型声明和源文件。文档数据由 registry 源码生成，持续集成检查同步并编译所有示例。
 
 AI 命令面板、提示词输入和工作流监控支持传入业务数据与回调，不会默认连接任何 AI 后端。
 
@@ -27,10 +27,17 @@ npx shadcn@latest add yangboya123/ui-components/dialog
 也可一次添加整套：
 
 ```bash
-npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor yangboya123/ui-components/button yangboya123/ui-components/badge yangboya123/ui-components/card yangboya123/ui-components/input yangboya123/ui-components/textarea yangboya123/ui-components/switch yangboya123/ui-components/tabs yangboya123/ui-components/accordion yangboya123/ui-components/progress yangboya123/ui-components/alert yangboya123/ui-components/dialog yangboya123/ui-components/empty-state yangboya123/ui-components/skeleton yangboya123/ui-components/separator yangboya123/ui-components/checkbox yangboya123/ui-components/select yangboya123/ui-components/radio-group yangboya123/ui-components/slider yangboya123/ui-components/avatar yangboya123/ui-components/breadcrumb yangboya123/ui-components/table yangboya123/ui-components/pagination yangboya123/ui-components/tooltip yangboya123/ui-components/toast yangboya123/ui-components/orb-presence yangboya123/ui-components/bento-workspace yangboya123/ui-components/glass-prompt yangboya123/ui-components/terminal-workbench yangboya123/ui-components/change-review yangboya123/ui-components/focus-timeline yangboya123/ui-components/data-grid yangboya123/ui-components/multi-select yangboya123/ui-components/file-dropzone yangboya123/ui-components/notification-center yangboya123/ui-components/stepper yangboya123/ui-components/date-range yangboya123/ui-components/activity-heatmap yangboya123/ui-components/split-pane
+npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-components/ai-prompt-composer yangboya123/ui-components/workflow-run-monitor yangboya123/ui-components/button yangboya123/ui-components/badge yangboya123/ui-components/card yangboya123/ui-components/input yangboya123/ui-components/textarea yangboya123/ui-components/switch yangboya123/ui-components/tabs yangboya123/ui-components/accordion yangboya123/ui-components/progress yangboya123/ui-components/alert yangboya123/ui-components/dialog yangboya123/ui-components/empty-state yangboya123/ui-components/skeleton yangboya123/ui-components/separator yangboya123/ui-components/checkbox yangboya123/ui-components/select yangboya123/ui-components/radio-group yangboya123/ui-components/slider yangboya123/ui-components/avatar yangboya123/ui-components/breadcrumb yangboya123/ui-components/table yangboya123/ui-components/pagination yangboya123/ui-components/tooltip yangboya123/ui-components/toast yangboya123/ui-components/orb-presence yangboya123/ui-components/bento-workspace yangboya123/ui-components/glass-prompt yangboya123/ui-components/terminal-workbench yangboya123/ui-components/change-review yangboya123/ui-components/focus-timeline yangboya123/ui-components/data-grid yangboya123/ui-components/multi-select yangboya123/ui-components/file-dropzone yangboya123/ui-components/notification-center yangboya123/ui-components/stepper yangboya123/ui-components/date-range yangboya123/ui-components/activity-heatmap yangboya123/ui-components/split-pane yangboya123/ui-components/model-switchboard yangboya123/ui-components/signal-explorer yangboya123/ui-components/agent-flow yangboya123/ui-components/context-deck
 ```
 
 组件源码使用 React 和 Tailwind CSS，不引入图标包或运行时组件库。交互组件包含客户端边界指令，适用于 Next.js App Router；应用服务、数据请求与认证由使用项目连接。
+
+## 高级产品界面
+
+- [Model Switchboard · 模型路由面板](https://yangboya123.github.io/ui-components/library.html?component=model-switchboard)
+- [Signal Explorer · 实时信号分析](https://yangboya123.github.io/ui-components/library.html?component=signal-explorer)
+- [Agent Flow · 智能体编排图](https://yangboya123.github.io/ui-components/library.html?component=agent-flow)
+- [Context Deck · 上下文资料栈](https://yangboya123.github.io/ui-components/library.html?component=context-deck)
 
 ## 实用产品组件
 
@@ -73,7 +80,7 @@ npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-c
 
 ## 在线目录
 
-使用 React 筛选集中查看具备预览与可安装源码的组件。全部 41 个安装项见 [React 安装目录](https://yangboya123.github.io/ui-components/registry.html)，每项均支持真实 React 预览、复制安装命令和查看源码。
+使用 React 筛选集中查看具备预览与可安装源码的组件。全部 45 个安装项见 [React 安装目录](https://yangboya123.github.io/ui-components/registry.html)，每项均支持真实 React 预览、复制安装命令和查看源码。
 
 搜索并预览 2,841 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
 

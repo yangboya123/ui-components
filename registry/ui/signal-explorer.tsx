@@ -1,0 +1,20 @@
+"use client";
+import { useState } from "react";
+export interface SignalPoint { label:string; primary:number; secondary:number; }
+export interface SignalPeriod { id:string; label:string; points:SignalPoint[]; }
+export interface SignalExplorerProps { title?:string; periods:SignalPeriod[]; onSelect?: (point:SignalPoint,period:string)=>void; className?:string; }
+function safe(v:number){return Number.isFinite(v)?Math.max(0,v):0;}
+export function SignalExplorer({title="Signal activity",periods,onSelect,className=""}:SignalExplorerProps){
+ const [active,setActive]=useState(periods[0]?.id??"");
+ const [selected,setSelected]=useState(0);
+ const period=periods.find(p=>p.id===active)??periods[0];
+ const points=period?.points??[], chosen=points[Math.min(selected,Math.max(0,points.length-1))];
+ const max=Math.max(1,...points.flatMap(p=>[safe(p.primary),safe(p.secondary)]));
+ return <section aria-label="Signal explorer" className={`w-full max-w-2xl overflow-hidden rounded-[26px] border border-[#353b43] bg-[#12161d] p-5 text-[#f3f5f8] shadow-[0_24px_72px_#080d1855] sm:p-6 ${className}`}>
+ <header className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-medium text-[#a7b6c8]">Observability</p><h3 className="mt-1 text-xl font-semibold tracking-tight">{title}</h3></div><div role="group" aria-label="Time period" className="flex flex-wrap gap-1 rounded-xl border border-[#39414e] bg-[#1e242d] p-1">{periods.map(p=><button type="button" key={p.id} aria-pressed={p.id===period?.id} onClick={()=>{setActive(p.id);setSelected(0)}} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${p.id===period?.id?"bg-[#d8e9ff] text-[#172235]":"text-[#b8c8d8] hover:bg-[#303b4b]"}`}>{p.label}</button>)}</div></header>
+ <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl border border-[#39414e] bg-[#181f28] p-4"><div><p className="flex items-center gap-2 text-xs text-[#b9c7d8]"><i className="size-2 rounded-sm bg-[#8cbcff]"/>Requests</p><strong className="mt-1 block text-2xl font-semibold tabular-nums tracking-tight">{chosen?safe(chosen.primary):"—"}</strong></div><div><p className="flex items-center gap-2 text-xs text-[#b9c7d8]"><i className="size-2 rounded-sm bg-[#b9e99b]"/>Completed</p><strong className="mt-1 block text-2xl font-semibold tabular-nums tracking-tight">{chosen?safe(chosen.secondary):"—"}</strong></div></div>
+ <div className="mt-6 grid grid-cols-[30px_minmax(0,1fr)] gap-2"><div aria-hidden="true" className="flex h-32 flex-col justify-between text-[10px] text-[#b8c8d8]"><span>{Math.round(max)}</span><span>{Math.round(max/2)}</span><span>0</span></div><div className="min-w-0"><div className="relative flex h-32 items-end gap-1 rounded-t-lg border-b border-[#687687] bg-[repeating-linear-gradient(to_top,transparent_0px,transparent_41px,#303946_42px)]">{points.map((p,i)=><button key={p.label+"-"+i} type="button" aria-label={p.label+": "+p.primary+" requests, "+p.secondary+" completed"} aria-pressed={chosen===p} onClick={()=>{setSelected(i);onSelect?.(p,period?.id??"")}} className={`relative flex h-full min-w-0 flex-1 items-end justify-center gap-0.5 rounded-t-md px-0.5 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#d8e9ff] ${chosen===p?"bg-[#35465d]":"hover:bg-[#253343]"}`}><span aria-hidden="true" className="w-[40%] rounded-t-sm bg-[#8cbcff] transition-all motion-reduce:transition-none" style={{height:(safe(p.primary)/max*100)+"%"}}/><span aria-hidden="true" className="w-[40%] rounded-t-sm bg-[#b9e99b] transition-all motion-reduce:transition-none" style={{height:(safe(p.secondary)/max*100)+"%"}}/></button>)}</div><div className="mt-2 flex justify-between gap-2 text-[10px] text-[#b8c8d8]"><span>{points[0]?.label}</span><span>{points[points.length-1]?.label}</span></div></div></div>
+ <footer className="mt-4 flex justify-between gap-3 border-t border-[#374351] pt-3 text-xs text-[#b9c7d8]"><span>Selected sample</span><span role="status" className="font-semibold text-[#f1f5f9]">{chosen?.label??"No data"}</span></footer>
+ </section>;
+}
+export default SignalExplorer;

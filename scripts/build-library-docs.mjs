@@ -29,7 +29,8 @@ const groups = {
     "table",
     "bento-workspace",
     "data-grid",
-    "split-pane"
+    "split-pane",
+    "signal-explorer"
   ],
   "Navigation & overlays": [
     "tabs",
@@ -49,7 +50,10 @@ const groups = {
     "terminal-workbench",
     "change-review",
     "focus-timeline",
-    "activity-heatmap"
+    "activity-heatmap",
+    "model-switchboard",
+    "agent-flow",
+    "context-deck"
   ]
 };
 const registry = JSON.parse(fs.readFileSync("registry.json","utf8"));
@@ -57,6 +61,10 @@ const preview = fs.readFileSync("scripts/react-preview.tsx","utf8");
 const imports = preview.split("\n").filter(line=>line.startsWith("import ") && line.includes("./components/ui/"));
 const states = preview.split("\n").filter(line=>line.includes(" = useState") || line.includes("= useState") || line.includes("=useState"));
 const notes = {
+  "model-switchboard": "Supply model metadata and use value/onValueChange to connect the selected profile to an actual inference provider.",
+  "signal-explorer": "Supply numeric series by period. Each bar pair is keyboard-accessible and emits the selected original sample.",
+  "agent-flow": "Supply stages and node statuses from your own workflow. selectedId/onSelect integrates the inspector into external state.",
+  "context-deck": "Use included/onIncludedChange for controlled selection and onSelect to connect to a source viewer.",
   "data-grid": "Pass stable row IDs and column definitions; sorting, search and selection operate on the supplied rows.",
   "multi-select": "Use value and onValueChange for controlled forms; disabled options cannot be removed or selected.",
   "file-dropzone": "The callback returns actual File objects; upload them with your own service. The browser does not upload them by default.",

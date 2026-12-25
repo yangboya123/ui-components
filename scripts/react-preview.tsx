@@ -44,6 +44,11 @@ import { DateRange } from "./components/ui/date-range";
 import { ActivityHeatmap } from "./components/ui/activity-heatmap";
 import { SplitPane } from "./components/ui/split-pane";
 
+import { ModelSwitchboard } from "./components/ui/model-switchboard";
+import { SignalExplorer } from "./components/ui/signal-explorer";
+import { AgentFlow } from "./components/ui/agent-flow";
+import { ContextDeck } from "./components/ui/context-deck";
+
 // Each example mounts the exact registry component with useful example props.
 function PreviewApp() {
   const slug = new URLSearchParams(location.search).get("item") || "button";
@@ -101,6 +106,10 @@ function PreviewApp() {
     "stepper": <Stepper steps={[{id:"a",label:"Workspace",detail:"Choose your project"},{id:"b",label:"Invite team",detail:"Set access permissions"},{id:"c",label:"Launch",detail:"Review and publish"}]} step={wizardStep} onStepChange={setWizardStep}/>,
     "date-range": <DateRange value={range} onChange={setRange}/>,
     "activity-heatmap": <ActivityHeatmap days={Array.from({length:28},(_,i)=>({date:"2026-12-"+String(i+1).padStart(2,"0"),count:(i*7+i%3)%12}))}/>,
+    "model-switchboard": <ModelSwitchboard models={[{id:"nova",name:"Nova",detail:"Balanced reasoning",quality:86,speed:82,price:"Standard",tone:"lime"},{id:"atlas",name:"Atlas",detail:"Deep analysis",quality:98,speed:54,price:"Premium",tone:"violet"},{id:"pulse",name:"Pulse",detail:"Fast responses",quality:70,speed:98,price:"Economy",tone:"blue"}]}/>,
+    "signal-explorer": <SignalExplorer periods={[{id:"today",label:"24h",points:[{label:"01:00",primary:46,secondary:39},{label:"05:00",primary:58,secondary:46},{label:"09:00",primary:91,secondary:79},{label:"13:00",primary:74,secondary:66},{label:"17:00",primary:108,secondary:96},{label:"21:00",primary:87,secondary:82}]},{id:"week",label:"7d",points:[{label:"Mon",primary:120,secondary:95},{label:"Tue",primary:155,secondary:128},{label:"Wed",primary:98,secondary:82},{label:"Thu",primary:160,secondary:145},{label:"Fri",primary:190,secondary:175}]}]}/>,
+    "agent-flow": <AgentFlow stages={[{id:"input",label:"Input",nodes:[{id:"brief",label:"Read brief",detail:"12 sources indexed and normalized.",status:"done"}]},{id:"process",label:"Parallel agents",nodes:[{id:"research",label:"Research",detail:"Comparing the source evidence.",status:"active"},{id:"design",label:"Design",detail:"Generating candidate layouts.",status:"done"}]},{id:"output",label:"Output",nodes:[{id:"review",label:"Review",detail:"Awaiting the parallel agents.",status:"queued"}]}]}/>,
+    "context-deck": <ContextDeck sources={[{id:"brief",title:"Product brief",kind:"Document",detail:"8 pages · updated today",excerpt:"We are designing a collaborative workspace that makes complex product decisions easier to understand."},{id:"research",title:"Research notes",kind:"Notes",detail:"14 observations · yesterday",excerpt:"Participants need clearer feedback, stronger context, and less time switching between tools."},{id:"data",title:"Usage metrics",kind:"Dataset",detail:"2,408 rows · last week",excerpt:"Most active sessions involve navigation, document review, and saving reusable components."}]}/>,
     "split-pane": <SplitPane left={<div className="space-y-3 text-sm"><b>Project files</b><p>Overview.md</p><p>Components.tsx</p><p>Theme.css</p></div>} right={<div className="text-sm"><b>Preview</b><p className="mt-3 text-slate-300">Resize the panels with the slider.</p></div>}/>,
   };
   const example=examples[slug];

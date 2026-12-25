@@ -175,7 +175,7 @@ try {
   console.log("Modern catalog checks passed: preview entries, React/HTML source modes and install actions.");
   const installPage = await browser.newPage({viewport:{width:390,height:844}});
   await installPage.goto(origin+"/registry.html");
-  if (await installPage.locator(".item").count() !== 41) throw new Error("Installation directory count mismatch");
+  if (await installPage.locator(".item").count() !== 45) throw new Error("Installation directory count mismatch");
   await installPage.locator("#previewOnly").click();
   if (await installPage.locator(".item").count() !== 9) throw new Error("Installation directory preview filter mismatch");
   await installPage.locator("#search").fill("terminal-workbench");
@@ -192,7 +192,7 @@ try {
   const docsPage=await browser.newPage({viewport:{width:390,height:844}});
   const docsErrors=[];docsPage.on("pageerror",error=>docsErrors.push(error.message));
   await docsPage.goto(origin+"/",{waitUntil:"load"});
-  if(await docsPage.locator(".grid-list a").count()!==41)throw Error("Documentation catalog is incomplete");
+  if(await docsPage.locator(".grid-list a").count()!==45)throw Error("Documentation catalog is incomplete");
   await docsPage.locator("#menu").click();
   await docsPage.locator("#search").fill("terminal-workbench");
   if(await docsPage.locator("#nav .nav-group a").count()!==1)throw Error("Documentation search failed");
@@ -215,7 +215,7 @@ try {
   await docsPage.locator("#reset").click();
   await docsPage.frameLocator("#preview").getByRole("button",{name:"Save changes"}).waitFor();
   await docsPage.close();
-  console.log("Documentation checks passed: all 41 pages, search, mobile, desktop, real preview and reset.");
+  console.log("Documentation checks passed: all 45 pages, search, mobile, desktop, real preview and reset.");
   const integration=await browser.newPage();
   await integration.goto(origin+"/registry-smoke?integration");
   const search=integration.getByRole("combobox",{name:"Search commands"});
@@ -235,7 +235,7 @@ try {
   const live = await browser.newPage({viewport:{width:390,height:844}});
   const liveErrors=[];
   live.on("pageerror",e=>liveErrors.push(e.message));
-  const slugs=["command-palette","ai-prompt-composer","workflow-run-monitor","button","badge","card","input","textarea","switch","tabs","accordion","progress","alert","dialog","empty-state","skeleton","separator","checkbox","select","radio-group","slider","avatar","breadcrumb","table","pagination","tooltip","toast","orb-presence","bento-workspace","glass-prompt","terminal-workbench","change-review","focus-timeline","data-grid","multi-select","file-dropzone","notification-center","stepper","date-range","activity-heatmap","split-pane"];
+  const slugs=["command-palette","ai-prompt-composer","workflow-run-monitor","button","badge","card","input","textarea","switch","tabs","accordion","progress","alert","dialog","empty-state","skeleton","separator","checkbox","select","radio-group","slider","avatar","breadcrumb","table","pagination","tooltip","toast","orb-presence","bento-workspace","glass-prompt","terminal-workbench","change-review","focus-timeline","data-grid","multi-select","file-dropzone","notification-center","stepper","date-range","activity-heatmap","split-pane","model-switchboard","signal-explorer","agent-flow","context-deck"];
   for(const slug of slugs){
     await live.goto(origin+"/react-preview.html?item="+slug,{waitUntil:"load"});
     await live.locator("[data-preview-ready='"+slug+"']").waitFor({state:"visible"});
@@ -287,8 +287,24 @@ try {
   await live.getByRole("button",{name:"Reset",exact:true}).click();
   if(await pane.inputValue()!=="50")throw Error("Split pane reset failed");
   console.log("All eight product component interactions passed.");
+  await live.goto(origin+"/react-preview.html?item=model-switchboard");
+  await live.getByRole("button",{name:/Atlas/}).click();
+  if(await live.getByRole("button",{name:/Atlas/}).getAttribute("aria-pressed")!=="true")throw Error("Model selection failed");
+  await live.goto(origin+"/react-preview.html?item=signal-explorer");
+  await live.getByRole("button",{name:"7d",exact:true}).click();
+  await live.getByRole("button",{name:/Fri: 190 requests/}).click();
+  await live.getByRole("status").filter({hasText:"Fri"}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=agent-flow");
+  await live.getByRole("button",{name:/Review/}).click();
+  await live.getByText("Awaiting the parallel agents.",{exact:true}).waitFor();
+  await live.goto(origin+"/react-preview.html?item=context-deck");
+  await live.getByLabel("Include Research notes").uncheck();
+  await live.getByText("2 sources included",{exact:true}).waitFor();
+  await live.getByRole("button",{name:/Usage metrics/}).click();
+  await live.getByText("Most active sessions involve navigation, document review, and saving reusable components.",{exact:true}).waitFor();
+  console.log("All four advanced interfaces passed real interaction checks.");
   await live.close();
-  console.log("All 41 live React previews passed: mobile, desktop and actual component rendering.");
+  console.log("All 45 live React previews passed: mobile, desktop and actual component rendering.");
   const batchSize = 24;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {
