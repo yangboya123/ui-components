@@ -21,7 +21,24 @@ dialog{padding:0;border:1px solid var(--line);border-radius:16px;background:var(
 @media(max-width:800px){.nav button{width:auto;flex:none;white-space:nowrap}.nav .registry-link{display:none}.dialog-grid{grid-template-columns:1fr}.detail-left .preview{height:300px}.code pre{max-height:260px}.toolbar select{max-width:160px}.catalog-top{align-items:flex-start}.catalog-top .tabs{justify-content:flex-start}.hero .hero-stats{gap:10px}}
 @media(max-width:490px){.header-actions{gap:4px}.header-actions .btn{padding:6px 8px}.brand{font-size:17px}.hero{padding:21px}.hero h1{font-size:32px}.toolbar input{flex-basis:100%}.toolbar select,.toolbar #favorites{flex:1;max-width:none}.component .preview{height:215px}.detail-left .preview{height:270px}.catalog-top .tabs button{padding:7px 8px}}
 html.study-embed,html.study-embed body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}html.study-embed body>header,html.study-embed body>.layout{display:none}html.study-embed #study-preview{display:block;width:100%;height:100dvh;border:0}
-</style><script>if(new URLSearchParams(location.search).has("study"))document.documentElement.classList.add("study-embed");</script></head>
+</style><script>if(new URLSearchParams(location.search).has("study"))document.documentElement.classList.add("study-embed");</script><style>
+@media(max-width:800px){
+ .layout,.layout main,.layout aside,.nav,.hero,.hero>div,.catalog-top,.catalog-top>div,.tabs,.toolbar,.grid,.card,.component-head{min-width:0;max-width:100%}
+ .nav{overflow-x:auto}.hero{grid-template-columns:minmax(0,1fr)}
+ .tabs{flex-wrap:wrap}.toolbar select{min-width:0;max-width:100%}
+}
+@media(max-width:490px){
+ header{height:auto;min-height:58px;flex-wrap:wrap;padding:9px 12px;row-gap:7px}
+ .header-actions{min-width:0;max-width:100%;flex-wrap:wrap}
+ .header-actions .btn{font-size:11px}
+ .toolbar input{width:100%;min-width:0;flex:1 1 100%}
+ .toolbar select,.toolbar #favorites{min-width:0;max-width:100%;flex:1 1 100px}
+ .catalog-top{gap:8px}
+ .catalog-top .tabs{width:100%}
+ .hero .hero-stats{flex-wrap:wrap}
+ .meta .category-tag{min-width:0}
+}
+</style></head>
 <body><header><a href="index.html" class="brand">UI Components</a><div class="head-actions header-actions"><a class="btn flat" href="library.html" id="libraryLink">React Docs</a><button id="language" class="btn flat" aria-label="Switch language">EN</button><button id="theme" class="btn flat" aria-label="Light / dark">◐</button><a class="btn flat primary github" href="https://github.com/yangboya123/ui-components" target="_blank" rel="noopener">GitHub ↗</a></div></header>
 <div id="top" class="layout"><aside><nav id="nav" class="nav" aria-label="Component collections"></nav><a class="registry-link" href="registry.html" id="registryLink">React 安装目录 ↗</a><p class="side-foot">MIT · Open source</p></aside>
 <main><section class="hero"><div><h1 id="hero"></h1><p id="description"></p><a href="#catalog" id="explore">浏览组件 ↓</a><div class="hero-stats" id="total"></div></div><div class="showcase" aria-hidden="true"><div class="s1"><b>Explore the future ✦</b></div><div class="s2"><span>12.8k</span><small>ACTIVE USERS ↗</small></div><div class="s3"><b>✦</b></div><div class="s4"><span>Workspace active</span><i>Ready ✓</i></div></div></section>

@@ -126,7 +126,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
   if (mobileLayout.content > mobileLayout.viewport + 1) {
-    throw new Error(`Mobile layout overflows horizontally: ${JSON.stringify(mobileLayout)}`);
+    const overflowing=await page.evaluate(()=>[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!e.closest("nav,dialog,[hidden]")}).slice(0,12).map(e=>({className:e.className,tag:e.tagName,right:e.getBoundingClientRect().right})));throw new Error(`Mobile layout overflows horizontally: ${JSON.stringify({mobileLayout,overflowing})}`);
   }
   console.log("Responsive smoke check passed at 390px.");
 
