@@ -266,7 +266,7 @@ try {
   await page.getByRole("button", { name: /Retry/ }).click();
   if (!(await page.getByText(/Retry preview/).isVisible())) throw new Error("Workflow retry did not update status");
   if ((await page.getByTestId("skeleton").count()) !== 1) throw new Error("Skeleton did not mount");
-  await page.getByRole("button", { name: /Pause/ }).last().click();
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
   if (!(await page.getByText("Ready when you are").isVisible())) throw new Error("Orb Presence state did not update");
   if (!(await page.getByLabel("Workspace overview").isVisible())) throw new Error("Bento Workspace did not mount");
   await page.getByRole("button", { name: "Build" }).click();
