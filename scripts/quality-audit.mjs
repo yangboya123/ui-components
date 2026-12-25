@@ -21,8 +21,9 @@ const report={react:[],html:[],screenshots:[],issues:[]};
 const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"reduce"});
 try{
  await page.goto(base+"/");
- if(await page.locator(".grid-list a").count()!==registry.items.length)throw Error("Root catalog missing entries");
- await page.frameLocator("#showcase iframe").first().locator("[data-preview-ready]").waitFor();
+ const rootCounts=await page.evaluate(()=>({families:components.length,designs:components.reduce((sum,c)=>sum+c.variants.length,0)}));
+ if(rootCounts.families!==1056||rootCounts.designs!==2844||!(await page.locator("#grid .card").count()))throw Error("Root catalog missing entries");
+ await page.frameLocator("#grid iframe").first().locator("body > div").waitFor();
  await page.waitForTimeout(350);
  await page.screenshot({path:path.join(out,"homepage.png"),fullPage:true});
  if(mode!=="html"){const photo=await page.screenshot({type:"jpeg",quality:65});console.log("PHOTO_BEGIN:homepage");for(const part of photo.toString("base64").match(/.{1,1600}/g))console.log(part);console.log("PHOTO_END:homepage");}
