@@ -4,9 +4,15 @@
 
 **1,053 个组件系列 · 2,841 套设计**，并提供 **33 个可安装 React + Tailwind 组件**。在线目录用于发现不同设计；registry 用于把可维护组件源码装进自己的项目。
 
-[在线组件目录](https://yangboya123.github.io/ui-components/) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
+[开发者文档与真实组件](https://yangboya123.github.io/ui-components/library.html) · [HTML 灵感库](https://yangboya123.github.io/ui-components/) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
 ![组件库使用流程：选择组件、调整样式、复制代码](docs/usage-guide.svg)
+
+## 开发者文档
+
+[组件文档](https://yangboya123.github.io/ui-components/library.html) 提供 33 个组件的真实交互预览、手机尺寸切换、完整可复制示例、安装命令、类型声明和源文件。文档数据由 registry 源码生成，持续集成检查同步并编译所有示例。
+
+AI 命令面板、提示词输入和工作流监控支持传入业务数据与回调，不会默认连接任何 AI 后端。
 
 ## 安装
 

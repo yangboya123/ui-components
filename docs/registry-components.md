@@ -34,9 +34,9 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `pagination` | `Pagination` | 必填 `page/pageCount/onPageChange` |
 | `tooltip` | `Tooltip` | 必填 `content/children`；键盘焦点和 hover 均可触发 |
 | `toast` | `Toast` | 必填 `title`；可选 `description/variant/onDismiss` |
-| `command-palette` | `CommandPalette` | 当前为可运行的内置示例；可按产品命令替换 actions |
-| `ai-prompt-composer` | `AIPromptComposer` | 本地提示、模型选择和附件预览；AI provider 需自行接入 |
-| `workflow-run-monitor` | `WorkflowRunMonitor` | 本地暂停/继续/重试预览；工作流服务需自行接入 |
+| `command-palette` | `CommandPalette` | `actions`、`onAction`、`placeholder`、`className` |
+| `ai-prompt-composer` | `AIPromptComposer` | `models`、异步 `onSubmit(PromptRequest)`、`className`；回调包含实际 File 对象 |
+| `workflow-run-monitor` | `WorkflowRunMonitor` | `title/runLabel/steps/activeStep/paused/status/estimate`、`onPausedChange/onRetry`、`className` |
 
 | `orb-presence` | `OrbPresence` | `name`、`initialState`、`className` |
 | `bento-workspace` | `BentoWorkspace` | `title`、`data`（项目、进度、历史、评审、活动和任务数据）、`action`、`className` |
@@ -46,6 +46,8 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
 
 所有 33 个组件支持 [真实 React 在线预览](https://yangboya123.github.io/ui-components/registry.html)，使用与安装源码相同的组件进行生产构建。
+
+查看 [逐组件在线文档](https://yangboya123.github.io/ui-components/library.html)，包含可复制的完整示例与 API 类型。
 
 ## 示例
 

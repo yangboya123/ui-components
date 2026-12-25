@@ -13,6 +13,8 @@ const files = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
   ["/registry.html", "registry.html"],
+  ["/library.html", "library.html"],
+  ["/library-data.js", "library-data.js"],
   ["/react-preview.html", "react-preview.html"],
   ["/react-preview.js", "react-preview.js"],
   ["/react-preview.css", "react-preview.css"],
@@ -183,6 +185,49 @@ try {
   if (!(await installPage.locator("#dialog").isVisible())) throw new Error("Component deep link did not open");
   await installPage.close();
   console.log("Installation directory checks passed: search, filter, responsive width, deep link.");
+  const docsPage=await browser.newPage({viewport:{width:390,height:844}});
+  const docsErrors=[];docsPage.on("pageerror",error=>docsErrors.push(error.message));
+  await docsPage.goto(origin+"/library.html",{waitUntil:"load"});
+  if(await docsPage.locator(".grid-list a").count()!==33)throw Error("Documentation catalog is incomplete");
+  await docsPage.locator("#menu").click();
+  await docsPage.locator("#search").fill("terminal-workbench");
+  if(await docsPage.locator("#nav .nav-group a").count()!==1)throw Error("Documentation search failed");
+  await docsPage.locator("#nav .nav-group a").click();
+  await docsPage.frameLocator("#preview").locator("[data-preview-ready='terminal-workbench']").waitFor();
+  await docsPage.locator("#narrow").click();
+  if(await docsPage.locator("#narrow").getAttribute("aria-pressed")!=="true")throw Error("Documentation mobile control failed");
+  for(const slug of await docsPage.evaluate(()=>window.UI_LIBRARY.map(i=>i.name))){
+    await docsPage.goto(origin+"/library.html?component="+slug);
+    await docsPage.frameLocator("#preview").locator("[data-preview-ready='"+slug+"']").waitFor();
+    if(await docsPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Documentation overflow: "+slug);
+    if(!(await docsPage.locator("#usage-code").textContent()).includes("export default function Example"))throw Error("Missing usage example: "+slug);
+    if(!(await docsPage.locator("#install-command").textContent()).includes("ui-components/"+slug))throw Error("Missing install: "+slug);
+    if(docsErrors.length)throw Error("Documentation error: "+docsErrors.join(" | "));
+  }
+  await docsPage.setViewportSize({width:1280,height:900});
+  await docsPage.goto(origin+"/library.html?component=button");
+  await docsPage.frameLocator("#preview").getByRole("button",{name:"Save changes"}).click();
+  await docsPage.frameLocator("#preview").getByRole("button",{name:"Saved"}).waitFor();
+  await docsPage.locator("#reset").click();
+  await docsPage.frameLocator("#preview").getByRole("button",{name:"Save changes"}).waitFor();
+  await docsPage.close();
+  console.log("Documentation checks passed: all 33 pages, search, mobile, desktop, real preview and reset.");
+  const integration=await browser.newPage();
+  await integration.goto(origin+"/registry-smoke?integration");
+  const search=integration.getByRole("combobox",{name:"Search commands"});
+  await search.fill("invoice");await search.press("Enter");
+  if(await integration.getByTestId("command-result").textContent()!=="Create invoice")throw Error("Custom command callback failed");
+  await integration.getByLabel("Your prompt").fill("Review release");
+  await integration.getByLabel("Choose context files").setInputFiles({name:"test.txt",mimeType:"text/plain",buffer:Buffer.from("test")});
+  await integration.getByRole("button",{name:"Run"}).click();
+  await integration.getByText("Prompt submitted",{exact:true}).waitFor();
+  if(await integration.getByTestId("request-result").textContent()!=="Custom model: Review release: test.txt")throw Error("Prompt payload mismatch");
+  await integration.getByRole("button",{name:"Ⅱ Pause",exact:true}).click();
+  await integration.getByText("Customer paused",{exact:true}).waitFor();
+  await integration.getByRole("button",{name:/Retry/}).click();
+  if(await integration.getByTestId("workflow-step").textContent()!=="0")throw Error("Controlled workflow callback failed");
+  await integration.close();
+  console.log("Production integration checks passed: custom commands, async prompt payload and controlled workflow.");
   const live = await browser.newPage({viewport:{width:390,height:844}});
   const liveErrors=[];
   live.on("pageerror",e=>liveErrors.push(e.message));
@@ -343,7 +388,7 @@ try {
   await byRole("button", "Open dialog").click();
   await modal.getByRole("button", { name: "Close" }).click();
   if (await modal.isVisible()) throw new Error("Dialog close action did not close");
-  await page.getByRole("textbox", { name: "Search commands" }).fill("Change model");
+  await page.getByRole("combobox", { name: "Search commands" }).fill("Change model");
   await page.getByRole("option", { name: /Change model/ }).click();
   if (!(await page.getByText("Change model opened").isVisible())) throw new Error("CommandPalette action did not run");
   await page.getByLabel("Your prompt").fill("Summarize the release");

@@ -1,0 +1,97 @@
+import fs from "node:fs";
+const groups = {
+  "Inputs & actions": [
+    "button",
+    "input",
+    "textarea",
+    "checkbox",
+    "select",
+    "switch",
+    "radio-group",
+    "slider"
+  ],
+  "Feedback": [
+    "alert",
+    "badge",
+    "progress",
+    "skeleton",
+    "empty-state",
+    "toast"
+  ],
+  "Layout & data": [
+    "card",
+    "separator",
+    "avatar",
+    "table",
+    "bento-workspace"
+  ],
+  "Navigation & overlays": [
+    "tabs",
+    "accordion",
+    "dialog",
+    "breadcrumb",
+    "pagination",
+    "tooltip",
+    "command-palette"
+  ],
+  "AI & motion": [
+    "ai-prompt-composer",
+    "workflow-run-monitor",
+    "orb-presence",
+    "glass-prompt",
+    "terminal-workbench",
+    "change-review",
+    "focus-timeline"
+  ]
+};
+const registry = JSON.parse(fs.readFileSync("registry.json","utf8"));
+const preview = fs.readFileSync("scripts/react-preview.tsx","utf8");
+const imports = preview.split("\n").filter(line=>line.startsWith("import ") && line.includes("./components/ui/"));
+const states = preview.split("\n").filter(line=>line.includes(" = useState") || line.includes("= useState") || line.includes("=useState"));
+const notes = {
+  "command-palette": "Pass your own actions and handle onAction to navigate or run an actual command. Arrow keys and Enter select a result.",
+  "ai-prompt-composer": "Provide models and an asynchronous onSubmit handler. The payload includes the actual File objects; connect your own provider.",
+  "workflow-run-monitor": "Pass steps, activeStep, paused and status from your running job. Handle onPausedChange and onRetry in the application.",
+  "orb-presence": "Use initialState to indicate starting presence. It is a local interactive visual, not an AI service.",
+  "dialog": "The modal uses native dialog. Supply a meaningful title, and use open/onOpenChange for controlled behavior.",
+  "input": "Pair the input with a label using htmlFor and id, or supply an accessible name.",
+  "textarea": "Pair the textarea with a visible label. Native input events are forwarded.",
+  "tooltip": "Provide important information outside the tooltip too; it is supplemental.",
+  "table": "Use TableCaption, TableHeader and TableHead to identify the data and columns.",
+  "glass-prompt": "Connect onSubmit to your own prompt workflow; no request is made by default."
+};
+const examples = {
+  "command-palette": '  return <CommandPalette actions={[{ icon: "+", title: "New project", detail: "Create a workspace", key: "N", group: "Workspace" }]} onAction={action => console.log(action.title)} />;',
+  "ai-prompt-composer": '  return <AIPromptComposer models={["Fast", "Reasoning"]} onSubmit={async request => { console.log(request.prompt, request.model, request.files); }} />;',
+  "workflow-run-monitor": '  const [paused, setPaused] = useState(false);\n  const [step, setStep] = useState(1);\n  return <WorkflowRunMonitor title="Build pipeline" runLabel="Run 42" steps={[["Fetch", "Sources loaded", "2s"], ["Build", "Compiling", "Running"], ["Deploy", "Waiting", "Queued"]]} activeStep={step} paused={paused} status={paused ? "Paused" : "Running"} onPausedChange={setPaused} onRetry={() => setStep(0)} />;'
+};
+const data = registry.items.map(item=>{
+ const group = Object.keys(groups).find(name=>groups[name].includes(item.name));
+ if(!group) throw Error("Missing group: "+item.name);
+ const line=preview.split("\n").find(x=>x.trim().startsWith(item.name+": ") || x.trim().startsWith(JSON.stringify(item.name)+": "));
+ if(!line) throw Error("Missing demo: "+item.name);
+ const jsx=line.trim().slice(line.trim().indexOf(": ")+2).replace(/,$/,"");
+ const used=imports.filter(x=>x.slice(7,x.indexOf(" from ")).replace(/[{}]/g,"").split(",").map(t=>t.trim()).some(n=>new RegExp("<"+n+"(?:[\\s/>])").test(jsx)));
+ const localStates=states.filter(x=>{const names=x.match(/\[(\w+),\s*(\w+)\]/); return names && [names[1],names[2]].some(n=>new RegExp("\\b"+n+"\\b").test(jsx));});
+ const body=examples[item.name] || [...localStates.map(s=>"  "+s.trim()),"  return ("+jsx+");"].join("\n");
+ const usage=['"use client";',...(body.includes("useState(")?['import { useState } from "react";']:[]),...used.map(x=>x.replace("./components/ui/","@/components/ui/")),"","export default function Example() {",body,"}",""].join("\n");
+ const source=fs.readFileSync(item.files[0].path,"utf8");
+ const api=source.split("\n").flatMap((line,i,lines)=>{
+  if(/^export interface /.test(line) && !line.includes("}")) {
+   const end=lines.findIndex((l,j)=>j>i && l==="}");
+   return end>i?[lines.slice(i,end+1).join("\n")]:[line];
+  }
+  if(/^export (interface|type|function|default function) /.test(line)) return [line.replace(/\s*\{$/,"")];
+  return [];
+ }).join("\n\n");
+ return {...item,group,usage,source,api,note:notes[item.name]||"Import the component and use the documented props. Source includes exported types and default values.", dependencies:used.map(x=>x.match(/ui\/([^"]+)/)?.[1]).filter(x=>x && x!==item.name)};
+});
+const output="window.UI_LIBRARY = "+JSON.stringify(data,null,2)+";\n";
+if(process.argv.includes("--check")) {
+ if(fs.readFileSync("library-data.js","utf8")!==output) throw Error("Run node scripts/build-library-docs.mjs to update documentation.");
+} else fs.writeFileSync("library-data.js",output);
+if(process.env.DOC_EXAMPLES_DIR){
+ fs.mkdirSync(process.env.DOC_EXAMPLES_DIR,{recursive:true});
+ for(const item of data) fs.writeFileSync(process.env.DOC_EXAMPLES_DIR+"/"+item.name+".tsx",item.usage);
+}
+console.log("Documentation in sync: "+data.length+" items");

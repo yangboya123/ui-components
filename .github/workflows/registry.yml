@@ -9,6 +9,9 @@ on:
       - "studio.js"
       - "index.html"
       - "registry.html"
+      - "library.html"
+      - "library-data.js"
+      - "scripts/build-library-docs.mjs"
       - "react-preview.*"
       - "scripts/check-catalog.mjs"
       - "scripts/audit-previews.mjs"
@@ -27,6 +30,9 @@ on:
       - "studio.js"
       - "index.html"
       - "registry.html"
+      - "library.html"
+      - "library-data.js"
+      - "scripts/build-library-docs.mjs"
       - "react-preview.*"
       - "scripts/check-catalog.mjs"
       - "scripts/audit-previews.mjs"
@@ -54,6 +60,7 @@ jobs:
       - name: Validate registry metadata and source files
         run: |
           node scripts/check-catalog.mjs
+          node scripts/build-library-docs.mjs --check
           npx --yes shadcn@latest registry validate ./registry.json
 
       - name: Install registry items in a clean React project
@@ -106,6 +113,7 @@ jobs:
           for file in components/ui/*.tsx; do
             test -s "$file"
           done
+          (cd "$GITHUB_WORKSPACE" && DOC_EXAMPLES_DIR="$project/components/examples" node scripts/build-library-docs.mjs --check)
           npx tsc
           cp "$GITHUB_WORKSPACE/scripts/registry-smoke.tsx" registry-smoke.tsx
           ./node_modules/.bin/esbuild registry-smoke.tsx --bundle --platform=browser --format=iife --jsx=automatic --outfile=node_modules/registry-smoke.js

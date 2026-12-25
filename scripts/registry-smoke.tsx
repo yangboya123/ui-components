@@ -39,6 +39,17 @@ function RegistrySmokeApp() {
   const [buttonState, setButtonState] = useState("idle");
   const [page, setPage] = useState(1);
   const [toastVisible, setToastVisible] = useState(true);
+  const [workflowPaused,setWorkflowPaused]=useState(false);
+  const [workflowStep,setWorkflowStep]=useState(1);
+  const [requestStatus,setRequestStatus]=useState("");
+  if (new URLSearchParams(location.search).has("integration")) return <main>
+    <CommandPalette actions={[{icon:"+", title:"Create invoice", detail:"Billing", key:"I", group:"Finance"}]} onAction={a=>setButtonState(a.title)}/>
+    <output data-testid="command-result">{buttonState}</output>
+    <AIPromptComposer models={["Custom model"]} onSubmit={async req=>setRequestStatus(req.model+": "+req.prompt+": "+req.files.map(f=>f.name).join(","))}/>
+    <output data-testid="request-result">{requestStatus}</output>
+    <WorkflowRunMonitor title="Customer pipeline" runLabel="Job 14" steps={[["Compile","Ready","2s"],["Deploy","Running","3s"]]} activeStep={workflowStep} paused={workflowPaused} status={workflowPaused?"Customer paused":"Customer running"} onPausedChange={setWorkflowPaused} onRetry={()=>setWorkflowStep(0)}/>
+    <output data-testid="workflow-step">{workflowStep}</output>
+  </main>;
   if (new URLSearchParams(location.search).has("advanced")) return <main className="mx-auto grid grid-cols-1 max-w-4xl gap-5 p-3 sm:p-6 [&>section]:w-full [&>section]:min-w-0">
     <CommandPalette />
     <AIPromptComposer />
