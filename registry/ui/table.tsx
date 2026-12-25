@@ -5,7 +5,7 @@ export function Table({ className = "", ...props }: TableHTMLAttributes<HTMLTabl
 }
 
 export function TableCaption({ className = "", ...props }: HTMLAttributes<HTMLTableCaptionElement>) {
-  return <caption {...props} className={`mt-3 text-left text-xs text-slate-500 ${className}`} />;
+  return <caption {...props} className={`mt-3 text-left text-xs text-slate-600 ${className}`} />;
 }
 
 export function TableHeader({ className = "", ...props }: HTMLAttributes<HTMLTableSectionElement>) {

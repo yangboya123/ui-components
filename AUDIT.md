@@ -39,3 +39,7 @@ GitHub Actions 最近一次完整运行通过，检查包含：
 - [贡献说明](CONTRIBUTING.md)
 
 新增产品级交互回归：数据搜索及选择、多选增删、文件选择及移除、通知已读、步骤切换、日期清除、热力图选择与分栏键盘调节。
+
+## Visual and accessibility evidence
+
+The visual workflow renders every HTML design in the actual compact preview (with pixel-paint and fit checks), captures contact sheets, and checks all React components with axe WCAG 2.0/2.1 A/AA rules plus desktop and mobile screenshots. Artifacts contain the complete screenshot set and machine-readable results. Animation variants retain visible content when reduced motion is enabled. Automated tests evaluate rendering and accessibility rules rather than subjective aesthetic taste.

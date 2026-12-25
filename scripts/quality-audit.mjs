@@ -23,6 +23,7 @@ try{
  await page.goto(base+"/");
  if(await page.locator(".grid-list a").count()!==registry.items.length)throw Error("Root catalog missing entries");
  await page.screenshot({path:path.join(out,"homepage.png"),fullPage:true});
+ if(mode!=="html"){const photo=await page.screenshot({type:"jpeg",quality:65});console.log("PHOTO_BEGIN:homepage");for(const part of photo.toString("base64").match(/.{1,1600}/g))console.log(part);console.log("PHOTO_END:homepage");}
  // Audit every real React component with axe and capture separate desktop/mobile views.
  if(mode!=="html") for(const item of registry.items){
   await page.setViewportSize({width:960,height:680});
@@ -37,7 +38,11 @@ try{
   report.react.push({name:item.name,violations,overflow});
   if(violations.length||overflow){report.issues.push({name:item.name,violations,overflow});console.log("REACT_ISSUE "+JSON.stringify({name:item.name,violations,overflow}));}
  }
- // Render and screenshot every HTML design in actual compact previews, at both sizes.
+ if(mode!=="html"){
+  await page.setViewportSize({width:1680,height:1320});await page.goto(base+"/library.html");
+  await page.evaluate(items=>{const sheet=document.createElement("div");sheet.id="react-sheet";sheet.style.cssText="position:fixed;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:210px;gap:5px;padding:5px;z-index:99999;background:#ddd";for(const item of items){const cell=document.createElement("div");cell.style.cssText="background:#fff;display:flex;flex-direction:column;min-width:0;overflow:hidden";const label=document.createElement("div");label.textContent=item.title;label.style.cssText="padding:5px;font:12px system-ui";const frame=document.createElement("iframe");frame.src="react-preview.html?item="+item.name+"&embed=1&compact=1";frame.style.cssText="width:100%;border:0;flex:1;min-height:0";cell.append(label,frame);sheet.append(cell);}document.body.append(sheet);},registry.items);await page.waitForTimeout(1000);const photo=await page.locator("#react-sheet").screenshot({type:"jpeg",quality:60,animations:"disabled"});await fs.writeFile(path.join(out,"react-contact-sheet.jpg"),photo);console.log("PHOTO_BEGIN:react");for(const part of photo.toString("base64").match(/.{1,1600}/g))console.log(part);console.log("PHOTO_END:react");
+ }
+ // Render and screenshot every HTML design in actual compact previews.
  if(mode!=="react"){
  await page.setViewportSize({width:1800,height:1000});
  await page.goto(base+"/gallery.html",{waitUntil:"load"});

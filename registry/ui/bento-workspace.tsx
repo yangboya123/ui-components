@@ -46,7 +46,7 @@ export function BentoWorkspace({ title = "Monday, in focus", data, action, class
   return (
     <section aria-label="Workspace overview" className={`mx-auto max-w-4xl space-y-5 rounded-[30px] bg-[#f4f3ee] p-4 text-[#191b1d] sm:p-6 ${className}`}>
       <header className="flex flex-wrap items-end justify-between gap-4 px-1">
-        <div className="min-w-0"><p className="text-xs font-medium text-[#77796f]">Workspace / Overview</p><h2 className="mt-1 break-words text-2xl font-semibold tracking-[-.04em] sm:text-3xl">{title}</h2></div>
+        <div className="min-w-0"><p className="text-xs font-medium text-[#62665d]">Workspace / Overview</p><h2 className="mt-1 break-words text-2xl font-semibold tracking-[-.04em] sm:text-3xl">{title}</h2></div>
         {action}
       </header>
       <div className="grid gap-3 md:grid-cols-12 md:auto-rows-[minmax(116px,auto)]">
@@ -58,10 +58,10 @@ export function BentoWorkspace({ title = "Monday, in focus", data, action, class
           <p className="text-xs text-white/60">Focus time</p><div><p className="break-words text-4xl font-semibold tracking-[-.06em]">{workspace.focusTime}</p><p className="mt-1 text-xs text-white/55">{workspace.focusChange}</p></div>
         </article>
         <article className="flex min-w-0 items-center justify-between gap-3 rounded-[22px] bg-white p-5 md:col-span-5">
-          <div className="min-w-0"><p className="text-xs text-[#77796f]">Next review</p><h3 className="mt-2 break-words text-base font-semibold">{workspace.reviewTitle}</h3><p className="mt-1 text-xs text-[#77796f]">{workspace.reviewTime}</p></div><span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#eee9df] text-lg">↗</span>
+          <div className="min-w-0"><p className="text-xs text-[#62665d]">Next review</p><h3 className="mt-2 break-words text-base font-semibold">{workspace.reviewTitle}</h3><p className="mt-1 text-xs text-[#62665d]">{workspace.reviewTime}</p></div><span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#eee9df] text-lg">↗</span>
         </article>
-        <article className="flex min-w-0 items-center gap-4 rounded-[22px] bg-[#e5e2dc] p-5 md:col-span-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#d1e6d3] text-sm font-semibold text-[#2b5035]">{workspace.noteInitials.slice(0,3)}</span><div className="min-w-0"><p className="text-xs text-[#686b65]">Latest note</p><p className="mt-1 break-words text-sm font-semibold">{workspace.note}</p></div></article>
-        <article className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#dedbd3] bg-[#faf9f6] p-5 md:col-span-8"><div className="min-w-0"><p className="text-xs text-[#77796f]">Up next</p><p className="mt-1 break-words text-sm font-semibold">{workspace.nextTask}</p></div><span className="whitespace-nowrap rounded-full bg-[#ecebe6] px-3 py-1.5 text-xs text-[#53564e]">{Math.max(0,Math.floor(workspace.taskCount))} tasks</span></article>
+        <article className="flex min-w-0 items-center gap-4 rounded-[22px] bg-[#e5e2dc] p-5 md:col-span-4"><span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#d1e6d3] text-sm font-semibold text-[#2b5035]">{workspace.noteInitials.slice(0,3)}</span><div className="min-w-0"><p className="text-xs text-[#555951]">Latest note</p><p className="mt-1 break-words text-sm font-semibold">{workspace.note}</p></div></article>
+        <article className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#dedbd3] bg-[#faf9f6] p-5 md:col-span-8"><div className="min-w-0"><p className="text-xs text-[#62665d]">Up next</p><p className="mt-1 break-words text-sm font-semibold">{workspace.nextTask}</p></div><span className="whitespace-nowrap rounded-full bg-[#ecebe6] px-3 py-1.5 text-xs text-[#53564e]">{Math.max(0,Math.floor(workspace.taskCount))} tasks</span></article>
       </div>
     </section>
   );

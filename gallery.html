@@ -35,6 +35,26 @@ body.dark{--bg:#141715;--panel:#1d211e;--ink:#f5f6f1;--muted:#adb6a9;--line:#343
 const $=id=>document.getElementById(id);
 const polished=new Set(studio.recipes.map(c=>c.name));const selected=new Set(studio.selected);let catalogMode='all';const priorityRank=new Map(studio.priority.map((n,i)=>[n,i]));
 for(const newC of studio.recipes){const old=components.find(c=>c.name===newC.name);if(old){old.variants.unshift(...newC.variants);old.desc=newC.desc;if(newC.reactCode)old.reactCode=newC.reactCode;}else components.unshift(newC);}
+
+// Correct two reduced-motion rendering failures found by screenshot audit.
+// These replacements are the exported source as well as the live preview.
+for(const family of components){
+ if(family.name==="Loader · shimmer bars"){
+   family.variants.forEach((v,index)=>{
+     const compact=index===2, rounded=index===1;
+     v.bg="#f3f5f8";
+     v.code='<style>.shimmer-demo{width:min(100%,340px);padding:'+ (compact?14:20) +'px;border:1px solid #cdd6e3;border-radius:'+(rounded?24:10)+'px;background:#fff;color:#334155;font:13px/1.6 system-ui}.shimmer-demo strong{display:block;margin-bottom:12px;font-size:13px}.shimmer-demo .bar{height:12px;margin:11px 0;border-radius:'+(rounded?12:4)+'px;background:#c8d3e2;position:relative;overflow:hidden}.shimmer-demo .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:translateX(-100%);animation:shimmer-sweep 1.65s infinite}.shimmer-demo .bar:nth-child(3){width:78%}.shimmer-demo .bar:nth-child(4){width:57%}@keyframes shimmer-sweep{to{transform:translateX(100%)}}@media(prefers-reduced-motion:reduce){.shimmer-demo .bar::after{animation:none;opacity:0}}</style><div class="shimmer-demo" role="status" aria-label="Loading content"><strong>Loading content</strong><div class="bar" aria-hidden="true"></div><div class="bar" aria-hidden="true"></div><div class="bar" aria-hidden="true"></div></div>';
+   });
+ }
+ if(family.name==="Word rotator"){
+   family.variants.forEach((v,index)=>{
+     const accent=["#b9f6d2","#ffdfa8","#b8d5ff"][index%3];
+     v.bg="#172523";
+     v.code='<style>.rotator-demo{font:700 clamp(18px,5vw,32px)/1.2 system-ui;color:#f9fafb;display:grid;gap:10px;padding:20px;border-radius:16px;background:#233a34;max-width:100%;width:340px}.rotator-demo small{font:500 12px/1.5 system-ui;color:#d0ddd8}.rotator-demo strong{color:'+accent+';display:block;animation:rotate-word 2.8s ease-in-out infinite}@keyframes rotate-word{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-3px);opacity:.85}}@media(prefers-reduced-motion:reduce){.rotator-demo strong{animation:none;opacity:1;transform:none}}</style><div class="rotator-demo"><small>Build something</small><strong aria-live="polite" data-rotate-word>Remarkable.</strong><script>(()=>{const word=document.currentScript.parentElement.querySelector("[data-rotate-word]");const values=["Remarkable.","Useful.","Beautiful."];let i=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;setInterval(()=>{i=(i+1)%values.length;word.textContent=values[i]},2800)})();<\/script></div>';
+   });
+ }
+}
+
 const removeGeneric=raw=>raw.replace(/<svg\s+onload="\(function\(\)\{var r=document\.body[\s\S]*?"\s+style="display:none"><\/svg>/g,'');
 const translations={zh:{hero:'UI 组件库',desc:'按功能浏览独立组件，调整设计与配色，复制带有完整布局和排版的代码。',all:'全部组件',favorites:'我的收藏',search:'搜索组件名称或功能…',count:'种组件',copy:'复制代码',install:'复制安装命令',details:'预览与源码',design:'设计样式',color:'配色',original:'原始配色',custom:'自定义颜色',prev:'上一页',next:'下一页',recommended:'推荐排序',alphabetical:'名称排序',empty:'没有匹配的组件',copied:'已复制当前版本的代码',fail:'无法复制，请打开源码手动复制'},en:{hero:'UI component library',desc:'Explore components by function. Switch designs and colors within each component, then copy the selected code.',all:'All components',favorites:'Favorites',search:'Search by name or function…',count:'component types',copy:'Copy code',install:'Copy install command',details:'Preview & code',design:'Design',color:'Color',original:'Original colors',custom:'Custom color',prev:'Previous',next:'Next',recommended:'Recommended',alphabetical:'Name A–Z',empty:'No matching components',copied:'Selected code copied',fail:'Copy unavailable; open source and copy manually'}};
 const cn={'Buttons & actions':'按钮与操作','Inputs & forms':'表单与输入','Navigation':'导航','Overlays & feedback':'弹窗与反馈','Data display':'数据展示','Cards & media':'卡片与媒体','Page sections':'页面区块','Visual effects':'视觉动效'};
