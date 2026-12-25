@@ -2,7 +2,7 @@
 
 [![Validate component registry](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml/badge.svg)](https://github.com/yangboya123/ui-components/actions/workflows/registry.yml)
 
-**1,056 个组件系列 · 2,844 套设计**，并提供 **62 个可安装 React + Tailwind 组件**。在线目录支持按类别浏览组件、切换样式与配色、复制代码；registry 用于把可维护组件源码装进自己的项目。
+**493 个独立组件系列 · 2,844 款样式**（保留 1,056 条原始模板），并提供 **62 个可安装 React + Tailwind 组件**。在线目录按真实功能和结构归类组件，同一组件的实色、描边、幽灵、尺寸及旧版样式统一在预览面板内切换，不重复计算组件数量。支持按原始名称搜索、调整配色、复制当前样式的准确源码；registry 用于把可维护组件源码装进自己的项目。
 
 [在线组件目录](https://yangboya123.github.io/ui-components/) · [React 文档](https://yangboya123.github.io/ui-components/library.html) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License
 
@@ -102,7 +102,7 @@ npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-c
 
 使用 React 筛选集中查看具备预览与可安装源码的组件。全部 62 个安装项见 [React 安装目录](https://yangboya123.github.io/ui-components/registry.html)，每项均支持真实 React 预览、复制安装命令和查看源码。
 
-搜索并预览 2,844 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
+搜索并预览 493 个独立组件系列及 2,844 款样式，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
 
 ## React 真实预览
 

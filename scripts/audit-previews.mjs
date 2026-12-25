@@ -133,11 +133,11 @@ try {
   if(sidebarBefore<50)throw Error("Scroll regression test did not reach the desktop sidebar bottom");
   await foundationLink.evaluate(el=>window.__originalFoundationButton=el);
   await foundationLink.click();
-  const found=await scrollPage.evaluate(()=>({names:components.filter(c=>catalogCategory(c)==="Actions").map(c=>c.name),scrollTop:document.querySelector("aside").scrollTop,same:document.querySelector('#nav button[data-category="Actions"]')===window.__originalFoundationButton}));
-  const expectedFoundation=["Button","Button group","Split button","Icon toolbar","Loading button","Copy button","Segmented toggle","Quantity control","Vote buttons","Follow button","Social login","Add to cart","Upload actions","Bulk actions","Media controls","Prev next buttons","Button with shortcut","Button with counter","Full-width block button","Hold to confirm","Undo action","Danger zone","Circular icon button","Pill filters"];
+  const found=await scrollPage.evaluate(()=>({names:catalogFamilies.filter(c=>catalogCategory(c)==="Actions").map(c=>c.name),scrollTop:document.querySelector("aside").scrollTop,same:document.querySelector('#nav button[data-category="Actions"]')===window.__originalFoundationButton}));
+  const expectedFoundation=["Button","Button group","Split button","Icon toolbar","Loading button","Copy button","Segmented control","Quantity control","Vote buttons","Follow button","Social login","Add to cart","Upload actions","Bulk actions","Media controls","Button with shortcut","Button with counter","Hold to confirm","Undo action","Danger zone","Circular icon button","Pill filters"];
   if(!expectedFoundation.every(name=>found.names.includes(name)))throw Error("Missing distinct basic button patterns: "+expectedFoundation.filter(name=>!found.names.includes(name)).join(", "));
-  if(found.names.length<24||!found.same||Math.abs(found.scrollTop-sidebarBefore)>2)throw Error("Basic buttons or sidebar scroll regression: "+JSON.stringify(found));
-  if(await scrollPage.locator("#grid .card").count()!==24)throw Error("Basic buttons are not visible as independent cards");
+  if(found.names.length<18||!found.same||Math.abs(found.scrollTop-sidebarBefore)>2)throw Error("Basic buttons or sidebar scroll regression: "+JSON.stringify(found));
+  if(await scrollPage.locator("#grid .card").count()!==Math.min(found.names.length,24))throw Error("Basic buttons are not visible as independent cards");
   const detailButton=scrollPage.locator("#grid .actions button").nth(20);
   await detailButton.scrollIntoViewIfNeeded();
   const beforeDetail=await scrollPage.evaluate(()=>window.scrollY);
@@ -147,6 +147,27 @@ try {
   await scrollPage.waitForFunction(()=>active===null&&detailReturn===null);
   await scrollPage.waitForFunction(y=>Math.abs(window.scrollY-y)<3,beforeDetail);
   if(await scrollPage.locator("aside").evaluate((el,y)=>Math.abs(el.scrollTop-y)>2,sidebarBefore))throw Error("Detail close moved the sidebar");
+
+  const grouping=await scrollPage.evaluate(()=>{
+    const all=catalogFamilies.flatMap(groupMembers);
+    return {families:catalogFamilies.length,templates:all.length,unique:new Set(all.map(c=>c.name)).size,styles:catalogFamilies.reduce((sum,c)=>sum+designsIn(c),0),buttonSources:groupMembers(sourceByName.get("Button")).map(c=>c.name)};
+  });
+  if(grouping.families!==493||grouping.templates!==1056||grouping.unique!==1056||grouping.styles!==2844)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
+  for(const n of ["Primary button","Ink button","Outline button","Ghost button","Soft tint button"])if(!grouping.buttonSources.includes(n))throw Error("Basic button visual duplicate not merged: "+n);
+  // Old style aliases still find the same family, and switching a series changes both live preview and copied source.
+  await scrollPage.locator("#allTab").evaluate(el=>el.click());
+  await scrollPage.locator("#search").fill("Primary button");
+  const buttonFamily=scrollPage.locator('#grid [data-family="Button"]');
+  if(await buttonFamily.count()!==1)throw Error("Primary button alias did not resolve to one family");
+  await buttonFamily.locator(".actions button").first().click();
+  const series=scrollPage.locator('#detailControls select[aria-label="样式系列"]');
+  await series.selectOption("Ghost button");
+  if(!(await scrollPage.evaluate(()=>active.name==="Ghost button"&&document.querySelector("#detailCode").textContent===code(active))))throw Error("Style series source is not in sync");
+  await scrollPage.locator("#close").click();
+  await scrollPage.waitForFunction(()=>active===null);
+  if(await buttonFamily.locator("iframe").getAttribute("title")!=="Ghost button")throw Error("Selected family source not retained after close");
+  await scrollPage.locator("#search").fill("");
+  console.log("Deduplication verified: "+grouping.families+" families / "+grouping.templates+" source templates / "+grouping.styles+" styles, with working style selection.");
   // Both pagination directions should reveal the catalog title, never the hero.
   await scrollPage.locator("#allTab").evaluate(el=>el.click());
   await scrollPage.locator("#next").evaluate(el=>el.click());
@@ -267,7 +288,7 @@ try {
   if(await docsPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Root catalog mobile overflow");
   if(await docsPage.locator("#nav h2").count()!==4)throw Error("Original grouped navigation missing");
   const counts=await docsPage.evaluate(()=>{const nodes=[...document.querySelectorAll('#nav button[data-category]')].filter(b=>!['all','favorites'].includes(b.dataset.category));return nodes.reduce((n,b)=>n+Number(b.lastElementChild.textContent),0)});
-  if(counts!==1056)throw Error("Grouped navigation lost component families: "+counts);
+  if(counts!==493)throw Error("Grouped navigation lost distinct component families: "+counts);
   await docsPage.locator('#nav button[data-category="Creative buttons"]').click();
   if(!(await docsPage.locator("#grid .card").count()))throw Error("Creative buttons category empty");
   await docsPage.locator("#everydayTab").click();
