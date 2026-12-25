@@ -266,6 +266,13 @@ try {
   await page.getByRole("button", { name: /Retry/ }).click();
   if (!(await page.getByText(/Retry preview/).isVisible())) throw new Error("Workflow retry did not update status");
   if ((await page.getByTestId("skeleton").count()) !== 1) throw new Error("Skeleton did not mount");
+  await page.getByRole("button", { name: /Pause/ }).last().click();
+  if (!(await page.getByText("Ready when you are").isVisible())) throw new Error("Orb Presence state did not update");
+  if (!(await page.getByLabel("Workspace overview").isVisible())) throw new Error("Bento Workspace did not mount");
+  await page.getByRole("button", { name: "Build" }).click();
+  if (!(await page.getByRole("button", { name: "Build" }).getAttribute("aria-pressed") === "true")) throw new Error("Glass Prompt mode did not switch");
+  await page.getByRole("tab", { name: "notes.txt" }).click();
+  if (!(await page.getByText("Plain text").isVisible())) throw new Error("Terminal Workbench file tab did not switch");
   console.log("React registry smoke checks passed: 27 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();

@@ -18,7 +18,7 @@
 
 ## React registry 组件
 
-三个可安装的组件位于 `registry/ui/`：Command palette、AI prompt composer、Workflow run monitor。它们各提供独立的 TSX 源文件，并在根目录 `registry.json` 中登记。
+七个应用级组件位于 `registry/ui/`：Command palette、AI prompt composer、Workflow run monitor、Orb Presence、Bento Workspace、Glass Prompt 和 Terminal Workbench。它们各提供独立的 TSX 源文件，并在根目录 `registry.json` 中登记。
 
 使用 shadcn CLI 安装：
 
@@ -27,6 +27,10 @@ npx shadcn@latest add yangboya123/ui-components/command-palette
 npx shadcn@latest add yangboya123/ui-components/ai-prompt-composer
 npx shadcn@latest add yangboya123/ui-components/workflow-run-monitor
 ```
+
+## 当代设计方向
+
+四个新组件对应不同的信息结构与使用场景：状态光球、非对称工作台、玻璃提示词输入和文件工作台。完整方向说明见 [design directions](docs/design-directions.md)。
 
 ## 设计参考与边界
 

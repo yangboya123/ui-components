@@ -326,6 +326,54 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "orb-presence",
+      "type": "registry:ui",
+      "title": "Orb Presence",
+      "description": "Animated AI assistant state orb with pause/resume controls, reduced-motion support, and live status text.",
+      "files": [
+        {
+          "path": "registry/ui/orb-presence.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-workspace",
+      "type": "registry:ui",
+      "title": "Bento Workspace",
+      "description": "Asymmetric responsive workspace dashboard with varied information density and task progress.",
+      "files": [
+        {
+          "path": "registry/ui/bento-workspace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-prompt",
+      "type": "registry:ui",
+      "title": "Glass Prompt",
+      "description": "Acrylic prompt composer with mode switching, keyboard submit, and ready feedback.",
+      "files": [
+        {
+          "path": "registry/ui/glass-prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal-workbench",
+      "type": "registry:ui",
+      "title": "Terminal Workbench",
+      "description": "Developer workbench with file tabs, syntax-like preview, and copy action.",
+      "files": [
+        {
+          "path": "registry/ui/terminal-workbench.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

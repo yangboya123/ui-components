@@ -27,6 +27,10 @@ import { Separator } from "./components/ui/separator";
 import { CommandPalette } from "./components/ui/command-palette";
 import AIPromptComposer from "./components/ui/ai-prompt-composer";
 import WorkflowRunMonitor from "./components/ui/workflow-run-monitor";
+import { TerminalWorkbench } from "./components/ui/terminal-workbench";
+import { GlassPrompt } from "./components/ui/glass-prompt";
+import { BentoWorkspace } from "./components/ui/bento-workspace";
+import { OrbPresence } from "./components/ui/orb-presence";
 
 function RegistrySmokeApp() {
   const [enabled, setEnabled] = useState(false);
@@ -66,6 +70,10 @@ function RegistrySmokeApp() {
       <CommandPalette />
       <AIPromptComposer />
       <WorkflowRunMonitor />
+      <OrbPresence />
+      <BentoWorkspace />
+      <GlassPrompt />
+      <TerminalWorkbench />
     </main>
   );
 }
