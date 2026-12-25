@@ -165,7 +165,7 @@ try {
       await page.keyboard.press("ArrowRight");
       if (!(await previewFrame.getByText("--canvas:",{exact:false}).isVisible())) throw new Error("HTML workbench keyboard navigation failed");
     } else if (slug === "bento-workspace") {
-      if (!(await previewFrame.getByRole("progressbar",{name:"Weekly progress"}).isVisible())) throw new Error("HTML workspace progress missing");
+      await previewFrame.getByRole("progressbar",{name:"Weekly progress"}).waitFor({state:"visible",timeout:10000});
     }
     await page.locator("#snippetMode").click();
     if (!(await page.locator("#detailCode").textContent()).includes("<style>")) throw new Error(title+" has no HTML source");
