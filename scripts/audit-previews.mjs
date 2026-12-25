@@ -123,6 +123,46 @@ try {
     return { title };
   });
   console.log(`App smoke checks passed: catalog, search, favorites, details/code modes, theme, and language (${appSmoke.title}).`);
+  // Prevent navigation clicks, favorites, detail close and page changes from
+  // resetting the user's desktop or mobile scroll position.
+  const scrollPage=await browser.newPage({viewport:{width:1280,height:540}});
+  await scrollPage.goto(origin+"/index.html",{waitUntil:"load"});
+  const foundationLink=scrollPage.locator('#nav button[data-category="Actions"]');
+  await foundationLink.scrollIntoViewIfNeeded();
+  const sidebarBefore=await scrollPage.locator("aside").evaluate(el=>el.scrollTop);
+  if(sidebarBefore<50)throw Error("Scroll regression test did not reach the desktop sidebar bottom");
+  await foundationLink.evaluate(el=>window.__originalFoundationButton=el);
+  await foundationLink.click();
+  const found=await scrollPage.evaluate(()=>({names:components.filter(c=>catalogCategory(c)==="Actions").map(c=>c.name),scrollTop:document.querySelector("aside").scrollTop,same:document.querySelector('#nav button[data-category="Actions"]')===window.__originalFoundationButton}));
+  const expectedFoundation=["Button","Button group","Split button","Icon toolbar","Loading button","Copy button","Segmented toggle","Quantity control","Vote buttons","Follow button","Social login","Add to cart","Upload actions","Bulk actions","Media controls","Prev next buttons","Button with shortcut","Button with counter","Full-width block button","Hold to confirm","Undo action","Danger zone","Circular icon button","Pill filters"];
+  if(!expectedFoundation.every(name=>found.names.includes(name)))throw Error("Missing distinct basic button patterns: "+expectedFoundation.filter(name=>!found.names.includes(name)).join(", "));
+  if(found.names.length<24||!found.same||Math.abs(found.scrollTop-sidebarBefore)>2)throw Error("Basic buttons or sidebar scroll regression: "+JSON.stringify(found));
+  if(await scrollPage.locator("#grid .card").count()!==24)throw Error("Basic buttons are not visible as independent cards");
+  const detailButton=scrollPage.locator("#grid .actions button").nth(20);
+  await detailButton.scrollIntoViewIfNeeded();
+  const beforeDetail=await scrollPage.evaluate(()=>window.scrollY);
+  if(beforeDetail<100)throw Error("Detail scroll regression test did not reach a deep card");
+  await detailButton.click();
+  await scrollPage.locator("#close").click();
+  await scrollPage.waitForFunction(()=>active===null&&detailReturn===null);
+  await scrollPage.waitForFunction(y=>Math.abs(window.scrollY-y)<3,beforeDetail);
+  if(await scrollPage.locator("aside").evaluate((el,y)=>Math.abs(el.scrollTop-y)>2,sidebarBefore))throw Error("Detail close moved the sidebar");
+  // Both pagination directions should reveal the catalog title, never the hero.
+  await scrollPage.locator("#allTab").evaluate(el=>el.click());
+  await scrollPage.locator("#next").evaluate(el=>el.click());
+  await scrollPage.waitForFunction(()=>window.scrollY>0&&Math.abs(document.querySelector("#catalog").getBoundingClientRect().top-80)<4);
+  if(!(await scrollPage.locator("#page").textContent()).startsWith("2 /"))throw Error("Next page did not update");
+  await scrollPage.locator("#prev").evaluate(el=>el.click());
+  await scrollPage.waitForFunction(()=>window.scrollY>0&&Math.abs(document.querySelector("#catalog").getBoundingClientRect().top-80)<4);
+  await scrollPage.setViewportSize({width:390,height:844});
+  await scrollPage.goto(origin+"/index.html",{waitUntil:"load"});
+  await foundationLink.scrollIntoViewIfNeeded();
+  const mobileBefore=await scrollPage.locator("#nav").evaluate(el=>el.scrollLeft);
+  if(mobileBefore<50)throw Error("Scroll regression test did not reach mobile navigation");
+  await foundationLink.click();
+  if(await scrollPage.locator("#nav").evaluate((el,x)=>Math.abs(el.scrollLeft-x)>2,mobileBefore))throw Error("Mobile category click reset horizontal scroll");
+  console.log("Scroll and foundation button regressions passed: "+found.names.length+" independent button families, persistent desktop/mobile navigation, detail close, pagination.");
+  await scrollPage.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
   if (mobileLayout.content > mobileLayout.viewport + 1) {
