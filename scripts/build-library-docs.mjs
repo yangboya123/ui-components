@@ -88,7 +88,7 @@ const data = registry.items.map(item=>{
  if(!line) throw Error("Missing demo: "+item.name);
  const jsx=line.trim().slice(line.trim().indexOf(": ")+2).replace(/,$/,"");
  const used=imports.filter(x=>x.slice(7,x.indexOf(" from ")).replace(/[{}]/g,"").split(",").map(t=>t.trim()).some(n=>new RegExp("<"+n+"(?:[\\s/>])").test(jsx)));
- const localStates=states.filter(x=>{const names=x.match(/\[(\w+),\s*(\w+)\]/); return names && [names[1],names[2]].some(n=>new RegExp("\\b"+n+"\\b").test(jsx));});
+ const localStates=states.filter(x=>{const names=x.match(/\[(\w+),\s*(\w+)\]/); return names && new RegExp("\\b"+names[2]+"\\b").test(jsx);});
  const body=examples[item.name] || [...localStates.map(s=>"  "+s.trim()),"  return ("+jsx+");"].join("\n");
  const usage=['"use client";',...(/useState(?:<|\()/.test(body)?['import { useState } from "react";']:[]),...used.map(x=>x.replace("./components/ui/","@/components/ui/")),"","export default function Example() {",body,"}",""].join("\n");
  const source=fs.readFileSync(item.files[0].path,"utf8");
