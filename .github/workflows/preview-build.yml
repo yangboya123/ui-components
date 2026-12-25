@@ -50,9 +50,5 @@ jobs:
           CSS
           ./node_modules/.bin/tailwindcss -i input.css -o react-preview.css --minify
           for asset in react-preview.js react-preview.css; do
-            if ! cmp -s "$asset" "$GITHUB_WORKSPACE/$asset"; then
-              echo "ASSET_BEGIN:$asset"
-              base64 -w 1600 "$asset"
-              echo "ASSET_END:$asset"
-            fi
+            cmp "$asset" "$GITHUB_WORKSPACE/$asset"
           done
