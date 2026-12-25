@@ -56,7 +56,7 @@ npx shadcn@latest add yangboya123/ui-components/command-palette yangboya123/ui-c
 
 ## 在线目录
 
-使用 React 筛选集中查看具备预览与可安装源码的组件。全部 33 个安装项见 [registry.json](registry.json)。
+使用 React 筛选集中查看具备预览与可安装源码的组件。全部 33 个安装项见 [React 安装目录](https://yangboya123.github.io/ui-components/registry.html)，可搜索、复制安装命令并查看源码。
 
 搜索并预览 2,841 套设计，调整颜色与尺寸，复制 HTML/CSS/JavaScript 或 React 示例。页面的原型反馈不连接真实业务后端。
 

@@ -39,6 +39,19 @@ function RegistrySmokeApp() {
   const [buttonState, setButtonState] = useState("idle");
   const [page, setPage] = useState(1);
   const [toastVisible, setToastVisible] = useState(true);
+  if (new URLSearchParams(location.search).has("advanced")) return <main className="mx-auto grid grid-cols-1 max-w-4xl gap-5 p-3 sm:p-6 [&>section]:w-full [&>section]:min-w-0">
+    <CommandPalette />
+    <AIPromptComposer />
+    <WorkflowRunMonitor />
+    <OrbPresence />
+    <BentoWorkspace data={{project:"Customer project",headline:"A longer project headline that must wrap without covering the graph.",progress:105,history:[3,12,25,40,60,80,100],note:"A real customer note"}} />
+    <GlassPrompt onSubmit={(prompt, mode)=>setButtonState(mode+": "+prompt)} />
+    <output data-testid="custom-prompt">{buttonState}</output>
+    <TerminalWorkbench title="Customer files" files={[{name:"long-example-configuration-file.json",language:"JSON",lines:["{\\\"version\\\": 1}"]},{name:"documentation-with-a-long-title.md",language:"Markdown",lines:["# Custom documentation"]}]} />
+    <TerminalWorkbench title="Empty workspace" files={[]} />
+    <ChangeReview />
+    <FocusTimeline />
+  </main>;
   return (
     <main>
       <Button data-testid="button" onClick={() => setButtonState("saved")}>Save changes</Button>

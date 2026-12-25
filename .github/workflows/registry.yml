@@ -8,6 +8,7 @@ on:
       - "components.js"
       - "studio.js"
       - "index.html"
+      - "registry.html"
       - "scripts/check-catalog.mjs"
       - "scripts/audit-previews.mjs"
       - "scripts/registry-smoke.tsx"
@@ -24,6 +25,7 @@ on:
       - "components.js"
       - "studio.js"
       - "index.html"
+      - "registry.html"
       - "scripts/check-catalog.mjs"
       - "scripts/audit-previews.mjs"
       - "scripts/registry-smoke.tsx"
@@ -59,7 +61,7 @@ jobs:
           project="$(mktemp -d)"
           cd "$project"
           npm init -y
-          npm install --no-audit --no-fund react@19 react-dom@19 tailwindcss typescript @types/react @types/react-dom playwright esbuild
+          npm install --no-audit --no-fund react@19 react-dom@19 tailwindcss@4 @tailwindcss/cli@4 typescript @types/react @types/react-dom playwright esbuild
           cat > components.json <<'JSON'
           {
             "$schema": "https://ui.shadcn.com/schema.json",
@@ -105,5 +107,11 @@ jobs:
           npx tsc
           cp "$GITHUB_WORKSPACE/scripts/registry-smoke.tsx" registry-smoke.tsx
           ./node_modules/.bin/esbuild registry-smoke.tsx --bundle --platform=browser --format=iife --jsx=automatic --outfile=node_modules/registry-smoke.js
+          cat > registry-smoke.css <<'CSS'
+          @import "tailwindcss";
+          @source "./components";
+          @source "./registry-smoke.tsx";
+          CSS
+          ./node_modules/.bin/tailwindcss -i registry-smoke.css -o node_modules/registry-smoke.css --minify
           ./node_modules/.bin/playwright install --with-deps chromium
           PLAYWRIGHT_NODE_PATH="$project/node_modules" node "$GITHUB_WORKSPACE/scripts/audit-previews.mjs"

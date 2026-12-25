@@ -12,15 +12,21 @@ const { chromium } = require("playwright");
 const files = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/registry.html", "registry.html"],
   ["/components.js", "components.js"],
   ["/studio.js", "studio.js"],
 ]);
 
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url ?? "/", "http://localhost").pathname;
-  if (pathname === "/registry-smoke") {
+  if (pathname === "/registry-smoke" || pathname === "/registry-styled") {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    response.end("<!doctype html><html><body><div id='root'></div><script src='/registry-smoke.js'></script></body></html>");
+    response.end("<!doctype html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>"+(pathname === "/registry-styled"?"<link rel='stylesheet' href='/registry-smoke.css'>":"")+"</head><body><div id='root'></div><script src='/registry-smoke.js'></script></body></html>");
+    return;
+  }
+  if (pathname === "/registry-smoke.css") {
+    response.writeHead(200,{"content-type":"text/css; charset=utf-8"});
+    response.end(await readFile(path.join(nodeModules,"registry-smoke.css")));
     return;
   }
   if (pathname === "/registry-smoke.js") {
@@ -159,6 +165,19 @@ try {
   }
   await page.locator("#search").fill("");
   console.log("Modern catalog checks passed: preview entries, React/HTML source modes and install actions.");
+  const installPage = await browser.newPage({viewport:{width:390,height:844}});
+  await installPage.goto(origin+"/registry.html");
+  if (await installPage.locator(".item").count() !== 33) throw new Error("Installation directory count mismatch");
+  await installPage.locator("#previewOnly").click();
+  if (await installPage.locator(".item").count() !== 9) throw new Error("Installation directory preview filter mismatch");
+  await installPage.locator("#search").fill("terminal-workbench");
+  if (await installPage.locator(".item").count() !== 1) throw new Error("Installation directory search failed");
+  if (await installPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) throw new Error("Installation directory overflows on mobile");
+  await installPage.locator(".item a[href^='index.html?component=']").click();
+  await installPage.waitForURL("**/index.html?component=*");
+  if (!(await installPage.locator("#dialog").isVisible())) throw new Error("Component deep link did not open");
+  await installPage.close();
+  console.log("Installation directory checks passed: search, filter, responsive width, deep link.");
   const batchSize = 24;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {
@@ -325,6 +344,26 @@ try {
   await timeline.getByRole("slider",{name:"Project progress"}).focus();
   await page.keyboard.press("ArrowRight");
   if (await timeline.getByRole("slider",{name:"Project progress"}).inputValue() !== "83") throw new Error("React timeline keyboard adjust failed");
+  const styled = await browser.newPage({viewport:{width:390,height:844}});
+  await styled.goto(origin+"/registry-styled?advanced=1",{waitUntil:"load"});
+  const orb = styled.getByRole("region",{name:"Aster assistant status"});
+  if (await orb.evaluate(el=>getComputedStyle(el).backgroundColor) !== "rgb(16, 19, 29)") throw new Error("Compiled Tailwind styles not applied");
+  if (await styled.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) throw new Error("Styled advanced components overflow mobile viewport");
+  const workspace=styled.getByRole("region",{name:"Workspace overview"});
+  if (await workspace.getByRole("progressbar").getAttribute("aria-valuenow") !== "100") throw new Error("Bento custom progress not clamped");
+  if (!(await workspace.getByText("A real customer note").isVisible())) throw new Error("Bento custom data missing");
+  const customPrompt=styled.getByRole("region",{name:"Glass prompt composer"});
+  await customPrompt.getByRole("button",{name:"Build",exact:true}).click();
+  await customPrompt.getByRole("textbox",{name:"Prompt"}).fill("Custom workflow");
+  await customPrompt.getByRole("button",{name:/Send prompt/}).click();
+  if (await styled.getByTestId("custom-prompt").textContent() !== "Build: Custom workflow") throw new Error("Glass prompt callback not delivered");
+  await styled.getByRole("tab",{name:"documentation-with-a-long-title.md"}).click();
+  if (!(await styled.getByRole("tabpanel").filter({hasText:"# Custom documentation"}).isVisible())) throw new Error("Custom workbench files did not render");
+  if (!(await styled.getByText("No files to preview.").isVisible())) throw new Error("Empty workbench missing empty state");
+  await styled.setViewportSize({width:1200,height:900});
+  if (await styled.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)) throw new Error("Styled advanced components overflow desktop viewport");
+  await styled.close();
+  console.log("Styled React checks passed: compiled Tailwind, mobile and desktop, custom data and callbacks.");
   console.log("React registry smoke checks passed: 33 items mounted; interactive components responded to click and keyboard actions.");
 } finally {
   if (browser) await browser.close();

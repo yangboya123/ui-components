@@ -82,6 +82,11 @@ const variants = modernItems.reduce((sum,item)=>sum+item.variants.length,0) + co
   + signatureItems.reduce((sum, item) => sum + item.variants, 0);
 
 const registry = JSON.parse(read("registry.json"));
+const installPage = read("registry.html");
+const start = installPage.indexOf("const registryItems = ")+ "const registryItems = ".length;
+const end = installPage.indexOf(";\nconst $=",start);
+const installItems = JSON.parse(installPage.slice(start,end));
+if (JSON.stringify(installItems.map(({preview,zh,...item})=>item))!==JSON.stringify(registry.items)) throw new Error("Installation directory is out of sync with registry");
 const catalogSyncedItems = registry.items.filter((item) => ["command-palette", "ai-prompt-composer", "workflow-run-monitor"].includes(item.name));
 for (const item of modernItems) { const registered = registry.items.find(x=>x.name===item.registrySlug); if (!registered || read(registered.files[0].path)!==item.reactCode) throw new Error('Modern catalog source mismatch: '+item.name); }
 const registrySources = catalogSyncedItems.map((item) => read(item.files[0].path));

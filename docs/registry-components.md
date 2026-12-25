@@ -39,9 +39,9 @@ npx shadcn@latest add yangboya123/ui-components/<name>
 | `workflow-run-monitor` | `WorkflowRunMonitor` | 本地暂停/继续/重试预览；工作流服务需自行接入 |
 
 | `orb-presence` | `OrbPresence` | `name`、`initialState`、`className` |
-| `bento-workspace` | `BentoWorkspace` | `title`、`action`、`className` |
+| `bento-workspace` | `BentoWorkspace` | `title`、`data`（项目、进度、历史、评审、活动和任务数据）、`action`、`className` |
 | `glass-prompt` | `GlassPrompt` | `onSubmit(prompt, mode)`、`className` |
-| `terminal-workbench` | `TerminalWorkbench` | 内置文件示例、`className` |
+| `terminal-workbench` | `TerminalWorkbench` | `files`（文件名、语言、行数组）、`title`、`onSelect`、`className` |
 | `change-review` | `ChangeReview` | `file`、`before`、`after`、`onDecision`、`className` |
 | `focus-timeline` | `FocusTimeline` | `initialValue`、`onChange`、`className` |
 
