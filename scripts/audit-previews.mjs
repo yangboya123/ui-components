@@ -85,6 +85,7 @@ try {
   const appSmoke = await page.evaluate(async () => {
     const must = (condition, message) => { if (!condition) throw new Error(message); };
     must(document.querySelector("#grid .card"), "Catalog did not render a component card");
+    must(!document.querySelector("#grid .preview-wrap .favorite"), "Favorite overlay obstructs component preview");
     document.querySelector("#allTab").click();
     must(document.querySelector("#allTab").classList.contains("active"), "All catalog tab did not activate");
     const firstCard = document.querySelector("#grid .card");
