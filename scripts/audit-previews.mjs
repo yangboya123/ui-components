@@ -246,7 +246,8 @@ try {
     ["Cron builder",".cg-n22-cron",async()=>{await frame.locator("[data-f=w]").click();await mustText("#exp","0 9 * * 1")}],
     ["Domain verification",".cg-n22-domain",async()=>{await frame.locator(".go").click();await mustText("#st5","模拟通过")}],
     ["API playground",".cg-n22-playground",async()=>{await frame.locator("select").selectOption("POST");await frame.locator(".go2").click();await mustText("#out",'"created": true')}],
-    ["Poll creator",".cg-n23-poll",async()=>{const before=await frame.locator(".opt2").count();await frame.locator(".add2").click();if(await frame.locator(".opt2").count()!==before+1)throw Error("Poll option did not insert")}]
+    ["Poll creator",".cg-n23-poll",async()=>{const before=await frame.locator(".opt2").count();await frame.locator(".add2").click();if(await frame.locator(".opt2").count()!==before+1)throw Error("Poll option did not insert")}],
+    ["Code editor",".cg-p32-cd",async()=>{await frame.locator('[data-f="registry.json"]').click();await mustText("#cdb","ui-components");await frame.locator("#cdrun").click();await mustText("#cdo","模拟构建完成");await frame.locator("#cdcp").click();await frame.locator("#cdo").filter({hasText:/已复制源码|已选中源码/}).waitFor({state:"visible"});await frame.locator('[data-f="useTheme.ts"]').click();await mustText("#cdb","useTheme")}]
   ];
   for(const [name,selector,check] of importedChecks){
     await refinedPage.evaluate(([name,selector])=>{
@@ -260,7 +261,7 @@ try {
     await check();
   }
   if(refinedErrors.length)throw Error("Imported component runtime errors: "+refinedErrors.join(" | "));
-  console.log("Imported Cron, domain, API and poll interactions passed.");
+  console.log("Imported Cron, domain, API, poll and code editor interactions passed.");
   await refinedPage.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));

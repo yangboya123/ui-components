@@ -1814,7 +1814,10 @@ function repairImportedSources(list){
     code=code.replace("r.insertBefore(d,res)","res.parentElement.insertBefore(d,res)");
     break;
    case "Code editor":
-    code=code.replace("r.querySelector('#cbd5e1')","r.querySelector('#cdb')").replace("▸ 构建通过","▸ 模拟构建完成");
+    code=code.replace("r.querySelector('#cbd5e1')","r.querySelector('#cdb')")
+      .replace("r.querySelectorAll('.cdt button')","r.querySelectorAll('.cdt button[data-f]')")
+      .replace("▸ 构建通过","▸ 模拟构建完成")
+      .replace("function(){var t=this;t.textContent='已复制';setTimeout(function(){t.textContent='复制'},1200)}","async function(){var t=this,ok=false;try{await navigator.clipboard.writeText(FILES[cur]);ok=true}catch(e){var a=document.createElement('textarea');a.value=FILES[cur];a.style.cssText='position:fixed;opacity:0';r.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}if(!ok){var range=document.createRange();range.selectNodeContents(pre);var selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}t.textContent=ok?'已复制':'已选中';out.textContent=ok?'▸ 已复制源码':'▸ 已选中源码，请手动复制';setTimeout(function(){t.textContent='复制'},1200)}");
     break;
    case "Split diff review":
     code=code.replace("r.querySelector('#d1fae5')","r.querySelector('#dfb')");
