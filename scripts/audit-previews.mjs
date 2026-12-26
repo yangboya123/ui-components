@@ -236,12 +236,31 @@ try {
     if(component==="Filter bar"){await frame.locator("[data-status]").selectOption("Active");await mustText("output","2 projects")}
     if(component==="Consent preferences"){await frame.locator("[data-option=analytics]").check();await frame.locator("[data-save]").click();await frame.locator("output").filter({hasText:/Preferences saved locally|Choices confirmed/}).waitFor({state:"visible"})}
     if(component==="Member card"){await frame.getByLabel("Workspace role").selectOption("Admin");await frame.locator("[data-save]").click();await mustText("output","Admin saved")}
-    if(component==="Stepper navigation"){await frame.locator("[data-step='0'] input").fill("Alex");await frame.locator("[data-next]").click();await frame.locator("[data-step='1'] input").fill("Studio");await frame.locator("[data-next]").click();await frame.locator("[data-next]").click();await mustText("output","Setup complete")}
+    if(component==="Stepper navigation"){await frame.locator("[data-step='0'] input").fill("Alex");await frame.locator("[data-next]").click();await frame.locator("[data-step='1'] input").fill("Studio");await frame.locator("[data-next]").click();await frame.locator("[data-next]").click();await mustText("output","Setup complete");await frame.locator("[data-prev]").click();if(await frame.locator("[data-next]").isDisabled())throw Error("Stepper could not resume after completion")}
     if(component==="Popover"){await frame.locator("[data-trigger]").click();await frame.locator("[data-opt='Compact rows']").check();await frame.locator("[data-done]").click();await mustText("output","Compact rows")}
     if(component==="Skeleton"){await mustText("output","Report loaded")}
   }
   if(refinedErrors.length)throw Error("Refined component runtime errors: "+refinedErrors.join(" | "));
   console.log("All "+refinedNames.length+" redesigned editions passed standalone rendering and genuine interaction checks.");
+  const importedChecks=[
+    ["Cron builder",".cg-n22-cron",async()=>{await frame.locator("[data-f=w]").click();await mustText("#exp","0 9 * * 1")}],
+    ["Domain verification",".cg-n22-domain",async()=>{await frame.locator(".go").click();await mustText("#st5","模拟通过")}],
+    ["API playground",".cg-n22-playground",async()=>{await frame.locator("select").selectOption("POST");await frame.locator(".go2").click();await mustText("#out",'"created": true')}],
+    ["Poll creator",".cg-n23-poll",async()=>{const before=await frame.locator(".opt2").count();await frame.locator(".add2").click();if(await frame.locator(".opt2").count()!==before+1)throw Error("Poll option did not insert")}]
+  ];
+  for(const [name,selector,check] of importedChecks){
+    await refinedPage.evaluate(([name,selector])=>{
+      const c=sourceByName.get(name);
+      const i=c.variants.findIndex(v=>!v.refined&&v.code.includes(selector.slice(1)));
+      if(i<0)throw Error("Imported source missing for "+name);
+      state(c).variant=i;state(c).color="";
+      preview(c,document.getElementById("refined-check"),"snippet");
+    },[name,selector]);
+    await frame.locator(selector).waitFor({state:"visible"});
+    await check();
+  }
+  if(refinedErrors.length)throw Error("Imported component runtime errors: "+refinedErrors.join(" | "));
+  console.log("Imported Cron, domain, API and poll interactions passed.");
   await refinedPage.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
@@ -498,7 +517,9 @@ try {
   console.log("Foundation interactive checks passed.");
   await live.close();
   console.log("All 62 live React previews passed: mobile, desktop and actual component rendering.");
-  const batchSize = 24;
+  // Use the reduced-motion accessibility mode for bulk runtime checks; the visual audit runs normal motion.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const batchSize = 16;
   const total = totals.variants;
   for (let offset = 0; offset < total; offset += batchSize) {
     const batchFindings = await page.evaluate(async ({ offset, batchSize }) => {
@@ -510,7 +531,7 @@ try {
         }
       }
       const batch = designs.slice(offset, offset + batchSize);
-      const monitor = "<script>window.__previewErrors=[];addEventListener('error',e=>window.__previewErrors.push(e.message||'Script error'));</" + "script>";
+      const monitor = "<script>window.__previewErrors=[];addEventListener('error',e=>window.__previewErrors.push(e.message||'Script error'));document.addEventListener('DOMContentLoaded',()=>{window.__previewReady=true;});</" + "script>";
       const loaded = await Promise.all(batch.map((design) => new Promise((resolve) => {
         const family = components[design.familyIndex];
         state(family).variant = design.variantIndex;
@@ -520,19 +541,27 @@ try {
         frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
         frame.style.cssText = "position:fixed;left:-10000px;top:0;width:720px;height:520px;border:0";
         const html = documentCode(family).replace("</head>", monitor + "</head>");
-        const timeout = setTimeout(() => resolve({ design, frame, timedOut: true }), 20_000);
-        frame.addEventListener("load", () => {
+        let settled = false;
+        const finish = (timedOut) => {
+          if (settled) return;
+          settled = true;
           clearTimeout(timeout);
-          resolve({ design, frame, timedOut: false });
-        }, { once: true });
+          clearInterval(poll);
+          resolve({ design, frame, timedOut });
+        };
+        const ready = () => { if (frame.contentWindow?.__previewReady && frame.contentDocument?.body) finish(false); };
+        const timeout = setTimeout(() => finish(true), 20_000);
+        const poll = setInterval(ready, 60);
+        frame.addEventListener("load", ready);
         frame.srcdoc = html;
         document.body.append(frame);
       })));
 
       await new Promise((resolve) => setTimeout(resolve, 260));
       const results = await Promise.all(loaded.map(async ({ design, frame, timedOut }) => {
+        try {
         const doc = frame.contentDocument;
-        if (!doc || timedOut) return { ...design, issue: "preview did not finish loading" };
+        if (!doc?.body || timedOut) return { ...design, issue: "preview did not finish loading" };
         const body = doc.body;
         const elements = body.querySelectorAll("button,input,select,textarea,[role=button],[role=tab],svg,canvas,img");
         const visibleBox = [...body.querySelectorAll("*")].some((element) => {
@@ -553,8 +582,9 @@ try {
           return !accessibleName ? `control ${index + 1} has no accessible name` : customRole && element.tabIndex < 0 ? `control ${index + 1} cannot receive keyboard focus` : null;
         }).filter(Boolean);
         const buttons = controls.filter((element) => element.matches("button,a[href],[role=button],[role=tab],[role=switch],[role=checkbox]"));
-        let click = buttons.length ? "no state change or demo feedback" : "no clickable control";
-        if (buttons.length) {
+        const isRefined = !!components[design.familyIndex].variants[design.variantIndex].refined;
+        let click = isRefined ? "covered by dedicated behavioral checks" : buttons.length ? "no state change or demo feedback" : "no clickable control";
+        if (buttons.length && !isRefined) {
           const snapshot = () => {
             const copy = body.cloneNode(true);
             copy.querySelectorAll("script,style,[data-ui-demo-feedback]").forEach((item) => item.remove());
@@ -574,8 +604,8 @@ try {
             ? "responsive"
             : "no state change or demo feedback";
         }
-        frame.remove();
         return { ...design, click, labelIssues };
+        } finally { frame.remove(); }
       }));
       const flagged = results
         .filter((item) => item.issue || item.click === "no state change or demo feedback" || item.labelIssues?.length)
