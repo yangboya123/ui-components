@@ -535,6 +535,7 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const batchSize = 16;
   const total = totals.variants;
+  const craftCoverage={};
   for (let offset = 0; offset < total; offset += batchSize) {
     const batchFindings = await page.evaluate(async ({ offset, batchSize }) => {
       const designs = [];
@@ -577,6 +578,8 @@ try {
         const doc = frame.contentDocument;
         if (!doc?.body || timedOut) return { ...design, issue: "preview did not finish loading" };
         const body = doc.body;
+        const craftReport=components[design.familyIndex].variants[design.variantIndex].craftReport;
+        if(!craftReport?.scoped||!craftReport.changed||!body.querySelector("[data-ui-craft]"))return {...design,issue:"Craft pass missing from the exported preview"};
         const elements = body.querySelectorAll("button,input,select,textarea,[role=button],[role=tab],svg,canvas,img");
         const visibleBox = [...body.querySelectorAll("*")].some((element) => {
           const rect = element.getBoundingClientRect();
@@ -602,6 +605,7 @@ try {
           const snapshot = () => {
             const copy = body.cloneNode(true);
             copy.querySelectorAll("script,style,[data-ui-demo-feedback]").forEach((item) => item.remove());
+            copy.querySelectorAll("[data-ui-craft-paused]").forEach(item=>item.removeAttribute("data-ui-craft-paused"));
             return copy.innerHTML + Array.from(body.querySelectorAll("input,select,textarea")).map((item) => item.value + "|" + item.checked).join(";");
           };
           const before = snapshot();
@@ -624,12 +628,16 @@ try {
       const flagged = results
         .filter((item) => item.issue || item.click === "no state change or demo feedback" || item.labelIssues?.length)
         .map((item) => ({ name: item.name, variant: item.variant, issue: item.issue || (item.labelIssues?.length ? item.labelIssues.join("; ") : item.click) }));
-      return { checked: batch.length, flagged };
+      const craft={};for(const d of batch){const report=components[d.familyIndex].variants[d.variantIndex].craftReport;if(!report)continue;for(const [k,v] of Object.entries(report))if(typeof v==="number")craft[k]=(craft[k]||0)+v;}
+      return { checked: batch.length, flagged, craft };
     }, { offset, batchSize });
     findings.push(...batchFindings.flagged);
+    for(const [k,v] of Object.entries(batchFindings.craft||{}))craftCoverage[k]=(craftCoverage[k]||0)+v;
     console.log(`Checked ${Math.min(offset + batchSize, total)}/${total} designs; ${batchFindings.flagged.length} flagged in this batch.`);
   }
 
+  if(craftCoverage.scoped!==total)throw Error("Craft coverage drift: "+JSON.stringify(craftCoverage));
+  console.log("CRAFT_COVERAGE "+JSON.stringify({designs:total,...craftCoverage}));
   await page.goto(origin + "/registry-smoke", { waitUntil: "load" });
   const byRole = (role, name) => page.getByRole(role, { name });
   await page.getByTestId("button").click();

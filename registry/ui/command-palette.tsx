@@ -68,9 +68,9 @@ export function CommandPalette({ actions = defaultActions, onAction, placeholder
           placeholder={placeholder}
           className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
         />
-        <kbd className="rounded border border-slate-600 px-1.5 py-1 text-[10px] text-slate-400">⌘ K</kbd>
+        <kbd className="rounded border border-slate-600 px-1.5 py-1 text-[11px] text-slate-400">⌘ K</kbd>
       </label>
-      <div className="my-4 flex justify-between text-[10px] uppercase tracking-widest text-slate-400">
+      <div className="my-4 flex justify-between text-[11px] uppercase tracking-widest text-slate-400">
         <span>Quick actions</span><span>↑ ↓ navigate · ↵ run · esc clear</span>
       </div>
       <div id={id + "-actions"} role="listbox" aria-label="Quick actions" className="space-y-1">
@@ -90,7 +90,7 @@ export function CommandPalette({ actions = defaultActions, onAction, placeholder
           >
             <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg border border-slate-700 text-indigo-300">{action.icon}</span>
             <span className="flex-1 text-sm">{action.title}<small className="block text-xs text-slate-400">{action.detail}</small></span>
-            <kbd className="text-[10px] text-slate-400">{action.key}</kbd>
+            <kbd className="text-[11px] text-slate-400">{action.key}</kbd>
           </button>
         )) : <p className="px-3 py-5 text-center text-sm text-slate-400">No matching commands</p>}
       </div>

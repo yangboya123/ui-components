@@ -6,7 +6,7 @@
 
 ### Refined 设计系列
 
-新版优先展示 49 个原创、独立 HTML/CSS/JS 的精修实现，涵盖基础控件、表单、导航、数据和 AI 产品交互。采用真实本地状态、明确回调出口、可访问键盘操作、减少动效支持及可复制样式；不是按配色重复计算组件。通过样式筛选选择 **Refined**，或在组件详情切换原有模板。设计参考 [shadcn/ui](https://ui.shadcn.com)、[Radix Primitives](https://www.radix-ui.com/primitives)、[Magic UI](https://magicui.design) 的公开设计与交互模式，新版源码以本仓库独立实现为主。本轮设计规范采用 [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)、[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 与 [UI Skills](https://github.com/ibelick/skills) 的公开指导，详见 [设计审查规范](DESIGN-QUALITY.md)。历史导入组件与第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+新版优先展示 49 个原创、独立 HTML/CSS/JS 的精修实现，涵盖基础控件、表单、导航、数据和 AI 产品交互。采用真实本地状态、明确回调出口、可访问键盘操作、减少动效支持及可复制样式；不是按配色重复计算组件。通过样式筛选选择 **Refined**，或在组件详情切换原有模板。设计参考 [shadcn/ui](https://ui.shadcn.com)、[Radix Primitives](https://www.radix-ui.com/primitives)、[Magic UI](https://magicui.design) 的公开设计与交互模式，新版源码以本仓库独立实现为主。本轮设计规范采用 [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)、[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 与 [UI Skills](https://github.com/ibelick/skills) 的公开指导，详见 [设计审查规范](DESIGN-QUALITY.md)。全量 Craft 规则现覆盖所有 3,793 套 HTML 样式：按真实组件用途调整信息层级、字号、空间、边界、焦点及动效性能；预览与复制源码一致。62 个 React 源码也纳入检查。历史导入组件与第三方许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 
 [在线组件目录](https://yangboya123.github.io/ui-components/) · [React 文档](https://yangboya123.github.io/ui-components/library.html) · [GitHub 源码](https://github.com/yangboya123/ui-components) · MIT License

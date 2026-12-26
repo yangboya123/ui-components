@@ -19,3 +19,11 @@ Before merging a refined edition, test its primary action, disabled and edge sta
 
 ## Skill-led pass
 Added 12 distinct editions to existing families: password requirements, precision exposure, interface comparison, native FAQ disclosure, breadcrumbs, member presence, inbox triage, keyboard command search, downloadable sample receipt, local transfer queue, incident heat matrix and latency trend. They are prioritized in the existing gallery and the Refined style filter; older variants are preserved. The browser audit includes specific interaction assertions.
+
+## Whole-catalog craft pass
+
+The component-craft module applies the written skill standards to every exported HTML design, in both the gallery preview and copied standalone source. It reads each component's existing CSS and category; it is not a common visual skin or a color generator. Eight role-specific profiles cover control, form, media, data, navigation, feedback, page-section and effect surfaces. It preserves intentionally authored geometry and effects, reviews contrast pairs and readable static text, corrects excessive generic elevations and unnecessary blur, improves dense panel widths and small interaction targets where appropriate, and scopes focus/typographic rules to the individual example. Looping CSS effects pause off screen and resume when visible. Reduced-motion and explicit animation behavior remain intact.
+
+The same audit reviews all 62 React source files. Where tiny text was found, label sizes were improved in the source, built preview, embedded examples and generated documentation together. Components that already meet the checked floor are not unnecessarily rewritten.
+
+The static catalog check covers every source template and design (including the 49 individually refined editions). The full browser regression verifies the craft pass actually reaches all rendered standalone HTML, and records declaration changes by type. These checks do not claim that every component has received a bespoke design-director critique or that sample interactions connect to a real backend.

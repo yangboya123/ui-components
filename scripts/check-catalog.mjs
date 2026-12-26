@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import craft from "../component-craft.js";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 const componentsSource = read("components.js");
@@ -132,3 +133,21 @@ for (const path of ["README.md", "AUDIT.md", "ADVANCED.md"]) {
 }
 
 console.log(`Catalog check passed: ${allNames.size} families / ${variants} designs; ${registry.items.length} registry items valid and ${registrySources.length + modernItems.length} catalog React embeds in sync.`);
+
+// Static coverage of all authored source templates, including preserved variants and visual effects.
+const runtimeStudio = new Function(studioSource+"\nreturn {studio,repairImportedSources};")();
+const merged = components.map(c=>({...c,variants:c.variants.map(v=>({...v}))}));
+for(const c of runtimeStudio.studio.recipes){const old=merged.find(x=>x.name===c.name);if(old)old.variants.unshift(...c.variants);else merged.push(c)}
+runtimeStudio.repairImportedSources(merged);
+const craftAudit={families:merged.length,styles:0,scoped:0,profiles:{}};
+for(const c of merged)for(const [index,v] of c.variants.entries()){
+ const result=craft.refine(c,v,"<div>"+v.code+"</div>",{index});const r=result.report;
+ if(!r.changed||!r.scoped)throw Error("Craft missing for "+c.name+" / "+v.name);
+ craftAudit.styles++;craftAudit.scoped+=r.scoped;
+ const profile=craftAudit.profiles[r.profile]??={styles:0,changes:0};profile.styles++;
+ for(const k of ["contrast","typography","layout","spacing","hierarchy","elevation","motion"]){profile.changes+=r[k];craftAudit[k]=(craftAudit[k]||0)+r[k];}
+}
+if(craftAudit.styles!==variants||craftAudit.scoped!==variants)throw Error("Incomplete craft coverage: "+JSON.stringify(craftAudit));
+const reactReview=registry.items.map(item=>({name:item.name,smallTypography:/text-\[(?:[0-9]|10)px\]/.test(read(item.files[0].path))}));
+if(reactReview.some(v=>v.smallTypography))throw Error("React text remains below the audited typography floor");
+console.log("STATIC_CRAFT_COVERAGE "+JSON.stringify({...craftAudit,reactReviewed:reactReview.length}));

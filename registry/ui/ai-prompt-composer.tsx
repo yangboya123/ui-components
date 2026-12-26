@@ -55,14 +55,14 @@ export default function AIPromptComposer({ models = defaultModels, onSubmit, cla
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-2">
             <input ref={fileInput} type="file" multiple className="sr-only" aria-label="Choose context files" onChange={e => setFiles(Array.from(e.target.files ?? []))} />
-            <button type="button" onClick={() => fileInput.current?.click()} className="rounded-lg border border-slate-700 px-2 py-1.5 text-[10px] text-slate-300">＋ Attach context</button>
-            <button type="button" aria-pressed={web} onClick={() => setWeb(value => !value)} className={web ? "rounded-lg bg-indigo-400/20 px-2 py-1.5 text-[10px] text-indigo-200" : "rounded-lg border border-slate-700 px-2 py-1.5 text-[10px] text-slate-300"}>◉ Search web {web ? "on" : ""}</button>
+            <button type="button" onClick={() => fileInput.current?.click()} className="rounded-lg border border-slate-700 px-2 py-1.5 text-[11px] text-slate-300">＋ Attach context</button>
+            <button type="button" aria-pressed={web} onClick={() => setWeb(value => !value)} className={web ? "rounded-lg bg-indigo-400/20 px-2 py-1.5 text-[11px] text-indigo-200" : "rounded-lg border border-slate-700 px-2 py-1.5 text-[11px] text-slate-300"}>◉ Search web {web ? "on" : ""}</button>
           </div>
           <button type="button" onClick={queuePrompt} disabled={busy} aria-busy={busy} className="rounded-lg bg-violet-300 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-violet-200">{busy ? "Running…" : "Run ↗"}</button>
         </div>
-        {files.length > 0 && <p className="mt-2 truncate text-[10px] text-slate-400" aria-live="polite">Attached locally: {files.map(file => file.name).join(", ")}</p>}
+        {files.length > 0 && <p className="mt-2 truncate text-[11px] text-slate-400" aria-live="polite">Attached locally: {files.map(file => file.name).join(", ")}</p>}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-800 pt-3 text-[10px] text-slate-400">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
         <label className="flex gap-1.5"><input type="checkbox" checked={context} onChange={e => setContext(e.target.checked)} /> Include project context</label>
         <label className="flex gap-1.5"><input type="checkbox" checked={reasoning} onChange={e => setReasoning(e.target.checked)} /> Think step by step</label>
         <span className="ml-auto text-violet-200" role="status" aria-live="polite">{status}</span>

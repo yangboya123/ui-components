@@ -7,7 +7,7 @@
 </style><style>:root{--bg:#fafafc;--paper:#fff;--ink:#182030;--muted:#657084;--line:#e3e6ed;--accent:#4f46e5;--tint:#eeedff;--code:#131a29;--code-ink:#dbeafe}body.dark{--bg:#14161e;--paper:#1c202b;--ink:#f4f5fa;--muted:#abb4c7;--line:#353b4b;--accent:#b4aaff;--tint:#36304e}.brand{font-size:20px;white-space:nowrap}.stage-area iframe{height:500px}.content{max-width:1250px}.doc h1{font-size:clamp(30px,4vw,43px)}@media(max-width:650px){.brand{font-size:16px}.top-links{gap:5px}.stage-area iframe{height:470px}}</style></head><body>
 <header><a class="brand" href="index.html">UI Components</a><div class="top-links"><button class="button mobile-menu" id="menu" aria-controls="sidebar" aria-expanded="false">目录</button><a href="index.html" class="optional">组件目录</a><a href="registry.html" class="optional">安装目录</a><a href="https://github.com/yangboya123/ui-components" class="optional">GitHub</a><button class="button" id="theme" aria-label="切换明暗主题">◐</button></div></header>
 <div class="layout"><aside class="sidebar" id="sidebar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索组件…" aria-label="搜索组件"></label><nav id="nav" aria-label="组件目录"></nav></aside><main class="content" id="main"></main></div><div id="status" role="status" hidden></div>
-<script src="library-data.js"></script><script>
+<script src="library-data.js?v=20261226-craft5"></script><script>
 "use strict";
 const items=window.UI_LIBRARY || [], q=new URLSearchParams(location.search), current=items.find(i=>i.name===q.get("component"));
 const $=id=>document.getElementById(id);
