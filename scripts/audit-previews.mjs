@@ -21,6 +21,7 @@ const files = new Map([
   ["/react-preview.css", "react-preview.css"],
   ["/components.js", "components.js"],
   ["/studio.js", "studio.js"],
+  ["/component-craft.js", "component-craft.js"],
 ]);
 
 const server = createServer(async (request, response) => {

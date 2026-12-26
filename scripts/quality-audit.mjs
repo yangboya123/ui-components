@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 const root=process.env.GITHUB_WORKSPACE||process.cwd();
 const require=createRequire(path.join(process.env.PLAYWRIGHT_NODE_PATH,"package.json"));
 const {chromium}=require("playwright"), axePath=require.resolve("axe-core/axe.min.js"), {PNG}=require("pngjs");
-const allowed=new Set(["index.html","gallery.html","library.html","library-data.js","registry.html","react-preview.html","react-preview.js","react-preview.css","components.js","studio.js"]);
+const allowed=new Set(["index.html","gallery.html","library.html","library-data.js","registry.html","react-preview.html","react-preview.js","react-preview.css","components.js","studio.js","component-craft.js"]);
 const server=createServer(async(req,res)=>{
  let name=new URL(req.url,"http://localhost").pathname.slice(1)||"index.html";
  if(!allowed.has(name)){res.writeHead(404).end();return;}
