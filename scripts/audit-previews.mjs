@@ -77,8 +77,8 @@ try {
     studioLoaded: typeof studio !== "undefined",
     studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
-  if (totals.families !== 1056 || totals.variants !== 2844) {
-    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1056 / 2844. Page errors: ${pageErrors.join(" | ")}`);
+  if (totals.families !== 1353 || totals.variants !== 3781) {
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1353 / 3781. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const appSmoke = await page.evaluate(async () => {
@@ -152,7 +152,7 @@ try {
     const all=catalogFamilies.flatMap(groupMembers);
     return {families:catalogFamilies.length,templates:all.length,unique:new Set(all.map(c=>c.name)).size,styles:catalogFamilies.reduce((sum,c)=>sum+designsIn(c),0),buttonSources:groupMembers(sourceByName.get("Button")).map(c=>c.name)};
   });
-  if(grouping.families!==493||grouping.templates!==1056||grouping.unique!==1056||grouping.styles!==2844)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
+  if(grouping.families!==619||grouping.templates!==1353||grouping.unique!==1353||grouping.styles!==3781)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
   for(const n of ["Primary button","Ink button","Outline button","Ghost button","Soft tint button"])if(!grouping.buttonSources.includes(n))throw Error("Basic button visual duplicate not merged: "+n);
   // Old style aliases still find the same family, and switching a series changes both live preview and copied source.
   await scrollPage.locator("#allTab").evaluate(el=>el.click());
@@ -184,6 +184,65 @@ try {
   if(await scrollPage.locator("#nav").evaluate((el,x)=>Math.abs(el.scrollLeft-x)>2,mobileBefore))throw Error("Mobile category click reset horizontal scroll");
   console.log("Scroll and foundation button regressions passed: "+found.names.length+" independent button families, persistent desktop/mobile navigation, detail close, pagination.");
   await scrollPage.close();
+
+  // Every redesigned edition is rendered as its own standalone source and exercised in a browser.
+  const refinedPage=await browser.newPage({viewport:{width:1024,height:700}});
+  const refinedErrors=[];refinedPage.on("pageerror",e=>refinedErrors.push(e.message));
+  await refinedPage.goto(origin+"/index.html",{waitUntil:"load"});
+  const refinedNames=["Button","Split button","Loading button","Icon toolbar","Hold to confirm","Labelled field","Combobox","Switch","Checkbox group","Radio cards","Tag input","Date range","File drop zone","Tabs","Pagination","Dropdown menu","Modal dialog","Toast","Dataset table","Metric card","Featured plan","Empty state","Progress","Thinking orb","Beam border","Search field","Copy button","Calendar","Kanban","File explorer","Activity feed","Filter bar","Consent preferences","Member card","Stepper navigation","Popover","Skeleton"];
+  const frame=refinedPage.frameLocator("#refined-check");
+  const mustText=async (selector,value)=>{await frame.locator(selector).filter({hasText:value}).waitFor({state:"visible"})};
+  for(const component of refinedNames){
+    await refinedPage.evaluate(name=>{
+      const c=sourceByName.get(name),i=c.variants.findIndex(v=>v.refined);
+      if(i<0)throw Error("Refined source missing for "+name);
+      state(c).variant=i;state(c).color="";
+      if(code(c).includes("data-ui-demo-feedback"))throw Error("Refined code uses generic fake feedback");
+      let f=document.getElementById("refined-check");if(!f){f=document.createElement("iframe");f.id="refined-check";f.style.cssText="position:fixed;z-index:99999;top:80px;left:20px;width:530px;height:490px;border:0;background:white";document.body.append(f)}
+      preview(c,f,"snippet");
+    },component);
+    await frame.locator('[data-refined="'+component+'"]').waitFor({state:"visible"});
+    if(component==="Button"){await frame.getByLabel("Project name").fill("New project");await frame.locator("[data-save]").click();await mustText("output","Saved")}
+    if(component==="Split button"){await frame.getByRole("button",{name:"Choose export format"}).click();await frame.getByRole("menuitem",{name:/JSON/}).click();await frame.locator("[data-export]").click();await mustText("output","JSON selected")}
+    if(component==="Loading button"){await frame.locator("[data-run]").click();await frame.locator("[data-cancel]").click();await mustText("[data-badge]","Cancelled")}
+    if(component==="Icon toolbar"){await frame.locator("[data-format=bold]").click();if(await frame.locator("[data-format=bold]").getAttribute("aria-pressed")!=="true")throw Error("Formatting did not apply")}
+    if(component==="Hold to confirm"){await frame.locator("[data-alternative]").click();await frame.locator("[data-yes]").click();await mustText("output","Confirmed")}
+    if(component==="Labelled field"){await frame.locator("input").fill("!");await frame.getByRole("button",{name:"Continue"}).click();if(await frame.locator("input").getAttribute("aria-invalid")!=="true")throw Error("Validation did not update")}
+    if(component==="Combobox"){await frame.getByRole("combobox").fill("design");await frame.getByRole("option",{name:/Design Systems/}).click();await mustText("output","Design Systems")}
+    if(component==="Switch"){await frame.getByRole("switch",{name:"Weekly digest"}).click();await mustText("output","3 preferences enabled")}
+    if(component==="Checkbox group"){await frame.locator("[data-all]").check();await mustText("output","3 selected")}
+    if(component==="Radio cards"){await frame.locator('input[value="Team"]').check();await mustText("output","Team selected")}
+    if(component==="Tag input"){await frame.locator("input").fill("testing");await frame.locator("input").press("Enter");await mustText(".chips","testing")}
+    if(component==="Date range"){await frame.getByRole("button",{name:"Last 7 days"}).click();await mustText("output","7 days selected")}
+    if(component==="File drop zone"){await frame.locator("input[type=file]").setInputFiles({name:"test.txt",mimeType:"text/plain",buffer:Buffer.from("hello")});await mustText(".files","test.txt")}
+    if(component==="Tabs"){await frame.getByRole("tab",{name:/Activity/}).click();await frame.getByText("Recent activity",{exact:true}).waitFor({state:"visible"})}
+    if(component==="Pagination"){await frame.locator("[data-next]").click();await mustText("output","4–6 of 9")}
+    if(component==="Dropdown menu"){await frame.getByRole("button",{name:"Document actions"}).click();await frame.getByRole("menuitem",{name:/Rename/}).click();await mustText("output","Rename selected")}
+    if(component==="Modal dialog"){await frame.locator("[data-open]").click();await frame.locator("[data-name-input]").fill("New workspace");await frame.getByRole("button",{name:"Save",exact:true}).click();await mustText("[data-name]","New workspace")}
+    if(component==="Toast"){await frame.locator("[data-archive]").click();await frame.locator("[data-undo]").click();await mustText("output","Draft restored")}
+    if(component==="Dataset table"){await frame.getByLabel("Search invoices").fill("Orbit");await mustText("output","1 of 4 invoices");await mustText("tbody","Orbit Studio")}
+    if(component==="Metric card"){await frame.locator("[data-period='90']").click();await mustText(".metric","$92,310")}
+    if(component==="Featured plan"){await frame.locator("[data-cycle=annual]").click();await mustText(".price","$23.20")}
+    if(component==="Empty state"){await frame.locator("[data-create]").click();await mustText("output","Draft created")}
+    if(component==="Progress"){await frame.locator("input").nth(1).check();await mustText("output","2 of 3 complete")}
+    if(component==="Thinking orb"){await frame.locator("button[data-mode=done]").click();await mustText("output","Ready")}
+    if(component==="Beam border"){await frame.locator("[data-sync]").click();await mustText("[data-state]","Paused")}
+    if(component==="Search field"){await frame.getByLabel("Search documentation").fill("theme");await mustText("output","1 matching pages")}
+    if(component==="Copy button"){await frame.locator("[data-copy]").click();await frame.locator("output").filter({hasText:/Command copied|Command selected/}).waitFor({state:"visible"})}
+    if(component==="Calendar"){await frame.locator("[data-next]").click();await frame.locator(".calendar button").first().click();if((await frame.locator("output").textContent())==="Choose a date")throw Error("Calendar date not selected")}
+    if(component==="Kanban"){await frame.getByRole("button",{name:"Move Search UI to In progress"}).click();await mustText("output","Search UI moved to In progress")}
+    if(component==="File explorer"){await frame.locator('[data-file="README.md"]').click();await mustText("output","README.md")}
+    if(component==="Activity feed"){await frame.locator("[data-read]").click();await mustText("output","0 unread updates")}
+    if(component==="Filter bar"){await frame.locator("[data-status]").selectOption("Active");await mustText("output","2 projects")}
+    if(component==="Consent preferences"){await frame.locator("[data-option=analytics]").check();await frame.locator("[data-save]").click();await frame.locator("output").filter({hasText:/Preferences saved locally|Choices confirmed/}).waitFor({state:"visible"})}
+    if(component==="Member card"){await frame.getByLabel("Workspace role").selectOption("Admin");await frame.locator("[data-save]").click();await mustText("output","Admin saved")}
+    if(component==="Stepper navigation"){await frame.locator("[data-step='0'] input").fill("Alex");await frame.locator("[data-next]").click();await frame.locator("[data-step='1'] input").fill("Studio");await frame.locator("[data-next]").click();await frame.locator("[data-next]").click();await mustText("output","Setup complete")}
+    if(component==="Popover"){await frame.locator("[data-trigger]").click();await frame.locator("[data-opt='Compact rows']").check();await frame.locator("[data-done]").click();await mustText("output","Compact rows")}
+    if(component==="Skeleton"){await mustText("output","Report loaded")}
+  }
+  if(refinedErrors.length)throw Error("Refined component runtime errors: "+refinedErrors.join(" | "));
+  console.log("All "+refinedNames.length+" redesigned editions passed standalone rendering and genuine interaction checks.");
+  await refinedPage.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
   if (mobileLayout.content > mobileLayout.viewport + 1) {
@@ -284,11 +343,11 @@ try {
   if(await docsPage.locator(".brand").textContent()!=="UI Components")throw Error("Original catalog branding was not restored");
   if(await docsPage.locator("#grid .card").count()===0)throw Error("Root catalog is empty");
   const rootCounts=await docsPage.evaluate(()=>({families:components.length,designs:components.reduce((sum,c)=>sum+c.variants.length,0)}));
-  if(rootCounts.families!==1056||rootCounts.designs!==2844)throw Error("Root catalog lost examples");
+  if(rootCounts.families!==1353||rootCounts.designs!==3781)throw Error("Root catalog lost examples");
   if(await docsPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Root catalog mobile overflow");
   if(await docsPage.locator("#nav h2").count()!==4)throw Error("Original grouped navigation missing");
   const counts=await docsPage.evaluate(()=>{const nodes=[...document.querySelectorAll('#nav button[data-category]')].filter(b=>!['all','favorites'].includes(b.dataset.category));return nodes.reduce((n,b)=>n+Number(b.lastElementChild.textContent),0)});
-  if(counts!==493)throw Error("Grouped navigation lost distinct component families: "+counts);
+  if(counts!==619)throw Error("Grouped navigation lost distinct component families: "+counts);
   await docsPage.locator('#nav button[data-category="Creative buttons"]').click();
   if(!(await docsPage.locator("#grid .card").count()))throw Error("Creative buttons category empty");
   await docsPage.locator("#everydayTab").click();
@@ -636,5 +695,5 @@ if (findings.length) {
   console.error(JSON.stringify(findings.slice(0, 50), null, 2));
   process.exitCode = 1;
 } else {
-  console.log("Full preview audit passed: all 2,844 designs rendered and showed a control response or a clear prototype boundary.");
+  console.log("Full preview audit passed: all 3,781 designs rendered and showed a control response or a clear prototype boundary.");
 }

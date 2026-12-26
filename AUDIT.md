@@ -2,7 +2,7 @@
 
 ## 当前内容
 
-- 493 个去重后的组件系列、1,056 条原始模板、2,844 套样式，全部保留可预览与复制。
+- 619 个去重后的组件系列、1,353 条原始模板、3,781 套样式，全部保留可预览与复制。
 - 62 个 shadcn registry React + Tailwind 组件：41 个基础/交互组件、3 个应用级组件、6 个当代设计方向、8 个产品级交互组件和 4 个高级产品界面。
 - MIT 许可证。
 
@@ -17,7 +17,7 @@ GitHub Actions 最近一次完整运行通过，检查包含：
 - React 安装目录搜索、预览筛选和详情深链接。
 - 全部 62 个公开 React 预览在 390px 和 1200px 下真实渲染，无横向溢出；62 个 React 目录入口与源码预览同步。
 - 通过 Tailwind CSS 编译真实 React 组件样式，检查高级组件的移动端、桌面宽度、自定义数据和回调。
-- 2,844 套预览的加载、空白内容和运行时脚本错误。
+- 3,781 套预览的加载、空白内容和运行时脚本错误。
 - 每套预览内全部可交互控件的可访问名称、ARIA 自定义控件键盘焦点，以及控件触发后的脚本错误和响应反馈。
 
 这些是可重复的自动验收项，不代表已经做了所有浏览器版本、屏幕阅读器和产品业务后端的人工验收。上传、保存、支付等服务仍需由使用项目接入。
@@ -43,3 +43,7 @@ GitHub Actions 最近一次完整运行通过，检查包含：
 ## Visual and accessibility evidence
 
 The visual workflow renders every HTML design in the actual compact preview (with pixel-paint and fit checks), captures contact sheets, and checks all React components with axe WCAG 2.0/2.1 A/AA rules plus desktop and mobile screenshots. Artifacts contain the complete screenshot set and machine-readable results. Animation variants retain visible content when reduced motion is enabled. Automated tests evaluate rendering and accessibility rules rather than subjective aesthetic taste.
+
+## Refined 设计回归
+
+37 个精修版本逐一使用独立源码在浏览器内验证交互，禁止使用通用假反馈脚本；包含表单验证、筛选与排序、键盘菜单、文件选择、分页、编辑、取消、撤销及状态驱动动效。现有新增模板保留在各自功能系列中；单独统计 619 个目录系列、1,353 条模板及 3,781 款样式。
