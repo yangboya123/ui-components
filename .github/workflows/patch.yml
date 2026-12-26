@@ -1,0 +1,34 @@
+{
+  "name": "apply-patch",
+  "on": {
+    "push": {
+      "branches": [
+        "main"
+      ],
+      "paths": [
+        "patch.js"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "jobs": {
+    "apply": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "name": "apply",
+          "run": "node patch.js"
+        },
+        {
+          "name": "commit",
+          "run": "git config user.name patch-bot && git config user.email patch-bot@users.noreply.github.com && git add components.js && git commit -m apply-component-patch && git push"
+        }
+      ]
+    }
+  }
+}
