@@ -77,8 +77,8 @@ try {
     studioLoaded: typeof studio !== "undefined",
     studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
-  if (totals.families !== 1353 || totals.variants !== 3781) {
-    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1353 / 3781. Page errors: ${pageErrors.join(" | ")}`);
+  if (totals.families !== 1353 || totals.variants !== 3793) {
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1353 / 3793. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const appSmoke = await page.evaluate(async () => {
@@ -152,7 +152,7 @@ try {
     const all=catalogFamilies.flatMap(groupMembers);
     return {families:catalogFamilies.length,templates:all.length,unique:new Set(all.map(c=>c.name)).size,styles:catalogFamilies.reduce((sum,c)=>sum+designsIn(c),0),buttonSources:groupMembers(sourceByName.get("Button")).map(c=>c.name)};
   });
-  if(grouping.families!==619||grouping.templates!==1353||grouping.unique!==1353||grouping.styles!==3781)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
+  if(grouping.families!==619||grouping.templates!==1353||grouping.unique!==1353||grouping.styles!==3793)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
   for(const n of ["Primary button","Ink button","Outline button","Ghost button","Soft tint button"])if(!grouping.buttonSources.includes(n))throw Error("Basic button visual duplicate not merged: "+n);
   // Old style aliases still find the same family, and switching a series changes both live preview and copied source.
   await scrollPage.locator("#allTab").evaluate(el=>el.click());
@@ -189,7 +189,7 @@ try {
   const refinedPage=await browser.newPage({viewport:{width:1024,height:700}});
   const refinedErrors=[];refinedPage.on("pageerror",e=>refinedErrors.push(e.message));
   await refinedPage.goto(origin+"/index.html",{waitUntil:"load"});
-  const refinedNames=["Button","Split button","Loading button","Icon toolbar","Hold to confirm","Labelled field","Combobox","Switch","Checkbox group","Radio cards","Tag input","Date range","File drop zone","Tabs","Pagination","Dropdown menu","Modal dialog","Toast","Dataset table","Metric card","Featured plan","Empty state","Progress","Thinking orb","Beam border","Search field","Copy button","Calendar","Kanban","File explorer","Activity feed","Filter bar","Consent preferences","Member card","Stepper navigation","Popover","Skeleton"];
+  const refinedNames=["Button","Split button","Loading button","Icon toolbar","Hold to confirm","Labelled field","Combobox","Switch","Checkbox group","Radio cards","Tag input","Date range","File drop zone","Tabs","Pagination","Dropdown menu","Modal dialog","Toast","Dataset table","Metric card","Featured plan","Empty state","Progress","Thinking orb","Beam border","Search field","Copy button","Calendar","Kanban","File explorer","Activity feed","Filter bar","Consent preferences","Member card","Stepper navigation","Popover","Skeleton","Password input","Slider","Before / after","Accordion","Breadcrumbs","Avatar group","Notification center","Command palette","Paper receipt","Upload progress","Heat matrix","Multi line chart"];
   const frame=refinedPage.frameLocator("#refined-check");
   const mustText=async (selector,value)=>{await frame.locator(selector).filter({hasText:value}).waitFor({state:"visible"})};
   for(const component of refinedNames){
@@ -239,6 +239,19 @@ try {
     if(component==="Stepper navigation"){await frame.locator("[data-step='0'] input").fill("Alex");await frame.locator("[data-next]").click();await frame.locator("[data-step='1'] input").fill("Studio");await frame.locator("[data-next]").click();await frame.locator("[data-next]").click();await mustText("output","Setup complete");await frame.locator("[data-prev]").click();if(await frame.locator("[data-next]").isDisabled())throw Error("Stepper could not resume after completion")}
     if(component==="Popover"){await frame.locator("[data-trigger]").click();await frame.locator("[data-opt='Compact rows']").check();await frame.locator("[data-done]").click();await mustText("output","Compact rows")}
     if(component==="Skeleton"){await mustText("output","Report loaded")}
+    if(component==="Password input"){await frame.getByLabel("New password").fill("StrongPass2026!");await mustText("output","All requirements met");await frame.locator("[data-show]").click();if(await frame.getByLabel("New password").getAttribute("type")!=="text")throw Error("Password reveal failed")}
+    if(component==="Slider"){await frame.locator("[data-reset]").click();await mustText("output","0.0 EV");await frame.locator("[data-inc]").click();await mustText("output","+0.1 EV")}
+    if(component==="Before / after"){await frame.locator("[data-new]").click();await mustText("output","0% before");await frame.getByLabel("Split position").focus();await frame.getByLabel("Split position").press("ArrowRight");await mustText("output","1% before")}
+    if(component==="Accordion"){await frame.locator("summary").nth(1).click();if(!await frame.locator("details").nth(1).evaluate(e=>e.open)||await frame.locator("details").nth(0).evaluate(e=>e.open))throw Error("Accordion did not enforce single answer")}
+    if(component==="Breadcrumbs"){await frame.locator("[data-level='2']").click();await mustText("output","Home / Studio / Projects");if(await frame.locator("[data-level='2']").getAttribute("aria-current")!=="page")throw Error("Breadcrumb current item failed")}
+    if(component==="Avatar group"){await frame.locator("[data-member='3']").click();await mustText("[data-person]","Mia Reed");await mustText("output","Away")}
+    if(component==="Notification center"){await frame.locator("[data-filter='unread']").click();await frame.locator("[data-mark]").click();await mustText("output","0 unread updates");if(await frame.locator(".notice:visible").count())throw Error("Read items not hidden")}
+    if(component==="Command palette"){await frame.getByLabel("Find an action").fill("export");await mustText("output","1 commands available");await frame.getByLabel("Find an action").press("Enter");await mustText("output","Selected: Export report")}
+    if(component==="Paper receipt"){const download=refinedPage.waitForEvent("download");await frame.locator("[data-download]").click();const file=await download;if(file.suggestedFilename()!=="sample-receipt-ST-2094.txt")throw Error("Receipt filename invalid");await mustText("output","Receipt prepared for download")}
+    if(component==="Upload progress"){await frame.locator("[data-toggle]").click();await mustText("output","Transferring");await frame.locator("[data-toggle]").click();await mustText("output","Paused");await frame.locator("[data-cancel]").click();await mustText("output","Cancelled")}
+    if(component==="Heat matrix"){await frame.getByLabel("Reporting week").selectOption("1");await frame.locator("[data-index='0']").click();await mustText("output","Monday 09:00 — 1 incidents")}
+    if(component==="Multi line chart"){await frame.locator("[data-range='1']").click();await mustText("output","7d peak: 94 ms");await mustText("[data-current]","58 ms")}
+
   }
   if(refinedErrors.length)throw Error("Refined component runtime errors: "+refinedErrors.join(" | "));
   console.log("All "+refinedNames.length+" redesigned editions passed standalone rendering and genuine interaction checks.");
@@ -363,7 +376,7 @@ try {
   if(await docsPage.locator(".brand").textContent()!=="UI Components")throw Error("Original catalog branding was not restored");
   if(await docsPage.locator("#grid .card").count()===0)throw Error("Root catalog is empty");
   const rootCounts=await docsPage.evaluate(()=>({families:components.length,designs:components.reduce((sum,c)=>sum+c.variants.length,0)}));
-  if(rootCounts.families!==1353||rootCounts.designs!==3781)throw Error("Root catalog lost examples");
+  if(rootCounts.families!==1353||rootCounts.designs!==3793)throw Error("Root catalog lost examples");
   if(await docsPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Root catalog mobile overflow");
   if(await docsPage.locator("#nav h2").count()!==4)throw Error("Original grouped navigation missing");
   const counts=await docsPage.evaluate(()=>{const nodes=[...document.querySelectorAll('#nav button[data-category]')].filter(b=>!['all','favorites'].includes(b.dataset.category));return nodes.reduce((n,b)=>n+Number(b.lastElementChild.textContent),0)});
@@ -726,5 +739,5 @@ if (findings.length) {
   console.error(JSON.stringify(findings.slice(0, 50), null, 2));
   process.exitCode = 1;
 } else {
-  console.log("Full preview audit passed: all 3,781 designs rendered and showed a control response or a clear prototype boundary.");
+  console.log("Full preview audit passed: all 3,793 designs rendered and showed a control response or a clear prototype boundary.");
 }
