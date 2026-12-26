@@ -78,8 +78,8 @@ try {
     studioLoaded: typeof studio !== "undefined",
     studioRecipes: typeof studio !== "undefined" ? studio.recipes.length : 0,
   }));
-  if (totals.families !== 1353 || totals.variants !== 3793) {
-    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1353 / 3793. Page errors: ${pageErrors.join(" | ")}`);
+  if (totals.families !== 1353 || totals.variants !== 3803) {
+    throw new Error(`Browser loaded ${JSON.stringify(totals)}; expected 1353 / 3803. Page errors: ${pageErrors.join(" | ")}`);
   }
 
   const appSmoke = await page.evaluate(async () => {
@@ -154,7 +154,7 @@ try {
     const all=catalogFamilies.flatMap(groupMembers);
     return {families:catalogFamilies.length,templates:all.length,unique:new Set(all.map(c=>c.name)).size,styles:catalogFamilies.reduce((sum,c)=>sum+designsIn(c),0),buttonSources:groupMembers(sourceByName.get("Button")).map(c=>c.name)};
   });
-  if(grouping.families!==619||grouping.templates!==1353||grouping.unique!==1353||grouping.styles!==3793)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
+  if(grouping.families!==619||grouping.templates!==1353||grouping.unique!==1353||grouping.styles!==3803)throw Error("Grouped catalog lost source templates or styles: "+JSON.stringify(grouping));
   for(const n of ["Primary button","Ink button","Outline button","Ghost button","Soft tint button"])if(!grouping.buttonSources.includes(n))throw Error("Basic button visual duplicate not merged: "+n);
   // Old style aliases still find the same family, and switching a series changes both live preview and copied source.
   await scrollPage.locator("#allTab").evaluate(el=>el.click());
@@ -191,7 +191,7 @@ try {
   const refinedPage=await browser.newPage({viewport:{width:1024,height:700}});
   const refinedErrors=[];refinedPage.on("pageerror",e=>refinedErrors.push(e.message));
   await refinedPage.goto(origin+"/index.html",{waitUntil:"load"});
-  const refinedNames=["Button","Split button","Loading button","Icon toolbar","Hold to confirm","Labelled field","Combobox","Switch","Checkbox group","Radio cards","Tag input","Date range","File drop zone","Tabs","Pagination","Dropdown menu","Modal dialog","Toast","Dataset table","Metric card","Featured plan","Empty state","Progress","Thinking orb","Beam border","Search field","Copy button","Calendar","Kanban","File explorer","Activity feed","Filter bar","Consent preferences","Member card","Stepper navigation","Popover","Skeleton","Password input","Slider","Before / after","Accordion","Breadcrumbs","Avatar group","Notification center","Command palette","Paper receipt","Upload progress","Heat matrix","Multi line chart"];
+  const refinedNames=["Button","Split button","Loading button","Icon toolbar","Hold to confirm","Labelled field","Combobox","Switch","Checkbox group","Radio cards","Tag input","Date range","File drop zone","Tabs","Pagination","Dropdown menu","Modal dialog","Toast","Dataset table","Metric card","Featured plan","Empty state","Progress","Thinking orb","Beam border","Search field","Copy button","Calendar","Kanban","File explorer","Activity feed","Filter bar","Consent preferences","Member card","Stepper navigation","Popover","Skeleton","Password input","Slider","Before / after","Accordion","Breadcrumbs","Avatar group","Notification center","Command palette","Paper receipt","Upload progress","Heat matrix","Multi line chart","Streaming reply","Diff viewer","Log viewer","Canvas comment pins","Gantt timeline","Device sessions","Suggestion review","Responsive preview bar","Slash command editor","Plan compare"];
   const frame=refinedPage.frameLocator("#refined-check");
   const mustText=async (selector,value)=>{await frame.locator(selector).filter({hasText:value}).waitFor({state:"visible"})};
   for(const component of refinedNames){
@@ -253,6 +253,17 @@ try {
     if(component==="Upload progress"){await frame.locator("[data-toggle]").click();await mustText("output","Transferring");await frame.locator("[data-toggle]").click();await mustText("output","Paused");await frame.locator("[data-cancel]").click();await mustText("output","Cancelled")}
     if(component==="Heat matrix"){await frame.getByLabel("Reporting week").selectOption("1");await frame.locator("[data-index='0']").click();await mustText("output","Monday 09:00 — 1 incidents")}
     if(component==="Multi line chart"){await frame.locator("[data-range='1']").click();await mustText("output","7d peak: 94 ms");await mustText("[data-current]","58 ms")}
+    if(["Streaming reply","Diff viewer","Log viewer","Canvas comment pins","Gantt timeline","Device sessions","Suggestion review","Responsive preview bar","Slash command editor","Plan compare"].includes(component)){await frame.locator("[data-refined]").evaluate(el=>el.addEventListener("ui-components:action",e=>el.dataset.lastAction=JSON.stringify(e.detail)));}
+    if(component==="Streaming reply"){await frame.locator("[data-run]").click();await frame.locator("[data-pause]").click();await mustText("[data-state]","Paused");await frame.locator("[data-cite]").click();await mustText("[data-proof]","Customer interviews");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Diff viewer"){await frame.locator("[data-accept]").click();await mustText("output","Patch accepted");await frame.locator("[data-undo]").click();await frame.locator("[data-reject]").click();await mustText("output","Patch rejected");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Log viewer"){await frame.locator("[data-level-select]").selectOption("ERROR");await mustText("output","1 matching events");await frame.locator("[data-find]").fill("missing");await mustText("output","0 matching events");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Canvas comment pins"){await frame.locator("[data-pin='1']").click();await mustText("[data-author]","Noah");await frame.locator("[data-resolve]").click();await mustText("[data-count]","1 open");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Gantt timeline"){await frame.locator("[data-task='Design']").click();await frame.locator("[data-complete]").click();await mustText("[data-selected]","Design · complete");await mustText("output","1 of 3 complete");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Device sessions"){await frame.locator("[data-revoke]").click();await frame.locator("[data-no]").click();await frame.locator("[data-revoke]").click();await frame.locator("[data-yes]").click();await mustText("[data-count]","1 device");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Suggestion review"){await frame.locator("[data-accept]").click();await frame.locator("[data-reject]").click();await mustText("[data-paper]","clear decision");await frame.locator("[data-undo]").click();await mustText("[data-number]","2 of 2");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Responsive preview bar"){await frame.locator("button[data-size='phone']").click();await mustText("[data-width]","390 px");if(await frame.locator("[data-device]").getAttribute("data-size")!=="phone")throw Error("Viewport layout stale");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Slash command editor"){await frame.locator("[data-editor]").fill("/");await frame.locator("[data-block='task']").click();if(await frame.locator("[data-editor]").inputValue()!=="- [ ] Task")throw Error("Text not inserted");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
+    if(component==="Plan compare"){await frame.locator("[data-period='annual']").click();await mustText("[data-total-pro]","$240/yr");await frame.locator("[data-plan='Pro']").click();await mustText("output","Pro selected · annual");const event=JSON.parse(await frame.locator("[data-refined]").getAttribute("data-last-action")||"null");if(event?.component!==component||!event.action)throw Error("Missing action event: "+component)}
 
   }
   if(refinedErrors.length)throw Error("Refined component runtime errors: "+refinedErrors.join(" | "));
@@ -277,6 +288,7 @@ try {
   }
   if(refinedErrors.length)throw Error("Imported component runtime errors: "+refinedErrors.join(" | "));
   console.log("Imported Cron, domain, API, poll and code editor interactions passed.");
+  await refinedPage.goto(origin+"/?collection=showcase",{waitUntil:"load"});if(await refinedPage.locator("#styleFilter").inputValue()!=="Featured")throw Error("Featured route not selected");if(await refinedPage.locator("#grid .card").count()!==10)throw Error("Featured collection count drift");const url=await refinedPage.evaluate(()=>{const c=sourceByName.get("Diff viewer");state(c).variant=c.variants.findIndex(v=>v.showcase);return componentShareURL(c,"snippet")});await refinedPage.goto(url,{waitUntil:"load"});await refinedPage.frameLocator("#detailPreview").locator('[data-showcase="Reviewable patch"]').waitFor({state:"visible"});if(!(await refinedPage.locator("#shareDetail").isVisible()))throw Error("Share control missing");
   await refinedPage.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));
@@ -378,7 +390,7 @@ try {
   if(await docsPage.locator(".brand").textContent()!=="UI Components")throw Error("Original catalog branding was not restored");
   if(await docsPage.locator("#grid .card").count()===0)throw Error("Root catalog is empty");
   const rootCounts=await docsPage.evaluate(()=>({families:components.length,designs:components.reduce((sum,c)=>sum+c.variants.length,0)}));
-  if(rootCounts.families!==1353||rootCounts.designs!==3793)throw Error("Root catalog lost examples");
+  if(rootCounts.families!==1353||rootCounts.designs!==3803)throw Error("Root catalog lost examples");
   if(await docsPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Root catalog mobile overflow");
   if(await docsPage.locator("#nav h2").count()!==4)throw Error("Original grouped navigation missing");
   const counts=await docsPage.evaluate(()=>{const nodes=[...document.querySelectorAll('#nav button[data-category]')].filter(b=>!['all','favorites'].includes(b.dataset.category));return nodes.reduce((n,b)=>n+Number(b.lastElementChild.textContent),0)});
@@ -749,5 +761,5 @@ if (findings.length) {
   console.error(JSON.stringify(findings.slice(0, 50), null, 2));
   process.exitCode = 1;
 } else {
-  console.log("Full preview audit passed: all 3,793 designs rendered and showed a control response or a clear prototype boundary.");
+  console.log("Full preview audit passed: all 3,803 designs rendered and showed a control response or a clear prototype boundary.");
 }

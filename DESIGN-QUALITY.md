@@ -26,4 +26,4 @@ The component-craft module applies the written skill standards to every exported
 
 The same audit reviews all 62 React source files. Where tiny text was found, label sizes were improved in the source, built preview, embedded examples and generated documentation together. Components that already meet the checked floor are not unnecessarily rewritten.
 
-The static catalog check covers every source template and design (including the 49 individually refined editions). The full browser regression verifies the craft pass actually reaches all rendered standalone HTML, and records declaration changes by type. These checks do not claim that every component has received a bespoke design-director critique or that sample interactions connect to a real backend.
+The static catalog check covers every source template and design (including the 59 individually refined editions (10 Featured)). The full browser regression verifies the craft pass actually reaches all rendered standalone HTML, and records declaration changes by type. These checks do not claim that every component has received a bespoke design-director critique or that sample interactions connect to a real backend.

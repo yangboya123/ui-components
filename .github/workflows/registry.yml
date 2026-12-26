@@ -18,6 +18,7 @@ on:
       - "scripts/audit-previews.mjs"
       - "scripts/registry-smoke.tsx"
       - "README.md"
+      - "examples/**"
       - "AUDIT.md"
       - "ADVANCED.md"
       - ".github/workflows/registry.yml"
@@ -40,6 +41,7 @@ on:
       - "scripts/audit-previews.mjs"
       - "scripts/registry-smoke.tsx"
       - "README.md"
+      - "examples/**"
       - "AUDIT.md"
       - "ADVANCED.md"
       - ".github/workflows/registry.yml"
@@ -116,6 +118,8 @@ jobs:
             test -s "$file"
           done
           (cd "$GITHUB_WORKSPACE" && DOC_EXAMPLES_DIR="$project/components/examples" node scripts/build-library-docs.mjs --check)
+          mkdir -p components/examples
+          cp "$GITHUB_WORKSPACE"/examples/*.tsx components/examples/
           npx tsc
           cp "$GITHUB_WORKSPACE/scripts/registry-smoke.tsx" registry-smoke.tsx
           ./node_modules/.bin/esbuild registry-smoke.tsx --bundle --platform=browser --format=iife --jsx=automatic --outfile=node_modules/registry-smoke.js

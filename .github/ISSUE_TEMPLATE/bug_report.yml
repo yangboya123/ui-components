@@ -1,39 +1,22 @@
-name: 报告问题
-description: 报告预览、交互或复制代码的问题
+name: Component bug
+description: Report a reproducible issue in a component or preview.
 title: "[Bug] "
-labels: ["bug"]
 body:
   - type: input
     id: component
     attributes:
-      label: 组件名称
-      placeholder: 例如：Command palette
+      label: Component link
+      description: Use the Copy link button in the component detail.
     validations:
       required: true
   - type: textarea
-    id: reproduction
+    id: repro
     attributes:
-      label: 复现步骤
-      description: 请写出操作步骤；能提供页面链接或截图更好。
-      placeholder: 1. 打开组件…… 2. 点击……
+      label: Reproduction steps
+      description: Include browser, device, version, expected and actual behavior.
     validations:
       required: true
   - type: textarea
-    id: expected
+    id: evidence
     attributes:
-      label: 预期结果
-    validations:
-      required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: 实际结果
-    validations:
-      required: true
-  - type: input
-    id: environment
-    attributes:
-      label: 浏览器和设备
-      placeholder: Edge / Chrome / Safari，桌面或手机
-    validations:
-      required: false
+      label: Screenshot or minimal example
