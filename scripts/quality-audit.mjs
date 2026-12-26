@@ -48,6 +48,32 @@ try{
   await page.evaluate(()=>{const old=document.querySelector("#react-sheet");old?.remove();const sheet=document.createElement("div");sheet.id="advanced-sheet";sheet.style.cssText="position:fixed;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;padding:8px;z-index:99999;background:#ced5d8";for(const name of ["model-switchboard","signal-explorer","agent-flow","context-deck"]){const cell=document.createElement("div");cell.style.cssText="border-radius:16px;overflow:hidden;display:grid;background:"+(name==="context-deck"?"#e7ede4":"#192022");const frame=document.createElement("iframe");frame.src="react-preview.html?item="+name+"&embed=1&compact=1&surface="+(name==="context-deck"?"light":"dark");frame.style.cssText="width:100%;height:100%;border:0";cell.append(frame);sheet.append(cell);}document.body.append(sheet);});await page.waitForTimeout(900);
   const advanced=await page.locator("#advanced-sheet").screenshot({type:"jpeg",quality:70,animations:"disabled"});await fs.writeFile(path.join(out,"advanced-contact-sheet.jpg"),advanced);console.log("PHOTO_BEGIN:advanced");for(const part of advanced.toString("base64").match(/.{1,1600}/g))console.log(part);console.log("PHOTO_END:advanced");
  }
+ // Independently inspect the exported Featured source, not just the scaled gallery frames.
+ if(mode!=="react"){
+   await page.goto(base+"/?collection=showcase",{waitUntil:"load"});
+   const editions=await page.evaluate(()=>components.filter(c=>c.variants.some(v=>v.showcase)).map(c=>{state(c).variant=c.variants.findIndex(v=>v.showcase);state(c).color="";const normal=documentCode(c);state(c).color="#feeab2";const light=documentCode(c);state(c).color="";return {name:c.name,normal,light}}));
+   const review=await browser.newPage({viewport:{width:390,height:700},reducedMotion:"reduce"});
+   report.featured=[];
+   for(const edition of editions)for(const theme of ["normal","light"]){
+     await review.setContent(edition[theme],{waitUntil:"load"});
+     await review.addScriptTag({path:axePath});
+     const violations=await review.evaluate(async()=> (await window.axe.run("[data-showcase]",{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
+     const overflow=await review.evaluate(()=>{const el=document.querySelector("[data-showcase]");return !el||el.scrollWidth>el.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1});
+     const result={name:edition.name,theme,violations,overflow};report.featured.push(result);
+     if(violations.length||overflow){report.issues.push(result);console.log("FEATURED_ISSUE "+JSON.stringify(result))}
+     if(theme==="normal")await review.locator("[data-showcase]").screenshot({path:path.join(out,"featured-"+edition.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png"),animations:"disabled"});
+   }
+   await review.close();
+   await page.setViewportSize({width:1440,height:1100});
+   await page.goto(base+"/?collection=showcase",{waitUntil:"load"});
+   await page.frameLocator("#grid iframe").first().locator("[data-showcase]").waitFor();
+   await page.waitForTimeout(400);
+   const featured=await page.locator("#grid").screenshot({type:"jpeg",quality:70,animations:"disabled"});
+   await fs.writeFile(path.join(out,"featured-contact-sheet.jpg"),featured);
+   console.log("PHOTO_BEGIN:featured");for(const part of featured.toString("base64").match(/.{1,1600}/g))console.log(part);console.log("PHOTO_END:featured");
+   console.log("FEATURED_QUALITY "+JSON.stringify({editions:editions.length,checks:report.featured.length,issues:report.featured.filter(r=>r.violations.length||r.overflow).length}));
+   if(editions.length!==10||report.featured.length!==20)throw Error("Featured quality audit incomplete");
+ }
  // Render and screenshot every HTML design in actual compact previews.
  if(mode!=="react"){
  await page.setViewportSize({width:1800,height:1000});

@@ -27,3 +27,15 @@ The component-craft module applies the written skill standards to every exported
 The same audit reviews all 62 React source files. Where tiny text was found, label sizes were improved in the source, built preview, embedded examples and generated documentation together. Components that already meet the checked floor are not unnecessarily rewritten.
 
 The static catalog check covers every source template and design (including the 59 individually refined editions (10 Featured)). The full browser regression verifies the craft pass actually reaches all rendered standalone HTML, and records declaration changes by type. These checks do not claim that every component has received a bespoke design-director critique or that sample interactions connect to a real backend.
+
+
+## Featured 质量重制（第二版）
+
+在保留原有 619 个组件系列、1,353 条模板、3,803 款样式及 62 个 React 组件的基础上，重写 10 个 Featured 的实际导出源码。不同业务场景使用不同界面语言：研发差异/终端日志、带证据的 AI 回答、设计稿批注、项目时间轴、安全会话、编辑审阅、设备视口、命令插入、套餐比较。避免装饰性标签与换色重复。
+
+- 真实 DOM 与事件保持独立；按钮显式声明 type=button，避免嵌入业务表单时误提交。
+- 用户自定义色的前景与文字色由对比度计算；装饰主色保留用户选择。
+- 精修源码导出的 CSS 使用可读缩进，而不是一行压缩；预览与复制仍由同一个入口生成。
+- 验收独立复制源码的 320px / 768px 布局、浅色 / 深色自定义配色、键盘焦点、重复嵌入时的状态隔离。20 项 Featured 独立无障碍检查进入可视化 CI，避免画廊缩放掩盖错误。
+
+通过自动化测试表示覆盖的行为和渲染未发现回归；不等同于实际用户研究或保证所有业务环境均无缺陷。

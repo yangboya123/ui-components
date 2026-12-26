@@ -289,6 +289,32 @@ try {
   if(refinedErrors.length)throw Error("Imported component runtime errors: "+refinedErrors.join(" | "));
   console.log("Imported Cron, domain, API, poll and code editor interactions passed.");
   await refinedPage.goto(origin+"/?collection=showcase",{waitUntil:"load"});if(await refinedPage.locator("#styleFilter").inputValue()!=="Featured")throw Error("Featured route not selected");if(await refinedPage.locator("#grid .card").count()!==10)throw Error("Featured collection count drift");const url=await refinedPage.evaluate(()=>{const c=sourceByName.get("Diff viewer");state(c).variant=c.variants.findIndex(v=>v.showcase);return componentShareURL(c,"snippet")});await refinedPage.goto(url,{waitUntil:"load"});await refinedPage.frameLocator("#detailPreview").locator('[data-showcase="Reviewable patch"]').waitFor({state:"visible"});if(!(await refinedPage.locator("#shareDetail").isVisible()))throw Error("Share control missing");
+  // A copied snippet must remain usable outside the gallery's scale-to-fit iframe.
+  const standalone=await browser.newPage({viewport:{width:320,height:700}});
+  const samples=await refinedPage.evaluate(()=>components.filter(c=>c.variants.some(v=>v.showcase)).map(c=>{state(c).variant=c.variants.findIndex(v=>v.showcase);state(c).color="";const normal=documentCode(c);state(c).color="#feeab2";const light=documentCode(c);state(c).color="#161d32";const dark=documentCode(c);state(c).color="";return {name:c.name,normal,light,dark,fragment:code(c)}}));
+  if(samples.length!==10)throw Error("Featured export count drift");
+  for(const sample of samples){
+    for(const [width,variant] of [[320,"normal"],[768,"normal"],[390,"light"],[390,"dark"]]){
+      await standalone.setViewportSize({width,height:700});
+      await standalone.setContent(sample[variant],{waitUntil:"load"});
+      const root=standalone.locator("[data-showcase]");
+      await root.waitFor({state:"visible"});
+      const bounds=await root.evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,viewport:innerWidth,document:document.documentElement.scrollWidth,buttons:[...el.querySelectorAll("button")].map(b=>b.type)}));
+      if(bounds.scroll>bounds.client+1||bounds.document>bounds.viewport+1||bounds.buttons.some(t=>t!=="button"))throw Error("Featured standalone layout or unsafe button: "+sample.name+" "+width+" "+JSON.stringify(bounds));
+      await standalone.keyboard.press("Tab");
+      const focused=await standalone.evaluate(()=>{const e=document.activeElement;return !!e?.closest("[data-showcase]")&&getComputedStyle(e).outlineStyle!=="none"&&parseFloat(getComputedStyle(e).outlineWidth)>0});
+      if(!focused)throw Error("Featured keyboard focus missing: "+sample.name+" "+variant);
+    }
+  }
+  const duplicated=samples.find(s=>s.name==="Device sessions").fragment;
+  await standalone.setContent("<!doctype html><html><body>"+duplicated+duplicated+"</body></html>");
+  const copies=standalone.locator('[data-showcase="Security sessions"]');
+  if(await copies.count()!==2)throw Error("Duplicate instance missing");
+  await copies.first().locator("[data-revoke]").click();
+  await copies.first().locator("[data-yes]").click();
+  if(await copies.first().locator("[data-count]").textContent()!=="1 device"||await copies.nth(1).locator("[data-count]").textContent()!=="2 devices")throw Error("Copied component instances share state");
+  await standalone.close();
+  console.log("Featured quality: all 10 copied snippets fit 320/768px and light/dark recolors, keyboard focus visible, native buttons safe and repeated instances isolated.");
   await refinedPage.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await page.evaluate(() => ({ viewport: innerWidth, content: document.documentElement.scrollWidth }));

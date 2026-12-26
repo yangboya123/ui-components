@@ -6,9 +6,11 @@
 
 ### 精选交互与完整应用示例
 
-- [精选进阶组件（Featured）](https://yangboya123.github.io/ui-components/?collection=showcase)：10 个可直接运行、独立交互的设计，涵盖 AI、研发工具、协同与商业场景。
+- [精选进阶组件（Featured）](https://yangboya123.github.io/ui-components/?collection=showcase)：10 个已重制的可直接运行、独立交互设计，涵盖 AI、研发工具、协同与商业场景。
 - [React 实战组合示例](examples/README.md)：AI 工作台、运营数据工作台，可直接嵌入项目。
 - [生产接入指南](docs/production-integration.md)：组件事件、业务逻辑、错误处理和安全边界。
+
+精选组件的源码已针对独立复制、窄屏、键盘焦点和用户自定义配色加强验收，保留原有功能及样式数量。
 
 ### Refined 设计系列
 
